@@ -1,0 +1,16 @@
+{"agent":"triage","type":"start","text":"Classified issue 30 as a new browser-based image resizer with maintainer approval and verified Figma design gates."}
+{"agent":"triage","type":"handoff","to":"business-analyst","text":"Define the image resizing workflow, rules, and numbered acceptance criteria for scope review."}
+{"agent":"business-analyst","type":"summary","text":"Specified a local browser-only image resize and download workflow, with labeled assumptions and eight acceptance criteria covering success, validation, and error states."}
+{"agent":"business-analyst","type":"decision","text":"Treat maintainer approval and Figma verification as delivery gates, not unresolved functional requirements."}
+{"agent":"business-analyst","type":"reply","to":"triage","outcome":"ready","text":"Requirements are ready for draft design and scope review in use-case/image-resizer/requirements.md. Implementation remains gated."}
+{"agent":"triage","type":"handoff","to":"ux","text":"Draft the responsive, accessible layout and annotated wireframes for maintainer review. Do not write to Figma before the destination is approved."}
+{"agent":"ux","type":"summary","text":"Drafted accessible desktop and narrow wireframes for issue 30, covering all eight acceptance criteria and the empty, validation, error, and success states."}
+{"agent":"ux","type":"blocked","text":"Verified Figma is required before implementation. Finalize and verify only after the maintainer approves the checkpointed scope and draft and confirms the Figma destination in chat."}
+{"agent":"ux","type":"reply","to":"triage","outcome":"draft","text":"Review use-case/image-resizer/design.md with the maintainer at the checkpoint. Ask for explicit scope and draft approval and confirmation of the Figma destination in Copilot chat. Verified Figma is pending."}
+{"agent":"triage","type":"handoff","to":"product-manager","text":"Record the scope decision and criteria for maintainer review while preserving the explicit approval and verified Figma gates."}
+{"agent":"product-manager","type":"summary","text":"Recorded the smallest viable image resizer scope for issue 30, with all eight acceptance criteria required, explicit exclusions, and tradeoffs."}
+{"agent":"product-manager","type":"decision","text":"Scope and draft design are ready for maintainer review. The formats, dimension limits, and stretch behavior are proposed, not approved. Delivery review is pending."}
+{"agent":"product-manager","type":"blocked","text":"Implementation requires explicit maintainer approval of the scope and draft design and a verified Figma node. The Figma destination must be confirmed before any write."}
+{"agent":"product-manager","type":"reply","to":"triage","outcome":"ready","text":"Scope artifact: use-case/image-resizer/scope.md. Ready for maintainer review only; implementation remains blocked and the delivery verdict is pending."}
+{"agent":"triage","type":"blocked","text":"Paused for maintainer approval of the scope and draft design, and confirmation of the Figma destination. A verified Figma node is required before implementation."}
+{"agent":"triage","type":"end","text":"Prepared the review checkpoint with requirements, draft design, and proposed scope. No implementation or Figma changes were made."}
