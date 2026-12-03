@@ -1,0 +1,2 @@
+{"agent":"triage","type":"start","issue":27,"title":"Scientific calculator","text":"Started issue 27 as a distinct static use case at use-case/scientific-calculator; PR 28 is the existing implementation PR."}
+{"agent":"triage","type":"handoff","to":"business-analyst","text":"Classify issue 27 as a new static scientific calculator. Reuse no existing case. Define numbered acceptance criteria within the static, self-contained Pages contract.","issue":27}
