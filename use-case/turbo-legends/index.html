@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>Turbo Legends</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./content.js"></script>
+  <script defer src="./storage.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./track.js"></script>
+  <script defer src="./sim.js"></script>
+  <script defer src="./render.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <header class="topbar"><a href="#home" id="brand" aria-label="Turbo Legends home"><span>◆</span> TURBO <em>LEGENDS</em></a><div class="topright"><span id="wallet"></span><button id="settingsLink" class="quiet">Settings</button></div></header>
+  <main>
+    <div id="warning" class="warning" role="status" hidden></div>
+    <div id="status" class="sr-only" aria-live="polite"></div>
+    <section id="home" class="screen">
+      <div class="hero">
+        <div><p class="eyebrow">YOUR ROAD. YOUR LEGEND.</p><h1>Chase the<br><i>extraordinary.</i></h1><p class="lead">Twelve tracks. Four worlds. One finish line worth fighting for.</p><div class="actions"><button id="raceNow" class="primary">Race now <span>→</span></button><button data-page="quick" class="secondary">Choose a race</button></div><p class="hint">Jump straight into Bay Loop · Arrows or WASD drive · Space drifts · Shift fires nitro · Esc pauses</p></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountain"></div><div class="road-art"></div><div class="art-car">◆</div><span>01 / COAST</span></div>
+      </div>
+      <div class="section-title"><div><p class="eyebrow">PICK YOUR PATH</p><h2>Make your mark</h2></div><span>OFFLINE RACING CLUB / EST. TODAY</span></div>
+      <nav class="mode-grid" aria-label="Game modes">
+        <button data-page="quick" class="mode"><span class="mode-icon">↗</span><strong>Quick Race</strong><small>Pick a track and hit the road.</small><b>01 / RACE →</b></button>
+        <button data-page="cup" class="mode"><span class="mode-icon">♛</span><strong>Championship</strong><small>Pick a world. Three rounds for points.</small><b>02 / SERIES →</b></button>
+        <button data-page="career" class="mode"><span class="mode-icon">✦</span><strong>Career</strong><small>Win championships. Unlock worlds.</small><b>03 / COMPETE →</b></button>
+        <button data-page="trial" class="mode"><span class="mode-icon">◷</span><strong>Time Trial</strong><small>Just you, the road, and the clock.</small><b>04 / CHALLENGE →</b></button>
+        <button data-page="garage" class="mode"><span class="mode-icon">◇</span><strong>Garage</strong><small>Build a ride that’s yours.</small><b>05 / CUSTOMIZE →</b></button>
+      </nav>
+    </section>
+    <section id="setup" class="screen" hidden>
+      <button class="back" data-page="home">← Back to home</button><p class="eyebrow" id="setupKicker"></p><h1 id="setupTitle"></h1><p id="setupDescription" class="lead"></p>
+      <div class="setup-layout"><div class="map-block">
+        <p id="mapLabel" class="eyebrow">WORLD MAP</p>
+        <div id="worldMap" class="world-map" role="group" aria-labelledby="mapLabel" aria-describedby="mapHelp">
+          <svg class="map-art map-wide" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect width="200" height="100" fill="#13233b"/>
+            <g fill="#1f3350" stroke="#344157" stroke-width=".6" stroke-linejoin="round">
+              <path d="M10 12L28 6L56 6L72 10L74 18L68 24L64 32L58 38L50 42L42 48L36 52L30 50L24 44L16 36L10 26L6 18Z"/>
+              <path d="M36 52L44 55L50 60L48 62L42 58Z"/>
+              <path d="M50 60L62 62L76 68L78 76L70 86L62 94L56 96L54 86L52 76L48 66Z"/>
+              <path d="M90 10L110 8L120 12L116 20L108 24L100 28L94 24L88 18Z"/>
+              <path d="M94 30L112 28L124 34L130 42L128 54L120 64L116 76L110 86L104 88L100 78L98 64L92 52L88 40Z"/>
+              <path d="M122 38L136 42L140 52L132 60L126 56L124 46Z"/>
+              <path d="M120 12L150 6L180 8L192 16L186 24L176 26L172 34L166 40L158 42L150 48L142 44L134 36L124 30L118 22Z"/>
+              <path d="M140 44L150 46L146 58L142 56Z"/>
+              <path d="M180 20L186 22L182 34L176 33Z"/>
+              <path d="M158 54L172 56L168 60L156 58Z"/>
+              <path d="M160 70L176 66L190 72L192 84L182 90L168 88L160 80Z"/>
+            </g>
+          </svg>
+          <svg class="map-art map-narrow" viewBox="0 0 300 440" aria-hidden="true" focusable="false">
+            <rect width="300" height="440" fill="#13233b"/>
+            <g fill="#172a45" stroke="#344157" stroke-width="1"><rect x="2" y="2" width="122" height="436" rx="6"/><rect x="128" y="2" width="62" height="436" rx="6"/><rect x="194" y="2" width="104" height="436" rx="6"/></g>
+            <g fill="#1f3350" stroke="#344157" stroke-width="1" stroke-linejoin="round">
+              <path d="M14 18L60 10L104 20L110 60L96 110L84 150L60 170L34 160L16 120L10 60Z"/>
+              <path d="M44 220L80 230L104 280L100 320L84 370L66 400L54 380L46 320L36 260Z"/>
+              <path d="M140 14L178 12L184 40L170 60L146 58L136 36Z"/>
+              <path d="M140 110L176 106L186 160L184 230L172 300L162 380L148 390L144 320L136 220L132 150Z"/>
+              <path d="M200 20L258 14L292 30L294 90L284 160L262 190L236 196L214 170L204 120L198 60Z"/>
+              <path d="M200 220L232 230L236 270L214 280L202 256Z"/>
+              <path d="M220 320L270 314L292 340L290 380L262 396L232 386L218 356Z"/>
+            </g>
+            <g fill="#8a9bb4" font-size="9" font-weight="700" letter-spacing="1" text-anchor="middle" font-family="system-ui,sans-serif"><text x="63" y="430">AMERICAS</text><text x="159" y="420">EUROPE</text><text x="159" y="431">AFRICA</text><text x="246" y="430">ASIA·OCEANIA</text></g>
+          </svg>
+          <svg id="mapRoute" class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+          <span id="mapToken" class="map-token" aria-hidden="true"></span>
+        </div>
+        <p id="mapHelp" class="hint">Arrow keys move between cities. Enter or Space selects.</p>
+        <p id="mapPreview" class="map-preview"></p>
+        <ul class="map-legend" aria-label="Map key">
+          <li><span class="key-shape w0" aria-hidden="true"></span>Coast</li>
+          <li><span class="key-shape w1" aria-hidden="true"></span>Alps</li>
+          <li><span class="key-shape w2" aria-hidden="true"></span>Night City</li>
+          <li><span class="key-shape w3" aria-hidden="true"></span>Desert</li>
+          <li><span class="key-sym" aria-hidden="true">✓</span>Selected</li>
+          <li><span class="key-sym key-lock" aria-hidden="true"><span class="lock"></span></span>Locked</li>
+          <li id="legendNow"><span class="key-sym key-now" aria-hidden="true">NOW</span>Current round</li>
+        </ul>
+      </div><aside class="panel"><p class="eyebrow">RACE DETAILS</p><h2 id="selectedTrack"></h2><p id="trackDetail"></p><label for="difficulty">AI difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select><p id="setupNote" class="hint"></p><button id="startRace" class="primary full">Start race →</button></aside></div>
+    </section>
+    <section id="prerace" class="screen" hidden aria-labelledby="preraceTitle">
+      <div class="panel prerace-card"><p class="eyebrow" id="preraceKicker">NEXT RACE</p><h1 id="preraceTitle"></h1><p id="preraceDetail" class="lead"></p>
+        <h2>Rewards</h2><ul id="preraceRewards" class="reward-lines"></ul>
+        <p id="preraceObjective" class="objective-line"></p>
+        <div class="actions"><button id="preraceStart" class="primary">Start race <span>→</span></button><button id="preraceBack" class="secondary">Back</button></div></div>
+    </section>
+    <section id="garage" class="screen" hidden>
+      <button class="back" data-page="home">← Back to home</button><p class="eyebrow">THE GARAGE</p><h1>Make it yours.</h1><p class="lead">Buy, tune and style your ride. Appearance changes apply when you save.</p>
+      <div class="garage-layout"><div class="panel"><div class="garage-preview"><canvas id="garageCanvas" width="640" height="360" aria-label="Rotatable car preview"></canvas></div><div class="rotate"><button id="rotateLeft" aria-label="Rotate car left">↶</button><span>ROTATE VIEW</span><button id="rotateRight" aria-label="Rotate car right">↷</button></div><label for="carSelect">Car</label><select id="carSelect"></select><p id="carInfo"></p><button id="buyCar" class="secondary full"></button><button id="useCar" class="primary full">Use this car</button></div>
+        <div class="panel"><div class="tabs"><button id="tuneTab" aria-pressed="true">Performance</button><button id="styleTab" aria-pressed="false">Appearance</button></div><div id="tuning"></div><div id="styling" hidden>
+          <label for="paint">Paint</label><select id="paint"><option value="#f35d45">Coral</option><option value="#27c7bd">Aqua</option><option value="#f4c85b">Gold</option><option value="#d9e3f2">Pearl</option><option value="#815ae5">Violet</option></select>
+          <label for="wheels">Wheels</label><select id="wheels"><option>Classic</option><option>Sport</option><option>Gold</option></select>
+          <label for="stripes">Stripes</label><select id="stripes"><option>None</option><option>Center</option><option>Twin</option></select>
+          <label for="spoiler">Spoiler</label><select id="spoiler"><option>None</option><option>Sport</option><option>Wing</option></select>
+          <label for="body">Body</label><select id="body"><option>Standard</option><option>Wide</option><option>Aero</option></select>
+          <button id="applyStyle" class="primary full">Apply appearance</button><p class="hint">Changes are a draft until applied.</p></div></div></div>
+    </section>
+    <section id="settings" class="screen" hidden><button id="settingsBack" class="back">← Back</button><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><div class="panel settings-panel"><label for="musicVolume">Music volume</label><input id="musicVolume" type="range" min="0" max="1" step=".1"><label class="check"><input id="musicMute" type="checkbox"> Mute music</label><label for="effectsVolume">Effects volume</label><input id="effectsVolume" type="range" min="0" max="1" step=".1"><label class="check"><input id="effectsMute" type="checkbox"> Mute effects</label><label class="check"><input id="reduceMotion" type="checkbox"> Reduce visual motion</label><button id="resetData" class="danger">Reset saved progress</button></div></section>
+    <section id="race" class="race-screen" hidden aria-label="Race">
+      <canvas id="raceCanvas" role="img" aria-label="Race view" aria-describedby="raceSummary"></canvas><p id="raceSummary" class="sr-only"></p>
+      <div class="race-top"><div><span class="hud-label">POSITION</span><strong id="hudPosition"></strong></div><div><span class="hud-label">LAP</span><strong id="hudLap"></strong></div><div><span class="hud-label">TIME</span><strong id="hudTime"></strong></div><div id="hudObjective" class="objective-chip" hidden></div><button id="pauseButton" aria-label="Pause race">Ⅱ</button></div>
+      <div class="race-bottom"><div><span class="hud-label">SPEED</span><strong id="hudSpeed"></strong><small> KM/H</small><div class="nitro-label">NITRO <span id="hudNitroText"></span></div><div class="bar"><span id="hudNitro"></span></div></div><div class="race-side"><canvas id="minimap" width="160" height="120" aria-label="Track minimap"></canvas><ol id="standings" aria-label="Race positions"></ol></div></div>
+      <div id="raceMessage" class="race-message"></div>
+      <div class="touch-controls" aria-label="Touch driving controls"><div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div><button data-key="drift">DRIFT</button><button data-key="nitro">NITRO</button><button data-key="brake">BRAKE</button><button data-key="accelerate">GO</button></div></div>
+    </section>
+    <section id="results" class="screen" hidden><p class="eyebrow" id="resultKicker">RACE COMPLETE</p><h1 id="resultTitle"></h1><p id="resultSummary" class="lead"></p><div class="results-layout"><div class="panel"><h2 id="resultListTitle">Standings</h2><ol id="resultList" class="results-list"></ol></div><div class="panel"><p class="eyebrow">YOUR REWARDS</p><h2 id="resultCash"></h2><div id="rewardDetail"></div><p id="unlockDetail"></p><div class="actions"><button id="resultContinue" class="primary">Continue →</button><button id="resultAgain" class="secondary">Race again</button><button data-page="home" class="secondary">Home</button></div></div></div></section>
+  </main>
+  <div id="modal" class="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><p class="eyebrow" id="modalKicker"></p><h2 id="modalTitle"></h2><p id="modalText"></p><div id="modalActions" class="dialog-actions"></div></div></div>
+  <footer id="footer"><span>◆ TURBO LEGENDS</span><span>BUILT FOR THE LONG WAY ROUND.</span></footer>
+</body>
+</html>
