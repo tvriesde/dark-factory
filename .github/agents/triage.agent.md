@@ -57,3 +57,14 @@ when permitted, otherwise in the session summary. Do not publish incomplete
 changes as ready. No human sign-off is needed before implementation unless the
 issue opted in or a material ambiguity cannot safely be resolved. Leave the PR
 for maintainer review and merge.
+
+Keep the session log described in `use-case/README.md`. Once the slug is
+known, create or extend `use-case/<slug>/sessions/issue-<n>.jsonl` with a
+`start` entry (on resume, append without a new `start`). Before each
+specialist invocation, append a `handoff` that states what you asked for. Ask
+every specialist to end its handoff with its own session-log entries, and
+append those lines verbatim and in order; never rewrite another agent's
+entries. If a specialist returns none, append a short `reply` for it with
+`"recordedBy": "triage"`. Before invoking Deployment, append your `summary`
+of the run. On a blocked run, append `blocked` and `end` entries. Keep every
+line plain language with no commands, logs, secrets, or personal data.

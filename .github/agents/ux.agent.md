@@ -34,3 +34,9 @@ screen sketches, interaction and state notes for Developer to save in
 `use-case/<slug>/design.md`. Do not claim that a Figma design exists. If the
 issue explicitly requires Figma, return `blocked` instead. Send the design
 handoff to Triage.
+
+Session log: end your handoff with a fenced `jsonl` block of your own
+entries as described in `use-case/README.md`, using `"agent": "ux"`: one
+`summary` of your work and one `reply` to `triage` with an `outcome`, plus
+`decision` or `blocked` lines when relevant. Plain language only; no
+commands, logs, secrets, or personal data.
