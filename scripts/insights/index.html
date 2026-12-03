@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session insights · <!-- CASE_LABEL --></title>
+  <link rel="stylesheet" href="insights.css">
+</head>
+<body>
+  <a class="skip" href="#log-title">Skip to session log</a>
+  <header class="top">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../../">Catalog</a>
+      <span aria-hidden="true">/</span>
+      <a href="../"><!-- CASE_LABEL --></a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Session insights</span>
+    </nav>
+    <div class="headline">
+      <div>
+        <p class="eyebrow">Agent session insights</p>
+        <h1 id="title"><!-- CASE_LABEL --></h1>
+        <p class="subtitle" id="session-title"></p>
+      </div>
+      <label class="picker">
+        <span>Session</span>
+        <select id="session-select"></select>
+      </label>
+    </div>
+    <ul class="stats" id="stats" aria-label="Session statistics"></ul>
+  </header>
+
+  <section class="replay" aria-label="Replay controls">
+    <div class="buttons">
+      <button type="button" id="restart" title="Restart" aria-label="Restart replay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM9.5 12 19 5v14z"/></svg>
+      </button>
+      <button type="button" id="prev" title="Previous message" aria-label="Previous message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8 12l7.5 7z"/></svg>
+      </button>
+      <button type="button" class="play" id="play">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        <span id="play-label">Replay</span>
+      </button>
+      <button type="button" id="next" title="Next message" aria-label="Next message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 16 12l-7.5 7z"/></svg>
+      </button>
+      <label class="speed">
+        <span class="visually-hidden">Replay speed</span>
+        <select id="speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+    </div>
+    <label class="scrub">
+      <span class="visually-hidden">Replay position</span>
+      <input type="range" id="scrubber" min="0" max="0" value="0">
+    </label>
+    <p class="position" id="position" aria-hidden="true"></p>
+  </section>
+
+  <main class="grid">
+    <section class="card graph-card" aria-labelledby="graph-title">
+      <div class="card-head">
+        <h2 id="graph-title">Collaboration network</h2>
+        <p class="hint">Edges thicken with every handoff. Select an agent to filter the log.</p>
+      </div>
+      <div class="graph-wrap">
+        <svg id="graph" viewBox="0 0 640 600" role="group" aria-labelledby="graph-title"></svg>
+        <div class="now" id="now" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card log-card" aria-labelledby="log-title">
+      <div class="card-head">
+        <h2 id="log-title" tabindex="-1">Session log</h2>
+        <button type="button" class="chip-button" id="clear-filter" hidden>Show all agents</button>
+      </div>
+      <ol class="log" id="log"></ol>
+    </section>
+
+    <section class="card wide" aria-labelledby="summary-title">
+      <div class="card-head">
+        <h2 id="summary-title">What each agent did</h2>
+      </div>
+      <div class="summaries" id="summaries"></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="timeline-title">
+      <div class="card-head">
+        <h2 id="timeline-title">Handoff timeline</h2>
+        <p class="hint">Select a row to jump the replay to that moment.</p>
+      </div>
+      <div class="timeline-wrap">
+        <svg id="timeline" role="group" aria-labelledby="timeline-title"></svg>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">Session insights need JavaScript to render.</p></noscript>
+  <script id="session-data" type="application/json">/* SESSION_DATA */</script>
+  <script src="insights.js"></script>
+</body>
+</html>

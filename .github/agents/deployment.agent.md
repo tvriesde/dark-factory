@@ -15,10 +15,17 @@ Check that the generated root `index.html` links to the current case and that
 the linked HTML and its local assets are in the artifact. Review the files
 that would be published for sensitive material, including embedded data.
 Use synthetic data only: a private repository does not imply a private site.
-Do not change source files or commit the generated artifact.
+Do not change source files, other than appending to the session log, or
+commit the generated artifact. The build also validates the case's session
+logs and generates its `insights/` page; an invalid log is a blocker to fix
+with Triage, not to delete, and the session text must pass the same
+sensitive-material review.
 
 If the artifact checks fail, return `blocked` and do not publish changes.
-Otherwise, use the cloud session's commit and PR flow to publish only the
+Otherwise, append your own `summary` and a `handoff` to `maintainer` (with
+`outcome` `ready`) to `use-case/<slug>/sessions/issue-<n>.jsonl` with
+`python scripts/session_log.py append`, so the log ships with the PR. Then
+use the cloud session's commit and PR flow to publish only the
 verified changes on a feature branch and open one PR into `main`. Search for
 an existing open implementation PR for the issue first. Update the current
 session's PR if one exists; otherwise, if a different open implementation PR

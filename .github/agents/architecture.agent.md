@@ -16,3 +16,9 @@ external dependencies as a substitute.
 
 Return the scoped plan, tradeoffs, and verification steps to Triage for Developer
 and Tester. Do not edit files.
+
+Session log: end your handoff with a fenced `jsonl` block of your own
+entries as described in `use-case/README.md`, using `"agent": "architecture"`: one
+`summary` of your work and one `reply` to `triage` with an `outcome`, plus
+`decision` or `blocked` lines when relevant. Plain language only; no
+commands, logs, secrets, or personal data.

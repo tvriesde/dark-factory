@@ -79,6 +79,13 @@ To publish on demand, use **Actions > Deploy use cases to Pages > Run workflow**
 on `main`. The site URL appears on the workflow run and in **Settings > Pages**.
 The site opens at a generated `index.html` listing each use case.
 
+Each agent run also records the team's conversation in
+`use-case/<slug>/sessions/issue-<n>.jsonl`. For cases with a session log, the
+catalog links a **Session insights** page that shows the agent network, a
+handoff timeline, a short summary from each agent, and a conversation log
+you can replay step by step. Only agent communication is logged, never
+command output. See the [session log contract](use-case/README.md#session-log).
+
 ## Connect Figma
 
 [Figma's official MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)

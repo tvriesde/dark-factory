@@ -1,12 +1,18 @@
 """Build the GitHub Pages artifact without copying repository documentation."""
 
 import argparse
+import json
 import re
+import sys
 from html import escape
 from pathlib import Path
 from shutil import copyfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from session_log import load_sessions  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
+INSIGHTS_ASSETS = ("insights.css", "insights.js")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 PUBLIC_EXTENSIONS = {
     ".html", ".css", ".js", ".mjs", ".json",
@@ -44,7 +50,12 @@ def build(root: Path, destination: Path) -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 copyfile(asset, target)
         label = escape(case.name.replace("-", " ").capitalize())
-        links.append(f'<li><a href="use-case/{case.name}/">{label}</a></li>')
+        item = f'<a href="use-case/{case.name}/">{label}</a>'
+        sessions = load_sessions(case)
+        if sessions:
+            write_insights(root, destination / "use-case" / case.name, case, label, sessions)
+            item += f' <a class="insights" href="use-case/{case.name}/insights/">Session insights</a>'
+        links.append(f"<li>{item}</li>")
 
     catalog = (
         "<ul>\n" + "\n".join(links) + "\n</ul>"
@@ -53,6 +64,25 @@ def build(root: Path, destination: Path) -> None:
     (destination / "index.html").write_text(
         template.replace("<!-- USE_CASE_CATALOG -->", catalog), encoding="utf-8"
     )
+
+
+def write_insights(root: Path, published: Path, case: Path, label: str, sessions: list) -> None:
+    if (case / "insights").exists():
+        raise ValueError(f"'insights' is reserved for generated session pages: {case / 'insights'}")
+    source = root / "scripts" / "insights"
+    target = published / "insights"
+    target.mkdir(parents=True)
+    for name in INSIGHTS_ASSETS:
+        copyfile(source / name, target / name)
+    # Embed the data so the page needs no fetch; escape "<" so log text cannot close the script tag.
+    data = json.dumps(
+        {"case": case.name, "label": case.name.replace("-", " ").capitalize(), "sessions": sessions},
+        ensure_ascii=False,
+    )
+    page = (source / "index.html").read_text(encoding="utf-8")
+    page = page.replace("<!-- CASE_LABEL -->", label)
+    page = page.replace("/* SESSION_DATA */", data.replace("<", "\\u003c"))
+    (target / "index.html").write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -19,3 +19,9 @@ actual behavior and severity for failures. Distinguish manual inspection from
 browser checks and unrun checks; never mark an unverified core flow as passing.
 Stop the local server when done. Do not edit implementation or commit. Send
 results to Triage for one fix cycle if needed and Product Manager review.
+
+Session log: end your handoff with a fenced `jsonl` block of your own
+entries as described in `use-case/README.md`, using `"agent": "tester"`: one
+`summary` of your work and one `reply` to `triage` with an `outcome`, plus
+`decision` or `blocked` lines when relevant. Plain language only; no
+commands, logs, secrets, or personal data.
