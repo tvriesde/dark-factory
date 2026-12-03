@@ -22,21 +22,26 @@ Provide a browser tool that lets a user resize pictures in a static HTML page.
 
 ## Maintainer decisions
 
-_None recorded yet._
+Recorded 2026-12-03 for issue #30, from the maintainer in Copilot chat at the
+scope and draft design checkpoint (commit `9ce64c0`):
+
+1. Scope in `scope.md` approved.
+2. PM answers to all six open questions in `requirements.md` accepted.
+3. UX layout choices confirmed, including the WebP-to-PNG fallback exception
+   to AC-9.
+4. Figma destination: create a new file in the maintainer's Figma drafts.
 
 ## Current stage and next action
 
-- **Stage:** Scope and draft design checkpoint (gate 1), issue #30.
-  `requirements.md` ready (AC-1..AC-46), `design.md` draft (no Figma node),
-  `scope.md` recommends proceeding but is blocked pending maintainer approval.
-- **Pending maintainer decisions (asked in Copilot chat):**
-  1. Approve the scope in `scope.md` (41 must-haves; percentage mode and the
-     desktop no-scroll layout as Should).
-  2. Confirm or change the PM answers to the six open questions in
-     `requirements.md`.
-  3. Approve the UX layout choices, including the WebP-to-PNG fallback
-     exception to AC-9.
-  4. Name the Figma destination (team and project, or an existing file).
-- **Next action:** On approval, record decisions here, have the Business
-  Analyst update AC-9 if the exception is approved, then UX builds and verifies
-  the Figma frames and records the node in `design.md` before Architecture.
+- **Stage:** Gate 1 passed. `requirements.md` updated (AC-9 exception, open
+  questions resolved). `design.md` content is final and approved but marked
+  `design: blocked` because Gate 2 (verified Figma design) is unmet.
+- **Blocker:** No Figma MCP server is connected in this Copilot session. The
+  agent profiles grant `figma/*`, but no Figma tools were available to UX, so
+  no draft file, frames or verified node exist.
+- **Pending maintainer decision (asked in Copilot chat):** either connect the
+  Figma MCP server (with write access to drafts) and resume, supply a Figma
+  design for UX to verify in a connected session, or waive Gate 2 and accept
+  the approved annotated wireframes in `design.md`.
+- **Next action:** On resume, UX creates and verifies the Figma draft (or
+  Triage records the waiver), then Architecture writes `architecture.md`.

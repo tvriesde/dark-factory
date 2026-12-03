@@ -5,8 +5,9 @@
 - **Classification:** New use case. No existing behavior to keep, so the
   acceptance criteria start at AC-1.
 - **Author:** Business Analyst, for issue #30
-- **Status:** `ready`. Nothing blocks requirements. The open questions below
-  can go to scope review without stopping work.
+- **Status:** `ready`. Nothing blocks requirements. The maintainer resolved
+  all open questions for issue #30 (section 5) and confirmed the WebP-to-PNG
+  default exception now stated in BR-10 and AC-9. No AC numbers changed.
 - **Downstream gates (from `brief.md`):** The maintainer approves scope and
   design. A verified Figma design is needed before implementation starts.
 
@@ -51,7 +52,9 @@ Each acceptance criterion is tagged with its source:
    original's details: file name, format, width × height in pixels, and file
    size.
 4. The size settings start at the original dimensions, in pixel mode, with
-   the aspect-ratio lock on. The output format starts as the input format.
+   the aspect-ratio lock on. The output format starts as the input format,
+   except that a WebP input starts as PNG in a browser that cannot encode
+   WebP (BR-10).
 5. The visitor enters a new width, height or percentage. If the lock is on,
    the other dimension updates to match.
 6. Optionally, the visitor picks an output format (PNG, JPEG or WebP) and, for
@@ -92,14 +95,16 @@ Each acceptance criterion is tagged with its source:
   because it runs out of memory. The tool shows an error, no download is
   offered, and the page stays usable.
 - **EF-6 Unsupported output format:** The browser cannot encode WebP. The
-  option is unavailable and the tool explains why.
+  option is unavailable and the tool explains why. A WebP input can still be
+  loaded; its default output format is PNG, with a note saying why (BR-10).
 - **EF-7 Several files at once:** Only the first file is used, and the tool
   says that it handles one image at a time.
 
 ## 4. Business rules and safe assumptions
 
 Rules marked **[R]** come from the request or brief. Those marked **[A-n]**
-are assumptions that are safe for a first version.
+are assumptions that are safe for a first version. For issue #30 the
+maintainer confirmed the assumptions behind Q1 to Q6 (section 5).
 
 - **BR-1 [R4] Local only.** Decoding, resizing, encoding and download happen
   in the browser. After the page loads, no image data and no other requests go
@@ -137,7 +142,15 @@ are assumptions that are safe for a first version.
   - **Percentage to pixels:** The current target dimensions stay in the width
     and height fields, and the lock is on.
 - **BR-10 [A-8] Output format:** PNG, JPEG or WebP. The default is the input
-  format. WebP is offered only if the browser can encode it (EF-6).
+  format. WebP is offered only if the browser can encode it (EF-6), detected
+  at run time rather than guessed from the browser name.
+  - **WebP fallback exception (confirmed by the maintainer for issue #30):**
+    Only when the input is WebP **and** the browser cannot encode WebP, the
+    default output format is PNG instead. PNG is lossless and keeps any
+    transparency. With this default, the tool shows the visible note "WebP
+    output isn't supported in this browser, so PNG is selected."
+  - In a browser that can encode WebP, a WebP input defaults to WebP and the
+    note is not shown. PNG and JPEG inputs always default to their own format.
 - **BR-11 [A-9] Quality:**
   - **JPEG and WebP:** a whole number from 1 to 100. The default is 85.
   - **PNG:** Lossless, so the quality control is unavailable and the tool says
@@ -179,24 +192,37 @@ are assumptions that are safe for a first version.
   `use-case/image-resizer/index.html` with local CSS and JS files. It appears
   in the Pages catalog in the same way as other cases.
 
-## 5. Open questions (non-blocking)
+## 5. Open questions (all resolved for issue #30)
 
-The assumptions above cover each of these questions for now. Scope review can
-confirm or change them.
+The maintainer accepted the Product Manager's recommended answers
+(`scope.md` §5.1) for issue #30, as recorded in `brief.md`. Each answer keeps
+the assumption already written in section 4, so no criterion changes.
 
 1. **Q1 Limits:** Are 25 MB input, 50 MP decoded input, 8,192 px per output
    side and 16.7 MP output area acceptable (BR-5, BR-6)?
+   **Resolved by the maintainer for #30:** Yes. Keep all four limits.
 2. **Q2 Upscaling:** Should enlarging above 100 % be allowed? The assumption
    is yes, up to 400 % within the limits (BR-7).
+   **Resolved by the maintainer for #30:** Yes. Allow it within BR-6, up to
+   400 % in percentage mode.
 3. **Q3 More input formats:** Should static GIF, AVIF or HEIC be accepted?
    Browser support for these varies, and they are excluded for now.
+   **Resolved by the maintainer for #30:** No. Only PNG, JPEG and WebP
+   (BR-4). Other formats are deferred to a new issue.
 4. **Q4 Other ways to add images:** Should the tool accept images pasted from
    the clipboard (excluded for now), or offer preset sizes such as common
    social-media dimensions (excluded for now)?
+   **Resolved by the maintainer for #30:** No paste and no presets. Deferred
+   to a new issue.
 5. **Q5 JPEG background:** Is white an acceptable fill for transparency, or
    should the visitor choose a colour (BR-12)?
+   **Resolved by the maintainer for #30:** White, with the AC-29 notice. No
+   colour choice.
 6. **Q6 Metadata:** Is removing all metadata acceptable? It is better for
    privacy. Or is an option to keep it needed (BR-13)?
+   **Resolved by the maintainer for #30:** Remove all metadata, with no option
+   to keep it. A dropped colour profile may shift wide-gamut colours slightly;
+   this is accepted.
 
 ## 6. Out of scope
 
@@ -211,6 +237,8 @@ confirm or change them.
 - Saving settings or history between visits, undo/redo, and accounts.
 - Pasting from the clipboard, preset sizes, and choosing the resampling
   algorithm (see Q4 and A-14).
+- Input formats other than PNG, JPEG and WebP, a colour choice for the JPEG
+  fill, and an option to keep metadata (see Q3, Q5 and Q6).
 - Installing as an app, offline caching, or other service worker behavior.
 - Translations other than English.
 
@@ -266,8 +294,19 @@ the message is in a live region that screen readers read out.
   - pixel mode
   - width and height equal to the original
   - aspect-ratio lock on
-  - output format equal to the input format
-  - quality 85 when the format is JPEG or WebP
+  - output format equal to the input format, with one exception (updated for
+    issue #30, maintainer-confirmed): in a browser that cannot encode WebP, a
+    WebP input defaults to PNG, and the visible note "WebP output isn't
+    supported in this browser, so PNG is selected." is shown
+  - quality 85 when the default format is JPEG or WebP; with a PNG default
+    the quality control is unavailable (AC-28)
+
+  To check the exception:
+  - In a browser that can encode WebP, a WebP input defaults to WebP and the
+    note is not shown.
+  - In a browser that cannot encode WebP, a WebP input defaults to PNG and the
+    note is shown. A PNG input defaults to PNG and a JPEG input defaults to
+    JPEG, and the note is not shown for either.
 
 ### Resizing by pixels
 
