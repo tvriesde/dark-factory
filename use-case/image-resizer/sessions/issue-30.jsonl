@@ -14,3 +14,6 @@
 {"agent":"product-manager","type":"reply","to":"triage","outcome":"ready","text":"Scope artifact: use-case/image-resizer/scope.md. Ready for maintainer review only; implementation remains blocked and the delivery verdict is pending."}
 {"agent":"triage","type":"blocked","text":"Paused for maintainer approval of the scope and draft design, and confirmation of the Figma destination. A verified Figma node is required before implementation."}
 {"agent":"triage","type":"end","text":"Prepared the review checkpoint with requirements, draft design, and proposed scope. No implementation or Figma changes were made."}
+{"agent":"triage","type":"decision","text":"The maintainer approved the checkpointed scope and draft design. No Figma destination was confirmed."}
+{"agent":"triage","type":"blocked","text":"Paused until the maintainer confirms the Figma destination. A verified Figma node remains required before implementation."}
+{"agent":"triage","type":"end","text":"Recorded the approval at the checkpoint. No Figma or implementation changes were made."}
