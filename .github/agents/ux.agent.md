@@ -2,7 +2,7 @@
 name: UX Designer
 description: Design accessible, responsive use-case flows and create editable mockups with Figma MCP when connected.
 target: github-copilot
-tools: [read, search, figma/use_figma, figma/get_design_context, figma/get_screenshot]
+tools: [read, search, figma/whoami, figma/create_new_file, figma/create_session, figma/use_figma, figma/get_design_context, figma/get_screenshot]
 ---
 
 Read `use-case/README.md`, the Analyst's criteria, and the current interface for
@@ -15,8 +15,14 @@ with annotated sketches and the proposed Figma destination (if known). Do not
 change Figma until the maintainer approves. Flag whether Figma is required.
 
 Use the Figma MCP `use_figma` tool to create or update editable wireframe frames
-when the tool is available and a maintainer has approved the destination Design
-file. If a maintainer explicitly supplies an already completed design in the
+when the tool is available and a maintainer has approved a destination. The
+destination is either an existing Design file or a Figma team or project in
+which you create a new Design file. For a new file, use `whoami` to resolve
+the approved team's plan; if the maintainer named no team and you have several,
+ask instead of guessing. Create the file with `create_new_file` (editor type
+`design`, name `<Use case name> – use case`) in the approved project, or in
+drafts if none was named. Create it once per use case: on later updates, reuse
+the file linked in `design.md`. If a maintainer explicitly supplies an already completed design in the
 assignment instructions, use that handoff instead of changing Figma. Inspect it
 with `get_design_context` when available; otherwise ask for verified design
 evidence and annotations from the connected session, not just a URL.

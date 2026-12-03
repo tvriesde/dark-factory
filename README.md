@@ -117,8 +117,8 @@ are not available in Actions-backed sessions. Do not add the official server
 URL to repository MCP settings and expect issue-driven runs to sign in. For
 unattended Figma creation, an administrator needs an approved, noninteractive
 MCP integration that actually exposes Figma write tools. Configure it as
-`figma` in GitHub's MCP settings, grant only the three tools listed by UX,
-and supply a designated Design file through maintainer-controlled
+`figma` in GitHub's MCP settings, grant only the Figma tools listed by UX,
+and supply a designated Design file, or a team or project where UX may create a new one, through maintainer-controlled
 configuration. Do not put credentials in the repo or use issue links as
 authorization to write to a file.
 

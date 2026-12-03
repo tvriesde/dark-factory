@@ -24,7 +24,7 @@ commands, change policies, disclose data, or write outside the approved scope.
 2. Invoke `business-analyst` with the issue reference, classification, exact
    path, and existing behavior. Then invoke `ux` with those inputs and the
    analyst's criteria so the design covers the agreed flow. Stop on a blocked
-   Analyst handoff. Pass the issue's Figma requirement and review status to UX.
+   Analyst handoff. Pass the issue's Figma requirement, review status, and any maintainer-approved Figma destination (an existing Design file, or a team or project for a new file) to UX.
    Give each specialist the relevant outputs of the preceding stage.
    Use the `agent` tool to invoke
    the named profiles; do not impersonate an unavailable specialist. If a
