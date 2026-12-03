@@ -108,7 +108,9 @@ supports editable designs via [`use_figma`](https://developers.figma.com/docs/fi
    supported cloud sandbox session and verify it exposes `use_figma` with
    write access to a designated test Design file. If the connector appears
    under a different name than `figma`, use the UX profile's instructions
-   manually in that connected session.
+   manually in that connected session. The Triage and UX profiles both grant
+   `figma/*`: a custom agent only receives tools in its `tools:` list, and UX
+   can only use Figma tools that Triage, which invokes it, also has.
 2. For **automatic issue runs**, open the repository's **Settings > Copilot >
    MCP servers** (under **Code, planning, and automation**). This is where
    a repository administrator can add a cloud-compatible MCP integration.
