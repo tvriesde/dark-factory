@@ -3,17 +3,22 @@
 - **Source issue:** [#30](https://github.com/tvriesde/dark-factory/issues/30)
 - **Use-case path:** `use-case/image-resizer/`
 - **Author:** Product Manager, for issue #30
-- **Inputs reviewed:** `brief.md` (intake, gates), `requirements.md` (AC-1 to
-  AC-46, Q1 to Q6, status `ready`), `design.md` (status `design: draft`, no
-  Figma node).
-- **Scope decision (issue #30):** **`blocked`**, pending maintainer approval.
-  The PM recommends **proceed** with the scope below once it is approved. See
-  §8.
-- **Gates still open (from `brief.md`):**
-  1. The maintainer approves scope and design. **Not yet given.** Nothing in
-     this file counts as approval.
-  2. A verified Figma node is recorded in `design.md`. **None exists yet.**
-     Implementation must not start until both gates are met.
+- **Inputs reviewed:** `brief.md` (intake, gates, maintainer decisions 1 to
+  5), `requirements.md` (AC-1 to AC-46, status `ready`), `design.md` (status
+  `design: approved (Figma gate waived by maintainer for #30)`, §13
+  implementation review), `verification.md` (verdict pass).
+- **Scope decision (issue #30):** **`ready`**. The maintainer approved this
+  scope. See §8.
+- **Delivery verdict (issue #30):** **`ship`**, with the condition and
+  follow-ups in §9.
+- **Gates (from `brief.md`):**
+  1. Maintainer approval of scope and design: **given** in Copilot chat on
+     2026-12-03 (`brief.md` items 1 to 3). The PM does not approve on the
+     maintainer's behalf.
+  2. Verified Figma design before implementation: **waived by the
+     maintainer** for this run (`brief.md` item 5). The annotated wireframes
+     in `design.md` are the design of record. Figma is a later follow-up and
+     does not block delivery.
 
 ## 1. User outcome
 
@@ -144,6 +149,8 @@ safer than JPEG. The tool shows the note "WebP output isn't supported in this
 browser, so PNG is selected."
 
 - **Material decision needed:** The maintainer confirms this exception.
+  **Resolved:** confirmed on 2026-12-03 (`brief.md` item 3); AC-9 and BR-10
+  were updated.
 - **If confirmed:** The Business Analyst updates the wording of AC-9 (and
   AC-30 if needed) for issue #30 before implementation, so verification checks
   the agreed behaviour. The PM does not edit `requirements.md`.
@@ -189,30 +196,62 @@ browser, so PNG is selected."
 ## 8. Scope decision
 
 - **Issue:** #30
-- **Decision:** **`blocked`** (pending maintainer approval)
-- **PM recommendation:** **Proceed** with the must-have set in §3.1, the
-  Should items in §3.2 and the exclusions in §4, using the answers in §5.
-- **Why blocked:** Gate 1 needs maintainer approval of scope and design, and
-  none has been recorded in `brief.md`. Gate 2 needs a verified Figma node, and
-  `design.md` is a draft with no Figma node. The scope content itself has no
-  open blocker.
-- **Decisions needed from the maintainer (Triage asks in Copilot chat):**
-  1. Approve this scope: the must-have list, percentage mode and AC-45 as
-     Should, and the exclusions.
-  2. Confirm or change the answers to Q1 to Q6 (§5.1).
-  3. Approve the UX decisions in §5.2 to §5.5, and the WebP-to-PNG exception
-     to AC-9 (§5.6).
-  4. Name the Figma destination (team and project, or an existing file) so UX
-     can create and verify the node (`design.md` §11, §12).
-- **After approval:** Triage records the decisions in `brief.md`. The BA
-  updates AC-9 if §5.6 is approved. UX creates the Figma frames, verifies the
-  node, records it in `design.md`, and gets the maintainer's review. Only then
-  can the Architect and Developer start. If the maintainer changes the scope,
-  this file is revised for issue #30 before implementation.
+- **Decision:** **`ready`** (updated 2026-12-03; was `blocked` pending
+  maintainer approval).
+- **Basis:** The maintainer approved this scope, accepted the answers to Q1
+  to Q6 and confirmed the UX choices in §5.2 to §5.6, including the
+  WebP-to-PNG exception to AC-9 (`brief.md` items 1 to 3). The BA updated
+  AC-9 and BR-10 for it. The maintainer waived Gate 2 for this run
+  (`brief.md` item 5). The scope in §3 and §4 is unchanged; nothing was
+  widened.
+- **Material decisions still needed:** None.
 
 ## 9. Delivery verdict
 
-**Not yet assessed.** There is no implementation or `verification.md` for
-issue #30 yet. This section will record `ship` or `hold` for issue #30 after
-the PM compares this scope with the changed files, `verification.md`, the
-design status and the remaining risks.
+- **Issue:** #30
+- **Verdict:** **`ship`** (2026-12-03)
+
+### 9.1 Compared
+
+| Check | Finding |
+| --- | --- |
+| Changed files | `index.html`, `styles.css` and `app.js` in `use-case/image-resizer/`, plus the Markdown artifacts and session log in the same directory (the paths listed in `verification.md`). No change to other cases or the catalog is reported; Deployment confirms this in the PR diff. The PM did not edit any implementation file. |
+| `verification.md` | Verdict **pass** for issue #30, on the working tree with recorded sha256 hashes for the three implementation files. |
+| Must-haves (§3.1) | All 41 pass. |
+| Percentage mode (§3.2) | Shipped. AC-13, AC-14, AC-15 and AC-17 and the percentage clauses of AC-9, AC-37 and AC-39 all pass, so the all-or-nothing rule is met (45 must-haves in total). |
+| Core flow | Real-browser evidence for load, resize, format, preview, download and Start over (AC-5, AC-10, AC-25, AC-27, AC-31, AC-36), in Chrome and smoke-tested in Firefox and WebKit. |
+| Design | Approved; Gate 2 waived by the maintainer. UX accepted all six implementation deviations (`design.md` §13). |
+| AC-45 (Should) | Passes after load. Misses in one edge state (D1). Under §3.2 this is a follow-up, not a hold. |
+
+### 9.2 Condition before merge
+
+`verification.md` tested untracked files. Before the delivery PR is merged,
+the committed `index.html`, `styles.css` and `app.js` must match the hashes
+recorded in `verification.md`. If any file differs, the Tester retests and
+this verdict is re-checked. The PM does not approve or merge.
+
+### 9.3 Accepted risks
+
+- **Simulated, emulated or unrun checks:** OS drag and drop (synthetic
+  events), a browser without WebP encoding (simulated), real browser zoom and
+  device rotation (emulated), screen-reader speech (not run; live regions
+  checked in the DOM), real mobile devices (not run), and AC-26 timing on a
+  2-vCPU VM rather than a mid-range laptop (well under 2 s). Each has
+  supporting browser evidence, and none hides a core-flow gap.
+- **D1 (low):** At 1280 × 800, a transparent image with JPEG output shows the
+  transparency notice, which pushes the quality controls below the fold.
+  Everything else, including Download, stays visible, and the page scrolls
+  normally.
+- **Metadata (Q6):** Colour profiles are removed with other metadata, so
+  wide-gamut photos may shift slightly in colour. This was accepted at scope.
+
+### 9.4 Follow-ups (new issues, not part of #30)
+
+1. **D1 / AC-45:** Keep the quality controls above the fold at 1280 × 800
+   when the JPEG transparency notice shows.
+2. **Figma design:** UX creates and verifies the Figma file in the approved
+   destination (`design.md` §11), in a session with Figma tools connected.
+3. **Optional:** Change the `styles.css` comment on desktop target sizes to
+   cite AC-44 instead of AC-41 (`design.md` §13, item 1).
+4. **When devices are available:** Screen-reader speech, real mobile Safari
+   and Chrome Android, and a real browser without WebP encoding.

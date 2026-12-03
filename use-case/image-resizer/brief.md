@@ -31,17 +31,24 @@ scope and draft design checkpoint (commit `9ce64c0`):
    to AC-9.
 4. Figma destination: create a new file in the maintainer's Figma drafts.
 
+Recorded 2026-12-03 for issue #30, from the maintainer in Copilot chat at the
+Figma blocker checkpoint (commit `1b330f5`):
+
+5. Gate 2 (verified Figma design before implementation) is waived for this
+   run. The approved annotated wireframes in `design.md` are the design of
+   record. The maintainer will add a Figma design later; it is not required
+   for delivery.
+
 ## Current stage and next action
 
-- **Stage:** Gate 1 passed. `requirements.md` updated (AC-9 exception, open
-  questions resolved). `design.md` content is final and approved but marked
-  `design: blocked` because Gate 2 (verified Figma design) is unmet.
-- **Blocker:** No Figma MCP server is connected in this Copilot session. The
-  agent profiles grant `figma/*`, but no Figma tools were available to UX, so
-  no draft file, frames or verified node exist.
-- **Pending maintainer decision (asked in Copilot chat):** either connect the
-  Figma MCP server (with write access to drafts) and resume, supply a Figma
-  design for UX to verify in a connected session, or waive Gate 2 and accept
-  the approved annotated wireframes in `design.md`.
-- **Next action:** On resume, UX creates and verifies the Figma draft (or
-  Triage records the waiver), then Architecture writes `architecture.md`.
+- **Stage:** Delivery for issue #30. Tester verdict `pass` (`verification.md`,
+  hashes of `index.html`, `styles.css`, `app.js` confirmed unchanged by
+  Triage); PM verdict `ship` (`scope.md` §9); UX accepted the implementation
+  deviations (`design.md` §13).
+- **Known outside this case:** the Pages deploy on `main` already fails
+  because `use-case/scientific-calculator/` has no `index.html`. This change
+  doesn't cause it, and it isn't in scope.
+- **Follow-ups:** D1 (AC-45 fold with the JPEG transparency notice), Figma
+  design, CSS comment fix, real-device and screen reader checks.
+- **Next action:** Deployment opens the delivery PR into `main` for
+  maintainer review.

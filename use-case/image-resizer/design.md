@@ -3,35 +3,41 @@
 - **Source issue:** [#30](https://github.com/tvriesde/dark-factory/issues/30)
 - **Use-case path:** `use-case/image-resizer/`
 - **Author:** UX Designer, for issue #30
-- **Design status (issue #30):** **`design: blocked`**. Updated 2026-12-03.
+- **Design status (issue #30):** **`design: approved (Figma gate waived by
+  maintainer for #30)`**. Updated 2026-12-03.
   - **Content approved:** The maintainer approved the scope, the answers to
     Q1 to Q6 and every layout choice in this file in Copilot chat (recorded in
     `brief.md`, "Maintainer decisions", commit `9ce64c0`). All open design
     points are now resolved (§12). The wireframes, states, copy and
     interactions below are final for issue #30.
-  - **Why blocked:** Gate 2 in `brief.md` requires a verified Figma design
-    before implementation. The UX session on 2026-12-03 had **no Figma tools
-    connected**. It had no `whoami`, `create_new_file`, `use_figma`,
-    `get_metadata`, `get_screenshot` or `get_design_context`. So UX could not
-    create the approved file, write frames or read anything back. **Nothing
-    has been written to Figma.** No Figma file URL or node ID exists for this
-    case. None is recorded here, and none should be assumed.
-  - **To unblock:** Run UX again in a session with the Figma tools connected
-    and write access to the maintainer's Figma drafts, then follow §11.
-    Alternatively, the maintainer can supply a finished Figma design as a
-    handoff, with design evidence checked in a connected session (not just a
-    URL). The status changes to `design: verified` only after a real node is
-    read back and recorded in §11.
-- **Figma required:** **Yes.** Gate 2 in `brief.md` requires it.
-  Implementation (Architect and Developer) must not start until a verified
-  node is recorded in §11.
+  - **Gate 2 waived:** The maintainer waived Gate 2 (verified Figma design
+    before implementation) for this run (`brief.md`, "Maintainer decisions",
+    item 5). The approved annotated wireframes in this file are the **design
+    of record** for issue #30. Architecture and Developer may start from
+    this file.
+  - **Figma state:** The UX session on 2026-12-03 had **no Figma tools
+    connected**, so **nothing has been written to Figma.** No Figma file URL
+    or node ID exists for this case. None is recorded here, and none should
+    be assumed.
+  - **Follow-up (not blocking):** The maintainer will add a Figma design
+    later. When that happens, run UX in a session with the Figma tools
+    connected (or take a maintainer handoff with design evidence checked in
+    a connected session, not just a URL) and follow §11. Until then, this
+    file wins over any Figma content.
+- **Implementation review (issue #30):** **Accepted.** UX reviewed the
+  built `index.html`, `styles.css` and `app.js` against this file on
+  2026-12-03. All six reported deviations are accepted, and no changes are
+  required (§13). Where §13 differs from the wireframes in §4, §13 wins.
+- **Figma required:** **No, for this run.** Gate 2 is waived by the
+  maintainer for issue #30 (`brief.md` item 5). A Figma file remains a later
+  follow-up and does not block delivery.
 - **Approved Figma destination (issue #30, maintainer in chat):** Create a
   **new Design file in the maintainer's Figma drafts**, with no team or
   project, named **"Image resizer – use case"**. Inside it, use one page and
   section named **"Image resizer · issue #30"** (frames listed in §11). Write
   approval covers this destination only.
-- **Figma file URL / node IDs:** **None yet.** The file has not been created
-  (see "Why blocked" above).
+- **Figma file URL / node IDs:** **None; waived.** The file has not been
+  created (see "Figma state" above).
 - **Criteria covered:** AC-1 to AC-46 from `requirements.md`, including the
   updated AC-9 and BR-10 WebP-to-PNG exception (S13). Percentage mode (AC-13
   to AC-15, AC-17) is a Should in `scope.md`. If it is not shipped, the
@@ -686,19 +692,24 @@ Turn on JavaScript in your browser settings to resize images."
 | Approval | Maintainer, in Copilot chat, 2026-12-03 (recorded in `brief.md`, "Maintainer decisions", item 4). |
 | Destination | A new Design file in the maintainer's Figma **drafts**. No team or project. |
 | File name | Image resizer – use case |
-| File URL | **None. The file has not been created.** |
-| Verified node IDs | **None.** |
+| File URL | **None; waived.** The file has not been created. |
+| Verified node IDs | **None; waived.** |
 | Verification | **Not done.** On 2026-12-03 the UX session had no Figma tools, so nothing could be created or read back. |
-| Status effect | `design: blocked` until a real node is recorded here. |
+| Gate 2 waiver | Maintainer, in Copilot chat, 2026-12-03 (`brief.md`, "Maintainer decisions", item 5). The annotated wireframes in this file are the design of record. |
+| Status effect | `design: approved (Figma gate waived by maintainer for #30)`. The Figma file is a later, non-blocking follow-up. |
 
 **Do not** fill in this table with a guessed or example URL or node ID. Only
 record values that were returned by the Figma tools and then read back.
 
-### 11.2 Steps for the next UX run (with Figma tools connected)
+### 11.2 Steps for the later Figma follow-up (with Figma tools connected)
+
+These steps are a non-blocking follow-up. They do not gate implementation
+for issue #30.
 
 1. Use `whoami` to confirm the signed-in account. The destination is drafts,
    so no team choice is needed. If the account offers no drafts write access,
-   stop and return `blocked` to Triage with that reason.
+   stop and report that to Triage (the follow-up stays open; delivery is not
+   blocked).
 2. Before creating anything, check whether a file named "Image resizer – use
    case" is already linked here. If it is, reuse it. Otherwise, use
    `create_new_file` **once** (editor type `design`, name "Image resizer – use
@@ -711,7 +722,7 @@ record values that were returned by the Figma tools and then read back.
    this file.
 5. Record the file URL, the page or section node ID and the main frame node
    IDs, the date, the tools used for read-back and the criteria covered in
-   §11.1. Then set the status to `design: verified` for issue #30.
+   §11.1. The status may then become `design: verified`.
 
 ### 11.3 Frames to build
 
@@ -777,6 +788,38 @@ Copilot chat on 2026-12-03 (see `brief.md`).
 | 7 | Does the fallback note stay after the user picks another format? | **UX decision:** No. It clears as soon as the user changes the output format, and it does not come back if they pick PNG again for the same image. It shows again only when a new WebP image loads (S13). This keeps AC-9 checkable at load time and avoids a stale message. |
 | 8 | Q1 to Q6 | Accepted as in `requirements.md` and `scope.md` §5.1. They do not change the layout. The copy for limits (25 MB, 50 MP, 8,192 px, 16,777,216 px) stays as in §8. |
 | 9 | Percentage mode is a Should | If it is not shipped, the "Resize by" fieldset is left out entirely (§5, §6). The D04 frame still documents it. |
+| 10 | Gate 2 (verified Figma before implementation) | Waived by the maintainer for this run (`brief.md` item 5). These wireframes are the design of record; Figma is a later follow-up (§11). |
 
-**Remaining blocker:** Only the Figma gate (§11.1). No design content
-questions are open.
+**Remaining blockers:** None. The Figma gate is waived for issue #30, and no
+design content questions are open.
+
+## 13. Implementation review (issue #30)
+
+UX reviewed the files on the working tree of branch
+`use-case/image-resizer-issue-30` on 2026-12-03. The review covered the
+deviations that the Developer reported, measured against this file and AC-1
+to AC-46. This is a design review only. It does not replace the Tester's
+evidence in `verification.md`.
+
+**Outcome: all accepted. No changes are required.**
+
+| # | Deviation (as built) | Decision | Reason and design effect |
+| --- | --- | --- | --- |
+| 1 | From 1024px up, once an image is loaded, the segments, text fields, slider and lock row in the settings card are at least 40px tall. Everywhere else they stay at 44px. | **Accepted** | §3 sets 44px as the target and 24 × 24 as the hard floor. 40px is well above the floor, and the 44px target still applies at 1023px and narrower, including the 320px case in AC-44. The saved height helps keep settings and preview on screen at 1280 × 800 (AC-45). Note: the 24px minimum comes from AC-44 and WCAG 2.5.8, not AC-41 (alt text). The CSS comment cites AC-41; fixing that is optional. |
+| 2 | Width, Keep aspect ratio and Height are stacked in that order at every breakpoint. The §4.2 and §4.3 wireframes showed Width and Height side by side with the checkbox below. | **Accepted; supersedes §4.2 and §4.3** | The side-by-side wireframe gave a visual order (Width, Height, checkbox) that did not match the §6 tab order (Width, checkbox, Height). Stacking makes visual, reading and focus order the same, as principle 4 requires. It matches the mobile layout in §4.4. The chain icon stays next to the checkbox label. |
+| 3 | The limits line ("PNG, JPEG or WebP · up to 25 MB · up to 50 MP") is hidden once an image is loaded. The lead text is also hidden. | **Accepted (matches design)** | The loaded wireframes in §4.2 to §4.4 show no limits line, and §2 marks the lead as empty-state only. AC-4 needs the limits only in the empty state, which still shows them. In the loaded state, the S9 errors state the limit that was broken (AC-22, AC-23). The §2 phrase "limits recap" in the footer is not in the copy deck. The §8 footer copy is the reference. |
+| 4 | The hidden file input has `tabindex="-1"` and `aria-hidden="true"`. The visible Choose button is the only control. | **Accepted (matches §5)** | §5 already makes the button the single tab stop and gives the input `tabindex="-1"`. Hiding the input from assistive technology removes a duplicate, unlabelled control. The button keeps its visible name, which changes from "Choose image" to "Choose another image" in the same DOM position (AC-37, AC-39). |
+| 5 | At 600px and narrower, Download, the "Saves as" caption and Start over are stacked and full width. From 601px up, they sit in one wrapping row in the same order. | **Accepted (matches §4.4)** | The mobile wireframe already shows this stack. From 601px up, the caption sits between the two buttons, not under them as in §4.2 and §4.3. This is accepted because principle 4 forbids CSS reordering, the caption describes Download, and the row saves height for AC-45. |
+| 6 | Before decoding, the file is checked to be complete. A truncated file shows the S9 "couldn't be read" error. | **Accepted (no design change)** | This adds no new UI. It uses the existing S9 state, the §8 "Err: unreadable" copy and the alert region. An image that is already loaded stays unchanged, as principle 3 and AC-24 require. |
+
+**Also checked, no change required:**
+
+- Focus moves to "Choose image" on Start over (AC-36).
+- If Download becomes disabled while it has focus, focus moves to Start
+  over, the next control (§6).
+- The S13 fallback note and the several-files notice join the load status
+  message, as specified in S13 and S10.
+
+**Criteria affected by this review:** AC-4, AC-24, AC-37, AC-39, AC-44 and
+AC-45. Coverage of AC-1 to AC-46 in §10 is unchanged. The Tester confirms
+them in `verification.md`.
