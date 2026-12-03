@@ -1,9 +1,10 @@
 # Dark Factory
 
 The [Copilot cloud agent profiles](.github/agents) take an issue from intake
-to a published HTML prototype. Results are committed to a feature branch in this
-repository and delivered in one issue-linked pull request. See
-[`use-case/`](use-case/README.md) for the directory and preview conventions.
+to a published HTML prototype. The issue only starts the work; the brief,
+requirements, design, scope, architecture, and test evidence live beside
+the prototype in `use-case/<slug>/`. The team delivers them in one
+issue-linked pull request. See the [artifact owners and handoff contract](use-case/README.md#repository-artifacts).
 
 | Agent | Handoff |
 | --- | --- |
@@ -12,7 +13,7 @@ repository and delivered in one issue-linked pull request. See
 | UX Designer | Designs responsive flows and states; returns verified Figma frames or a clearly labeled wireframe fallback. |
 | Product Manager | Sets the smallest useful scope, then decides whether the tested result is ready. |
 | Architect | Specifies the files, interactions, technical constraints, and verification approach. |
-| Developer | Creates or updates the HTML and design notes in the selected directory. |
+| Developer | Creates or updates the prototype from the approved artifacts. |
 | Tester | Checks the actual prototype in the browser and reports evidence against the criteria. |
 | Deployment | Verifies the generated Pages catalog and opens the PR into `main` for maintainer review. |
 
@@ -39,7 +40,7 @@ GitHub, not loaded from the repository. Use these settings:
 | Trigger | **When an issue is created**; no title filter, so plain issues also reach Triage. |
 | Actors | Require repository write access. Do not enable Copilot-originated triggers. |
 | Write scope | **Only this issue** (including resources created during the run). |
-| GitHub tools | Read issue, get file, search PRs, add issue comment, commit and push changes, create PR. No merge, issue close, or reviewer assignment tools. |
+| GitHub tools | Read issue, get file, search PRs, commit and push changes, create PR. No issue comments, merge, issue close, or reviewer assignment tools. |
 | Custom agent allowlist | `business-analyst`, `ux`, `product-manager`, `architecture`, `developer`, `tester`, `deployment` (profile stems); configure through the automation tooling that exposes `allowed_custom_agents`. |
 
 Use this automation prompt:
@@ -47,25 +48,28 @@ Use this automation prompt:
 > For the issue that triggered this run, read
 > `.github/agents/triage.agent.md` and `use-case/README.md`. Follow Triage's
 > instructions as the coordinator. Invoke the named specialist profiles using
-> the custom-agent tool and pass their actual outputs to the next stage. Keep
-> the working changes in this run and publish only after the required checks.
+> the custom-agent tool and use the files in `use-case/<slug>/` as the handoff.
+> Checkpoint paused work on a feature branch. Put any question for the
+> maintainer in the session summary for a reply in Copilot chat, not in an
+> issue comment. Publish only after the required checks.
 > If you cannot invoke a required specialist, test the actual changes, or
 > publish to this repository with the granted tools, report the blocker.
 
 Before enabling it for routine use, confirm in a smoke run that the cloud
-session can invoke the named profiles, share implementation changes with
-Tester and Deployment, and let Deployment publish one issue-linked PR with
-the selected tools. If the
+session can invoke the named profiles, share artifacts and implementation,
+push and resume a checkpoint, and let Deployment open one issue-linked PR
+with the selected tools. If the
 automation cannot run the profiles, use the manual Triage entry point rather
 than allowing it to skip the specialists.
 
-Scope review before implementation is optional per issue. Selecting **Pause for maintainer approval** stops
-after scope and draft design, before implementation or any Figma write. To
-resume, have a maintainer start Triage on that same issue and explicitly
-approve the recorded scope and, if applicable, Figma destination in the
-assignment instructions. Once Deployment opens the PR, a maintainer reviews
-and merges it in GitHub. The agents never approve or merge it. To enforce
-review in GitHub itself, configure a pull request review rule for `main`.
+Selecting **Pause for maintainer approval** stops after scope and draft design,
+before implementation or any Figma write. Triage asks for scope approval and
+any other workflow decisions in Copilot chat, never in issue or PR comments.
+If the run has no interactive chat, it saves a checkpoint and leaves the
+question in its final summary. A maintainer can resume in Copilot chat with the
+use-case path, checkpoint branch or PR, and their decision. This does not
+replace GitHub PR review: once Deployment opens the PR, only a maintainer
+reviews, approves, and merges it.
 
 ## Publish to GitHub Pages
 
@@ -119,14 +123,15 @@ unattended Figma creation, an administrator needs an approved, noninteractive
 MCP integration that actually exposes Figma write tools. Configure it as
 `figma` in GitHub's MCP settings, grant only the Figma tools listed by UX,
 and supply a designated Design file, or a team or project where UX may create a new one, through maintainer-controlled
-configuration. Do not put credentials in the repo or use issue links as
-authorization to write to a file.
+configuration. Before writing, UX still needs a maintainer's chat approval of
+the destination recorded in `brief.md`. Do not put credentials in the repo or
+use issue links as authorization to write to a file.
 
 Until then, an automatic run produces annotated desktop and mobile wireframes
 in `design.md`. If the issue opts into **Require a verified Figma design**,
-the run stops instead. For a Figma-required issue, a maintainer can use UX in
-a connected client and pass the verified node link and design evidence back
-to Triage when starting the issue again.
+the run checkpoints and stops instead. A maintainer can use UX in a connected
+client and supply the verified node link and design evidence when resuming
+from that checkpoint.
 
 GitHub references: [custom agent syntax](https://docs.github.com/en/copilot/reference/custom-agents-configuration),
 [creating custom agents](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents),

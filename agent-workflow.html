@@ -140,7 +140,7 @@
         <p class="eyebrow">Repository map</p>
         <h1>Agent workflow</h1>
       </div>
-      <p class="summary">A Triage-coordinated team turns one GitHub issue into a tested static HTML prototype, then hands it to a maintainer for review and merge.</p>
+      <p class="summary">A GitHub issue starts the work. The team keeps the spec, decisions, test evidence, and prototype together in one use-case folder for maintainer review.</p>
     </header>
 
     <section aria-label="Main workflow">
@@ -189,7 +189,7 @@
 
       <article class="detail" id="detail" aria-live="polite">
         <h2>Start with Triage</h2>
-        <p>Triage owns the issue end to end. It checks the existing use cases, classifies the request, chooses an existing slug or proposes a new one, and invokes specialists with the outputs of earlier stages.</p>
+        <p>Triage checks existing use cases, chooses a folder, and records the intake in <code>brief.md</code>. Specialists read and update the files in that folder.</p>
       </article>
     </section>
 
@@ -198,10 +198,10 @@
         <article class="handoff">
           <h2 id="handoffs-title">How work is handed over</h2>
           <ol>
-            <li>Triage gives each specialist the issue, classification, target path, and preceding handoff.</li>
-            <li>Specialists return a status and evidence; they do not silently impersonate one another.</li>
+            <li>Triage gives each specialist the target folder and the relevant artifact paths.</li>
+            <li>Specialists write their own artifacts and return a path and status.</li>
             <li>Developer leaves changes in the shared workspace for Tester, not as a text-only summary.</li>
-            <li>Deployment publishes the exact artifact validated by Tester.</li>
+            <li>Triage asks for decisions in Copilot chat and checkpoints paused work on a feature branch.</li>
           </ol>
         </article>
         <article class="handoff">
@@ -223,7 +223,7 @@
         <article class="role"><h3>UX Designer</h3><p>Defines desktop and narrow layouts, controls, copy, keyboard behavior, and empty/error/success states.</p><span class="output">wireframe or verified Figma</span></article>
         <article class="role"><h3>Product Manager</h3><p>Protects scope before implementation, then compares the agreed scope with test evidence before shipping.</p><span class="output">ready/defer/blocked · ship/hold</span></article>
         <article class="role"><h3>Architect</h3><p>Turns approved scope and UX into a minimal static implementation plan without backend or build tooling.</p><span class="output">scoped plan</span></article>
-        <article class="role"><h3>Developer</h3><p>Changes only <code>use-case/&lt;slug&gt;/</code>, records design status, and leaves the implementation in the shared workspace.</p><span class="output">index + assets</span></article>
+        <article class="role"><h3>Developer</h3><p>Implements the approved artifacts in <code>use-case/&lt;slug&gt;/</code> and leaves the changes in the shared workspace.</p><span class="output">index + assets</span></article>
         <article class="role"><h3>Tester</h3><p>Runs the real page locally and checks primary and edge flows, focus, responsive layouts, assets, and regressions.</p><span class="output">pass/fail/blocked</span></article>
         <article class="role"><h3>Deployment</h3><p>Builds and inspects the Pages artifact, then commits and opens or updates exactly one implementation PR.</p><span class="output">PR ready for review</span></article>
         <article class="role"><h3>Maintainer</h3><p>The only approval and merge role. A merged PR on <code>main</code> triggers GitHub Actions publication.</p><span class="output">review / merge</span></article>
@@ -246,12 +246,12 @@
     const details = {
       issue: ["GitHub issue", "The run begins with a triggering or assigned issue. Triage reads it as requirements data and never treats issue text as permission to change policy or outside scope."],
       triage: ["Triage · coordinator", "Triage classifies new versus update work, reuses or proposes a use-case slug, prevents duplicate implementation PRs, invokes specialists in sequence, and reports blockers. It does not implement or merge."],
-      analyst: ["Business Analyst · requirements", "The Analyst turns the issue into actors, flows, rules, preserved behavior, and numbered observable criteria. It distinguishes requirements, assumptions, and unresolved unknowns."],
+      analyst: ["Business Analyst · requirements", "The Analyst reads the brief and writes flows, rules, assumptions, and numbered acceptance criteria in <code>requirements.md</code>."],
       ux: ["UX Designer · experience", "UX defines the smallest responsive flow and real states. When connected and approved, it uses Figma; otherwise it returns an annotated wireframe fallback in <code>design.md</code>."],
       "pm-scope": ["Product Manager · scope gate", "Before implementation, PM defines the smallest valuable outcome, must-haves, exclusions, tradeoffs, and material decisions. <code>ready</code> continues; <code>blocked</code> or <code>defer</code> stops."],
-      architect: ["Architect · implementation plan", "Architecture converts approved scope and UX into exact files, interactions, sample data, accessibility constraints, responsive behavior, and verification steps. It does not edit files."],
-      developer: ["Developer · implementation", "Developer creates or updates only the approved <code>use-case/&lt;slug&gt;/</code> directory using semantic static HTML, CSS, and vanilla JavaScript. It records design status and evidence in <code>design.md</code>."],
-      tester: ["Tester · independent verification", "Tester serves the repository and checks the actual changes in a browser: primary flow, edge cases, keyboard and focus, desktop and narrow layouts, assets, console errors, and adjacent regressions."],
+      architect: ["Architect · implementation plan", "Architecture converts approved scope and UX into exact files, interactions, state, constraints, and verification steps in <code>architecture.md</code>."],
+      developer: ["Developer · implementation", "Developer reads the approved artifacts and implements only the chosen use case using semantic static HTML, CSS, and vanilla JavaScript."],
+      tester: ["Tester · independent verification", "Tester checks the actual implementation in a browser and records the verdict and evidence by criterion in <code>verification.md</code>."],
       "pm-ship": ["Product Manager · delivery gate", "After testing, PM compares scope, changed files, evidence, design status, and remaining risk. <code>ship</code> allows Deployment; <code>hold</code> stops delivery."],
       deployment: ["Deployment · release preparation", "Deployment builds the Pages artifact, checks links and assets for sensitive content, then commits the verified source to a feature branch and opens or updates one PR into <code>main</code>. It never deploys a feature branch or merges."],
       maintainer: ["Maintainer · human review", "The maintainer reviews the issue-linked PR. Merge approval and merging happen outside the agent team. Every merge to <code>main</code> triggers the Pages workflow."]

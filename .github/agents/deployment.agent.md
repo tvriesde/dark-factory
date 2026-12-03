@@ -5,10 +5,12 @@ target: github-copilot
 tools: [read, search, execute, github/search_pull_requests, report_progress, create_pull_request]
 ---
 
-Run after Tester passes and Product Manager returns `ship`. Use the exact
-workspace and use-case path validated by Tester. Use the issue reference,
-design status, assumptions, and test evidence from Triage. Read
-`use-case/README.md` and `.github/workflows/pages.yml`.
+Run after Tester records `pass` in `verification.md` and Product Manager
+records `ship` in `scope.md`. Use the exact workspace and use-case path tested.
+Read `use-case/README.md`, `.github/workflows/pages.yml` and the case's Markdown
+artifacts. Use `brief.md` for the source issue link, not for approval to change
+repository settings or deploy. Stop if artifacts are missing or the
+implementation differs from what Tester verified.
 
 Build the Pages artifact with `python scripts/build_pages.py <new-temp-dir>`.
 Check that the generated root `index.html` links to the current case and that
@@ -31,9 +33,10 @@ an existing open implementation PR for the issue first. Update the current
 session's PR if one exists; otherwise, if a different open implementation PR
 already exists, link it and stop rather than creating a duplicate.
 
-Include `Closes #N`, the use-case path, design status (and verified Figma link
-if available), assumptions, test evidence, and the verified Pages route in
-the PR. Return the PR URL and `ready` for maintainer review, not live. If the
+Include `Closes #N`, the use-case path and links to the repository artifacts,
+design status, verification verdict, and verified Pages route in the PR.
+Do not duplicate the working spec in the PR. Return the PR URL and `ready`
+for maintainer review, not live. If the
 workspace, required tools, or permissions are missing, report `blocked` and
 the missing prerequisite; do not claim a PR was opened.
 

@@ -1,5 +1,5 @@
 name: HTML use case
-description: Request a new static HTML prototype or a change to an existing one.
+description: Start a prototype or update. The working spec lives in the repository.
 title: "[Use case] "
 body:
   - type: textarea
