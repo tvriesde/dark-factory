@@ -1,11 +1,11 @@
 # Image resizer — design checkpoint
 
 - **Source:** [tvriesde/dark-factory #30](https://github.com/tvriesde/dark-factory/issues/30)
-- **Design:** `draft` — text wireframes for maintainer review; not approved or ready for implementation.
-- **Coverage:** [requirements.md](requirements.md) AC-01 through AC-08. Coverage below is design intent, not verification.
+- **Design:** `blocked` — the maintainer approved the draft, but this session has no connected Figma MCP tools to create editable frames or verify a node. The wireframes below are preserved; they do not satisfy the Figma gate.
+- **Coverage:** The approved wireframes address [requirements.md](requirements.md) AC-01 through AC-08 as mapped below. No Figma or implementation verification has been performed.
 - **Current interface:** New case; there is no existing image resizer to update.
-- **Figma required:** Yes. **Verified Figma is pending**; no Figma design or verified node link is claimed. Proposed destination: one editable Design file, **Image resizer – use case**, in a maintainer-approved project or drafts if no project is named, unless the maintainer identifies an existing Design file. No destination is known or approved yet.
-- **Review gate:** Triage pauses at the checkpoint for explicit maintainer approval of scope and this draft, and confirms the Figma destination in Copilot chat. Only after that approval and destination confirmation may the design be finalized in Figma and its node verified. Implementation waits for the verified node. No Figma changes at this checkpoint.
+- **Figma required:** Yes. The approved destination is **Figma Drafts**, for one new editable Design file named **Image resizer – use case**. No Figma file was created or changed in this session, and no verified node link is available. Write access to Drafts could not be checked.
+- **Gate:** [brief.md](brief.md) records approval of the scope and draft at `90841ee` and approval of the Figma destination at `1321479`. The first incomplete gate is Figma finalization and node verification. Architecture and implementation remain on hold.
 
 ## Annotated wireframes
 
@@ -122,9 +122,9 @@ In all four overlays, the Result section has no preview or download. On desktop 
 - Keep focus on the initiating control for file selection, resize success and output failure; do not jump to the preview. Keep the focused Resize button in place while processing. Announce decoded dimensions, progress, result clearing (once when a result is removed) and readiness in a polite status region. Announce actionable file and output errors once and keep them visible; associate file errors with the picker. Keep routine status announcements separate from field errors read on focus.
 - If an asynchronous update removes a focused **Download PNG** control, return focus to the usable **Resize** control, or to the picker if there is no valid source. Do not move focus when it is already on an unaffected control.
 
-## Maintainer checkpoint
+## Criterion coverage
 
-| Criterion | What to review in this draft |
+| Criterion | What the approved wireframes cover |
 | --- | --- |
 | AC-01 | Local-only promise and workflow, including offline use and leaving the original untouched. Verify network behavior later on the implementation. |
 | AC-02 | First-load disabled actions and no-result prompt; cancel is a no-op both before selection and after success. |
@@ -135,4 +135,4 @@ In all four overlays, the Result section has no preview or download. On desktop 
 | AC-07 | Immediate invalidation on either edit or confirmed replacement; no stale results, even if an old resize completes later. |
 | AC-08 | Generation failure shows the retry instruction and preserves the source and targets without a download. |
 
-Ask the maintainer to review the two layouts, keyboard flow and recovery states, and confirm the proposed PNG/JPEG input, PNG output, dimension limits and stretch behavior as part of the scope and draft review. Record approval and the approved Figma destination in the brief before proceeding; if changes are requested, revise the checkpoint for review.
+Resume in a session with connected Figma MCP tools and write access to the approved Drafts destination. Finalize the desktop and narrow layouts and their states as editable frames using synthetic examples only. Inspect the resulting frames, then record the verified node link and criterion coverage here before handing off to architecture.

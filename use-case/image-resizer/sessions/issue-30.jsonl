@@ -17,3 +17,10 @@
 {"agent":"triage","type":"decision","text":"The maintainer approved the checkpointed scope and draft design. No Figma destination was confirmed."}
 {"agent":"triage","type":"blocked","text":"Paused until the maintainer confirms the Figma destination. A verified Figma node remains required before implementation."}
 {"agent":"triage","type":"end","text":"Recorded the approval at the checkpoint. No Figma or implementation changes were made."}
+{"agent":"triage","type":"decision","text":"The maintainer approved Figma Drafts as the destination for a new image resizer design file."}
+{"agent":"triage","type":"handoff","to":"ux","text":"Finalize the approved design in Figma Drafts and verify its node. If Figma access is unavailable, record the blocker in the design artifact."}
+{"agent":"ux","type":"summary","text":"Updated the image resizer design record with maintainer approvals and the approved Figma Drafts destination. Preserved the responsive wireframes and coverage for all eight criteria."}
+{"agent":"ux","type":"blocked","text":"This session has no connected Figma tools, so Drafts write access could not be checked and no editable frames or node could be verified."}
+{"agent":"ux","type":"reply","to":"triage","outcome":"blocked","text":"The image resizer design is blocked. Resume with connected Figma tools and write access to the approved Drafts destination. Record a verified node before architecture or implementation."}
+{"agent":"triage","type":"blocked","text":"The approved Figma destination is recorded, but the design cannot be verified without a connected Figma session."}
+{"agent":"triage","type":"end","text":"Checkpointed the destination approval and design blocker. Architecture and implementation have not started."}
