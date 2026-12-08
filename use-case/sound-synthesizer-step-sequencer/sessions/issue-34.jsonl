@@ -1,0 +1,14 @@
+{"agent":"triage","type":"start","issue":34,"title":"Sound synthesizer and step sequencer","text":"Opened a new static use case for issue 34. A verified Figma design is required before implementation."}
+{"agent":"triage","type":"handoff","to":"business-analyst","text":"Define the user flows, rules, assumptions, and numbered acceptance criteria for the new sound synthesizer and step sequencer."}
+{"agent":"business-analyst","type":"summary","text":"Defined flows, assumptions, acceptance criteria, and the Figma gate for issue 34."}
+{"agent":"business-analyst","type":"reply","to":"triage","outcome":"ready","text":"Requirements are ready for design and scope review; no blocking questions remain."}
+{"agent":"triage","type":"handoff","to":"ux","text":"Design the issue 34 flows and responsive interface, and create and verify the required Figma design using MCP if available."}
+{"agent":"ux","type":"summary","text":"Created responsive sketches and interaction specifications in design.md."}
+{"agent":"ux","type":"blocked","text":"Figma MCP and an approved destination are unavailable; the required design and node verification remain incomplete."}
+{"agent":"ux","type":"reply","to":"triage","outcome":"blocked","text":"Ask the maintainer to connect writable Figma MCP and approve a destination in chat before implementation."}
+{"agent":"triage","type":"handoff","to":"product-manager","text":"Review the issue 34 requirements and draft design, record the scope decision, and identify any delivery gate blockers."}
+{"agent":"product-manager","type":"summary","text":"Recorded the issue 34 scope, exclusions, tradeoffs, and delivery status."}
+{"agent":"product-manager","type":"blocked","text":"The mandatory MCP-created Figma design and verified node are missing. Implementation must wait."}
+{"agent":"product-manager","type":"reply","to":"triage","outcome":"blocked","text":"Scope is blocked and delivery is on hold. Arrange Figma access and destination authorization; no separate scope approval was requested."}
+{"agent":"triage","type":"blocked","text":"Figma MCP is unavailable and no writable destination is authorized. A verified Figma design is required before implementation."}
+{"agent":"triage","type":"end","outcome":"blocked","text":"Checkpoint the intake artifacts and resume UX after Figma access and destination authorization are provided in chat."}
