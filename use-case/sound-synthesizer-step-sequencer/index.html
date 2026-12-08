@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Loop Studio — Sound synthesizer &amp; step sequencer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2371844b'/%3E%3Cpath d='M8 16h3l3-7 5 14 3-7h2' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="sequencer.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow"><span class="brand-mark" aria-hidden="true">✳</span> LOOP STUDIO <span class="eyebrow-divider">/</span> SOUND LAB 01</p>
+        <h1>Make a little <em>noise.</em></h1>
+        <p class="intro">A sound synthesizer &amp; step sequencer for ideas worth repeating.</p>
+      </div>
+      <div class="header-note"><span class="note-icon" aria-hidden="true">↗</span><span>Just you and the sound.<br>Everything resets on reload.</span></div>
+    </header>
+
+    <noscript><div class="notice">This instrument needs JavaScript to edit notes and play sound. Enable JavaScript and reload to get started.</div></noscript>
+    <div id="app" hidden>
+      <section class="transport panel" aria-label="Transport and tempo">
+        <div class="transport-main">
+          <div class="section-kicker"><span class="section-number">01</span> TRANSPORT</div>
+          <div class="transport-action">
+            <button type="button" class="play-button" id="play"><span class="play-icon" aria-hidden="true">▶</span><span id="play-label">Play</span></button>
+            <div class="transport-state"><span class="status-dot" aria-hidden="true"></span><span id="transport-status">Sequence stopped</span><small>16 steps · 4 beats</small></div>
+          </div>
+        </div>
+        <form class="tempo-form" id="tempo-form" novalidate>
+          <label for="tempo">Tempo <span class="label-detail">/ BEATS PER MINUTE</span></label>
+          <div class="tempo-controls">
+            <input id="tempo" type="text" inputmode="numeric" value="120" autocomplete="off" aria-describedby="tempo-help tempo-applied tempo-error">
+            <span class="bpm-label">BPM</span>
+            <button class="button button-outline" type="submit">Apply</button>
+          </div>
+          <p class="field-help"><span id="tempo-applied">Applied: 120 BPM</span><span aria-hidden="true"> · </span><span id="tempo-help">Range: 40–240</span></p>
+          <p class="field-error" id="tempo-error"></p>
+        </form>
+        <p class="transport-message" id="transport-message"></p>
+      </section>
+
+      <div class="workspace">
+        <section class="sequence panel" aria-labelledby="sequence-heading">
+          <div class="panel-top">
+            <div><p class="section-kicker"><span class="section-number">02</span> THE PATTERN</p><h2 id="sequence-heading">Your sequence<span class="heading-dot">.</span></h2></div>
+            <span class="tag">16 STEPS</span>
+          </div>
+          <p class="section-description">Choose a step, then enable it and find its pitch.</p>
+          <div class="grid-legend"><span><strong>✓</strong> selected</span><span><strong>▶</strong> playing</span><span class="legend-note">ONE LOOP, ENDLESS POSSIBILITIES</span></div>
+          <fieldset class="step-fieldset">
+            <legend class="sr-only">Select a step to edit</legend>
+            <div class="step-grid" id="step-grid"></div>
+          </fieldset>
+          <div class="sequence-footer"><span>Four steps per beat.</span><span>01 — 16 <span aria-hidden="true">↻</span></span></div>
+        </section>
+
+        <aside class="control-column" aria-label="Step and sound controls">
+          <section class="editor panel" aria-labelledby="editor-heading">
+            <div class="panel-top"><div><p class="section-kicker"><span class="section-number">03</span> THE NOTE</p><h2 id="editor-heading">Selected step<span class="heading-dot">.</span></h2></div><span class="step-badge" id="selected-badge">01</span></div>
+            <p class="editor-caption" id="selected-caption">Step 1 selected</p>
+            <label class="enable-control"><input type="checkbox" id="enabled"><span id="enable-label">Enable step 1</span><span class="enable-hint">NOTE / REST</span></label>
+            <div class="field"><label for="pitch">Pitch</label><select id="pitch"></select></div>
+            <button class="button preview-button" type="button" id="preview"><span aria-hidden="true">▷</span> Preview note</button>
+            <p class="helper" id="preview-help">Preview plays the pitch even when the step is a rest.</p>
+          </section>
+
+          <section class="sound panel" aria-labelledby="sound-heading">
+            <div class="panel-top"><div><p class="section-kicker"><span class="section-number">04</span> THE SOUND</p><h2 id="sound-heading">Shape it<span class="heading-dot">.</span></h2></div><span class="sound-symbol" aria-hidden="true">≈</span></div>
+            <div class="field"><label for="waveform">Waveform</label><select id="waveform"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option></select></div>
+            <div class="field volume-field"><div class="field-line"><label for="volume">Volume</label><output id="volume-value" for="volume">30%</output></div><input id="volume" type="range" min="0" max="100" step="1" value="30"></div>
+          </section>
+        </aside>
+      </div>
+      <footer class="footer"><span>LOOP STUDIO <span aria-hidden="true">✳</span></span><span>MADE FOR PLAYING AROUND.</span></footer>
+    </div>
+    <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+</body>
+</html>
