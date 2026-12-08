@@ -87,7 +87,7 @@ h2 { font-size: 23px; letter-spacing: -.045em; line-height: 1.15; margin-bottom:
 .field select { display: block; width: 100%; min-height: 44px; padding: 8px 11px; margin-top: 8px; border: 1px solid #788572; border-radius: 7px; background: #fff; }
 .preview-button { width: 100%; margin-top: 17px; background: #f4f6ef; border-color: #788572; }
 .preview-button span { margin-right: 6px; font-size: 16px; }
-.preview-button:disabled { cursor: not-allowed; color: #687064; background: #eceee9; }
+.preview-button:disabled { cursor: not-allowed; color: #60675c; background: #eceee9; }
 .helper { color: #646c5e; font-size: 11px; line-height: 1.5; margin: 9px 0 0; }
 .sound-symbol { color: #71844b; font-family: Georgia, serif; font-size: 38px; line-height: .8; }
 .field-line { display: flex; align-items: center; justify-content: space-between; }

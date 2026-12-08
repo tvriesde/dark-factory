@@ -6,9 +6,10 @@
   annotated-wireframe handoff in `design.md` meets it. Architecture and
   implementation may proceed within this scope; no separate scope or design
   approval pause was requested.
-- **Delivery verdict:** `hold` — the independent retest for issue #34 is
-  `blocked`, not passing. Physical listening, accessibility and complete
-  responsive interaction evidence for must-haves remains missing.
+- **Delivery verdict:** `ship` for the tested snapshot — independent
+  verification passes the required feasible checks. The maintainer authorized
+  the unavailable physical-device listening and screen-reader checks as
+  explicit limitations; neither is represented as passed.
 
 ## User outcome and smallest valuable scope
 
@@ -60,54 +61,61 @@ is waived or deferred:
 The maintainer's chat decision, recorded in `brief.md`, supersedes the
 original Figma gate. Revised AC-1 retains a design handoff requirement, met
 by the issue-linked, ready 1280 px and 320 px annotated wireframes and
-interaction notes in `design.md`. This decision does not waive any other
-criterion or independent delivery review.
+interaction notes in `design.md`. The maintainer separately authorized
+proceeding without physical-device listening and unavailable screen-reader
+testing; these remain disclosed unrun checks, not waived product behavior.
 
 No material decision is currently needed to proceed. Resolve any proposed
 material scope change explicitly rather than silently widening or reducing
 the agreed scope.
 
-## Delivery review and follow-up
+## Delivery review — issue #34
 
-Reviewed on 2026-12-08 against issue #34's agreed scope and independent
-retest in `verification.md`:
+- **Delivery verdict: `ship` for the tested snapshot.** The independent
+  `verification.md` verdict is pass for required feasible checks, with
+  evidence for AC-1–AC-17 and the core configure, audition, sequence, edit,
+  stop and replay flow. No must-have is marked failed or blocked. The
+  maintainer's 2026-12-08 authorization accepts the unavailable
+  physical-device listening and screen-reader checks as delivery limitations;
+  it does not waive product behavior or represent those checks as passed.
+- **Design:** `design.md` remains ready and revised AC-1 is met by the
+  annotated 1280/320 wireframes and interaction handoff. The Figma waiver is
+  recorded; no Figma work is claimed.
+- **Implementation review:** Inspected the case's actual `index.html`,
+  `styles.css` and `sequencer.js`. They implement the bounded static
+  single-pattern instrument, local audio controls/scheduling, and responsive
+  interface without widening the agreed feature scope. The inline favicon
+  removes the reported missing-icon request. Independent retest measured
+  disabled Preview text contrast at 5.0036:1, above the 4.5:1 target.
+- **Verified snapshot:** `verification.md` identifies tested base
+  `fdd6edb3682cd5b23074da8c2bc194c1ade5124b` and tested working-tree
+  implementation hashes: `index.html`
+  `528cd628bf4a675c3f2ff2e60441e2caea037ded718219ca3e2a701c84d7418c`,
+  `styles.css`
+  `dce2de722605370fc86b245d079c41490db74e58d3a63ba672bca31804853269`,
+  and `sequencer.js`
+  `7b4e7ec0c30ba73b04076141aad8c7bc78382cdf57e51da72900da3b6f7e2537`.
+  The tester states `sequencer.js` is unchanged from the prior tested
+  snapshot; index and styles contain the favicon and contrast fixes. These
+  are working-tree contents, not a claim that they are committed at HEAD.
+  Delivery must use this tested implementation snapshot; any implementation
+  change requires retest.
+- **Accepted limitations and residual risks:** Physical listening of
+  Preview, waveform/volume differences and the full sequence was not run;
+  browser audio-graph evidence verifies generated signals and timing, not
+  that a person heard output from a physical device. Screen-reader
+  navigation/announcements were not run; browser accessibility snapshots,
+  keyboard checks and visible focus are the available evidence. Web Audio
+  cannot reliably identify muted/disconnected physical output, and measured
+  audio-clock timing does not guarantee speaker/OS latency or performance
+  through arbitrary foreground stalls. These are explicit limitations, not
+  passing test results. Browser checks did pass the favicon fix, responsive
+  widths, feasible keyboard/control flows, audio graph behaviors, recovery,
+  and the quantitative contrast retest.
 
-- The ready annotated design satisfies revised AC-1; the maintainer waived
-  Figma, not independent verification or any other must-have.
-- The actual `index.html`, `styles.css` and `sequencer.js` were inspected:
-  they implement the local single-pattern interface, controls, audio
-  scheduling and responsive layout within the agreed boundaries. The
-  tester's working-tree snapshot reports those three files and
-  `architecture.md` as untracked, and the brief, requirements, design,
-  scope and session log as modified; `verification.md` records the retest.
-  The tester identifies base `ebaf5ca` and content hashes. A repository-wide
-  change list and current hashes could not be independently confirmed with
-  the available file-reading tools; Triage must reconcile the full diff and
-  tested implementation snapshot before delivery.
-- The tester passed AC-1, AC-3–AC-4, AC-8–AC-9 and AC-11–AC-15, including
-  retests of the two prior audio-recovery defects. AC-2, AC-5–AC-7, AC-10
-  and AC-16–AC-17 remain blocked. Browser-rendered audio and programmed
-  playhead evidence are useful but do not establish physical audibility,
-  waveform and volume perception, or the complete audible core flow.
-  Screen-reader announcements, complete contrast and control operation at
-  both required widths remain unverified. Timing measurements are of
-  rendered audio, not a guarantee of speaker or operating-system latency.
-- A minor favicon 404 remains; it is not by itself a reason to waive or
-  fail a must-have. The brief's stage and next action still describe the
-  earlier checkpoint and need updating by Triage. Web Audio cannot reliably
-  detect muted or disconnected physical output; arbitrary foreground stalls
-  also cannot be guaranteed away. Escalate to Triage if AC-15 or AC-8 is
-  interpreted as requiring those universal guarantees.
-
-**Next actions:** Arrange independent checks on an unmuted physical device:
-listen to Preview, all waveforms and volume changes, the full programmed
-notes-and-rests loop, live edits and Stop/replay, and repeat audition and
-playback offline after loading. Complete screen-reader announcements and
-contrast checks, and operate every control and error state at 320 and
-1280 px. Record results against the tested implementation hashes, or retest
-after implementation changes; reconcile the full changed-path list and the
-minor favicon issue. Triage should update the brief and arrange the missing
-checks. Reconsider delivery only with an independent passing verdict,
-evidence for every must-have and the full core flow, and resolved or
-explicitly followed-up remaining risks. No material scope change is
-authorized or needed to request these checks.
+**Follow-up:** Triage/Deployment should ensure the delivery contains the
+tested implementation hashes above and reconcile the complete delivery diff
+against the case artifacts. Preserve the two authorized unrun checks and
+audio-device/timing caveats in handoff; do not describe them as passed.
+Retest if implementation changes. No further product-scope decision is
+needed for this delivery.
