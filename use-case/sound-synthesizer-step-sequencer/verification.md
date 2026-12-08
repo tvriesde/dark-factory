@@ -1,4 +1,153 @@
-# Verification — issue #34, independent retest
+# Verification — issue #34, completion of outstanding checks
+
+**Current verdict: fail — hold delivery.** The disabled Preview text falls
+below the design's stated 4.5:1 text contrast target (D4 below). Separately,
+physical listening and actual screen-reader use remain **blocked**; the
+audible core flow is not verified. This is a test-only completion of previously
+unrun checks, not a fix or another fix cycle. Source:
+https://github.com/tvriesde/dark-factory/issues/34.
+
+## Current snapshot and environment
+
+Tested 2026-12-08 against branch
+`issue-34-sound-synthesizer-step-sequencer`, commit
+`4de8a1a37f61462ac5ee923c942ced8ed04d92ad`, using the direct case route
+on a local Python static server. The three implementation files match both
+the checkpoint and the earlier retest hashes below. There were no
+uncommitted implementation changes. Before this tester edited this artifact,
+the only working-tree change was the pre-existing
+`sessions/issue-34.jsonl`, SHA-256
+`2777af61cd9610255f93ab68c4b838408551ae366c2c7f43ea657d3c954e9e26`.
+This tester did not edit that log. The resulting `verification.md` is the
+only additional changed path; it is this report and is excluded from its own
+hash list.
+
+| Tested implementation path | SHA-256 |
+| --- | --- |
+| `index.html` | `78782c7f77935fdf490ff70140296c67e764694f71b788c8491ff4cb5f720ecd` |
+| `styles.css` | `ee080ce2fd146b0e5e1e3c431f8332e95b545331d53198a03108efa8985a86c4` |
+| `sequencer.js` | `7b4e7ec0c30ba73b04076141aad8c7bc78382cdf57e51da72900da3b6f7e2537` |
+
+Manual inspection: the current brief, requirements, scope, design,
+architecture, implementation and prior results were read. Browser checks
+used Linux headless Chrome 158.0.8127.88, Playwright, 320×800 and 1280×800
+CSS-pixel viewports, plus reduced-motion and reflow emulation. The browser
+was launched muted; browser audio events are not physical listening. The
+case, CSS and JS returned 200; the only console errors observed were the
+previously reported favicon 404. This is a new case: there is no older
+visitor route to regress, and its own direct route was repeatedly reloaded.
+
+**Independent device investigation:** `/dev/snd`, `/dev/dsp` and
+`/dev/audio` were absent. No PulseAudio/PipeWire service or configured
+remote endpoint was found, nor were the usual audio-device inspection
+utilities available. There was no graphical display socket, graphical
+session or accessibility bus; Orca, speech-dispatcher, speech synthesis,
+BRLTTY and Fenrir executables were absent. The available headless Chrome
+has extensions disabled and audio muted. No usable alternative speaker,
+speech or braille endpoint was exposed. Installing a reader or creating a
+virtual audio sink would not establish physical hearing or actual reader
+use here. Accessibility-tree and announcement-region inspection and the
+earlier rendered Web Audio capture are useful alternatives only for their
+respective limited checks, not substitutes for the missing checks.
+
+## Current evidence by criterion
+
+Prior results in the historical section below are preserved. They apply to
+the same three implementation hashes, but their earlier working-tree/base
+commit and environmental conditions are not the current checkpoint.
+
+| ID | Current result | Evidence and remaining limitation |
+| --- | --- | --- |
+| AC-1 | pass | Manual inspection: ready issue-linked design, waived Figma gate, 1280/320 annotated wireframes and specified interaction, recovery and keyboard notes. Prior evidence establishes design handoff order. |
+| AC-2 | blocked | Static local assets and direct route loaded; previous browser offline emulation produced rendered Preview/sequence samples. Offline physical audition is unrun. |
+| AC-3 | pass | Browser fresh reload: stopped defaults and 16 C4 rests; prior inspection found no audio context before gesture. |
+| AC-4 | pass | At each required width, browser-scripted selection, enable, pitch and disable/retention covered all 16 cells and all 12 pitches. Earlier exhaustive per-step/pitch evidence remains below. |
+| AC-5 | blocked | Both widths: Preview, all waveform values, volume 0/30/100 and Play/Stop operated. Prior instrumentation established Preview gate/replacement. Physical perception and duration remain unrun. |
+| AC-6 | blocked | Prior browser samples measured waveform and gain differences, including zero; no physical device was available to hear them. |
+| AC-7 | blocked | Both widths: transport played, playhead appeared independently of selected step, Preview was disabled, live pitch edited and Stop retained state. Prior browser instrumentation covered the example loop. Assigned pitches, rests and gate are not physically heard. |
+| AC-8 | pass | Prior rendered AudioWorklet onset measurements on these exact implementation hashes meet the foreground tolerances; see historical table. This is not physical output latency. |
+| AC-9 | pass | Both widths: invalid values and valid 40/120/240 values applied as expected; actual keyboard Enter applied a valid tempo. Previous rendered timing and live-boundary evidence is preserved below. |
+| AC-10 | blocked | Both widths: browser live pitch edit and Preview disablement worked; prior instrumentation checked queued pitch, waveform and disable edits. Physical listening to edits remains unrun. |
+| AC-11 | pass | Both widths: actual pointer/keyboard Play and Stop, stopped indicator, preserved selected pattern and focus; prior analyser and pending-start results remain below. Physical silence after Stop remains part of the unverified audible flow. |
+| AC-12 | pass | Fresh browser navigation restored defaults; prior comprehensive reload check is below. |
+| AC-13 | pass | Both widths: empty, `abc`, `120.5`, `39`, `241` retained applied 120 and reported the range; 40/120/240 cleared errors. Actual Enter and Apply were used. Enter on invalid 39 retained focus on tempo and set `aria-invalid`. |
+| AC-14 | pass | Both widths: actual empty Play showed guidance and remained stopped; enabling cleared it. Prior instrumentation verified active Preview cancellation. |
+| AC-15 | pass | Both widths: browser temporarily removed the audio constructors; Play and Preview showed device/permission guidance, stopped without playhead, retained editable B4 and retried after restoration. Audio error and invalid-tempo announcements were present in the status DOM; this does not prove a screen reader spoke them. Prior failure-mode tests remain below. Physical mute/disconnection is unrun and not reliably detectable. |
+| AC-16 | fail / partly blocked | Real keyboard traversal at both widths covered Play, tempo, Apply, radio arrows, checkbox, pitch, Preview, waveform and slider. Every visited focus had a 3 px blue focus-visible outline; Play/Stop retained focus; step, pitch, waveform and volume changed as expected. Computed contrast found D4 below the design's text target. Actual screen-reader announcements and native popup rendering on an assistive-technology setup remain unrun. |
+| AC-17 | pass | At both widths every control was exercised with real pointer or keyboard actions, supplemented by the scripted matrix described below. Initial full-page screenshots, playing, empty, tempo-error and simulated audio-error geometry showed no page horizontal overflow or inspected control/message clipping. 320 audio error occupied x=37–283 and 1280 x=67–1213. Zoom-equivalent reflow and reduced-motion checks are detailed below; actual browser zoom is still unrun and is not claimed by this result. |
+
+### Responsive, input, and error evidence
+
+At each required width a fresh-page browser script made 101 checks: all 16
+step cards were individually scrolled into view and center hit-tested,
+selected, enabled, assigned pitches covering all 12 values, then disabled
+with pitch retained; all four waveform options, 0/30/100 volume, five invalid
+and three valid tempos, empty Play, Preview, Play, live pitch and Stop were
+checked. No check failed; document/body scroll widths equaled their
+viewports, and inspected controls had no horizontal or vertical internal
+overflow. These were DOM clicks/events plus hit tests, not 101 separate
+physical pointer gestures. Actual Playwright pointer/fill/select actions
+also exercised every control type at each width. A first 320 script run was
+started on a deliberately modified page and produced misleading failures
+because it assumed fresh rests; it was discarded and repeated after reload.
+
+Actual keyboard Tab order at each width was Play, tempo, Apply, selected
+radio, enable, pitch, Preview, waveform and volume; ArrowRight selected step
+2, Space enabled it, arrows changed pitch/waveform/volume, and Space
+activated Preview and Play/Stop. A temporary missing-AudioContext simulation
+was separately exercised through actual Preview clicks at both widths;
+restoring the constructor enabled a gesture retry and cleared the error.
+
+For zoom-equivalent **reflow**, separate browser contexts used 640×400 CSS
+pixels at device scale factor 2 and 320×200 at factor 4, representative of
+the available CSS space at 200% and 400% on a 1280 px surface. Both had
+matching document widths, no inspected control/error overflow, working
+editing/Preview/Play/Stop and no running CSS animations with
+`prefers-reduced-motion: reduce`. This is viewport/device-scale emulation,
+not actual browser zoom. The headless browser did not change zoom when sent
+the zoom shortcut; actual browser zoom and platform-native popup inspection
+remain unrun.
+
+### D4 — disabled Preview contrast below design target (P3)
+
+1. Load the direct case route at 320 or 1280 CSS px, enable a step and Play.
+2. Inspect the now-disabled Preview button's computed foreground and
+   background colors and calculate WCAG relative-luminance contrast.
+3. **Expected:** the design/architecture's unqualified text target is at
+   least 4.5:1. **Actual:** `#687064` on `#eceee9` is approximately
+   **4.39:1**. The accompanying “Stop playback to preview” help remains
+   visible. The same colors occur at both widths.
+
+This is a small but measurable deviation from the stated design target,
+not a claim that inactive controls violate WCAG's contrast criterion:
+WCAG exempts inactive UI components. Triage should decide whether the
+explicit project target includes disabled text before treating it as
+waived; no such waiver is recorded here.
+
+Other browser computed-color samples: ordinary control border 3.86:1
+against the panel, selected outline 6.52:1, playing inset 4.04:1 against
+selected background, focus ring at least 5.32:1 against sampled backgrounds,
+error text 7.27:1, audio-message text 8.48:1 and enabled-note text 6.75:1.
+A direct-text scan of the playing/invalid state found no other
+non-decorative enabled text below 4.5:1; its lowest non-decorative sampled
+text was 4.64:1. This is a computed CSS-color check, not an exhaustive
+platform-native select/slider rendering audit or a screen-reader test.
+
+## Outstanding before delivery
+
+On an unmuted physical device, independently hear rest Preview, all
+waveforms and volume changes including zero, notes and rests, live edits,
+Stop/replay, and repeat Preview/playback offline after loading. Exercise
+actual screen-reader announcements for selection, states, errors and
+transport; check the platform's native controls and actual browser zoom.
+Resolve or explicitly adjudicate D4 and the existing favicon D3. Retest any
+changed implementation against new hashes. Do not equate browser samples
+or accessibility-tree inspection with physical listening or screen-reader
+use.
+
+---
+
+# Historical verification — issue #34, independent retest
 
 **Verdict: blocked — hold delivery.** Source:
 https://github.com/tvriesde/dark-factory/issues/34. The two previously

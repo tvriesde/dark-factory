@@ -8,13 +8,15 @@
 - Gates: The issue originally required a verified Figma design; the maintainer
   waived that gate in chat. No scope and design approval pause was requested.
 - Maintainer decisions: On 2026-12-08, the maintainer authorized skipping
-  Figma design work for issue 34, superseding the original issue gate.
-- Stage: Implemented and retested after one targeted fix. Independent
-  verification is blocked and delivery is on hold: physical listening,
-  screen-reader and complete contrast and responsive checks remain unverified
-  in this environment. See `verification.md` and `scope.md`.
-- Next action: Obtain independent physical-audio, screen-reader, contrast,
-  and complete 320 px and 1280 px interaction evidence against the checkpoint,
-  then have Tester update the verdict and Product Manager reconsider delivery.
+  Figma design work for issue 34, superseding the original issue gate. The
+  maintainer subsequently requested proceeding without further testing.
+- Stage: Implemented and retested after one targeted fix. Additional checks
+  found disabled Preview text below the design's contrast target. Physical
+  listening and screen-reader testing remain unavailable. Tester verdict is
+  fail and delivery remains on hold; see `verification.md`.
+- Next action: Resolve the contrast finding and obtain a passing independent
+  Tester verdict and Product Manager delivery decision before deployment.
+  The maintainer requested no further testing, but the delivery workflow
+  requires a Tester pass.
 - Checkpoint: The branch is a work-in-progress only and must not be merged
   as a delivery until verification passes and Product Manager records ship.

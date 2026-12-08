@@ -47,3 +47,10 @@
 {"agent":"product-manager","type":"reply","to":"triage","outcome":"hold","text":"Arrange the remaining independent checks and reconcile changed paths before reconsidering delivery."}
 {"agent":"triage","type":"blocked","text":"The environment has no physical audio device or screen reader for the remaining independent checks; delivery is on hold."}
 {"agent":"triage","type":"end","outcome":"blocked","text":"Checkpoint the implementation and resume verification with physical audio and accessibility evidence before reconsidering delivery."}
+{"agent":"triage","type":"handoff","to":"tester","text":"Complete any remaining independent responsive and accessibility checks feasible in this environment, and seek alternatives for physical listening and screen-reader testing."}
+{"agent":"tester","type":"summary","text":"Completed responsive, keyboard, error and contrast checks against the unchanged checkpoint."}
+{"agent":"tester","type":"blocked","text":"Physical listening and screen-reader testing remain unavailable."}
+{"agent":"tester","type":"reply","to":"triage","outcome":"fail","text":"Hold delivery. Disabled Preview text falls below the stated contrast target; physical audio and screen-reader checks remain outstanding."}
+{"agent":"triage","type":"decision","text":"The maintainer requested continuing without further testing."}
+{"agent":"triage","type":"blocked","text":"The delivery workflow requires a passing Tester verdict; the current verdict is fail and further testing was declined."}
+{"agent":"triage","type":"end","outcome":"blocked","text":"Checkpoint the implementation and verification findings. Resume only when the delivery requirements can be satisfied."}
