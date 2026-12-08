@@ -4,22 +4,25 @@
 - **Classification:** New use case.
 - **Status:** `ready` for design and scope review; no requirements question
   blocks progress.
-- **Implementation gate:** A Figma design must be created using MCP and
-  verified before implementation. UX should record the verified node and
-  verification evidence in `design.md`. No separate scope or design approval
-  pause was requested.
+- **Design handoff:** The maintainer authorized skipping Figma design work in
+  chat on 2026-12-08, superseding issue #34's original Figma gate. AC-1
+  replaces that gate with the annotated-wireframe handoff below. UX must
+  finalize `design.md` before implementation; scope must also be revisited.
+  No separate scope or design approval pause was requested.
 
 ## Sources and boundaries
 
-**Requested:** An HTML sound synthesizer and step sequencer, with the Figma
-gate above. The brief and repository rules require a static, self-contained
-prototype: no backend, build step, secrets, real user data, or network
-dependencies.
+**Requested:** An HTML sound synthesizer and step sequencer. The original
+Figma gate was waived by the maintainer's later decision above. The brief and
+repository rules require a static, self-contained prototype: no backend,
+build step, secrets, real user data, or network dependencies.
 
 **Safe prototype assumptions:** The instrument, controls, ranges, defaults,
 audio behavior and accessibility details below are choices for a usable first
 version, not features expressly specified in the request. They may be
-revisited in design and scope review.
+revisited in design and scope review. An annotated-wireframe handoff follows
+the repository workflow and the brief's next action; it is not a request for
+Figma work.
 
 **Material unknowns:** The issue does not specify instrument complexity,
 visual style, persistence, or a supported-browser matrix. The assumptions
@@ -27,16 +30,22 @@ below allow work to proceed without a maintainer decision. There are no
 blocking questions; a different product intent for any of these choices would
 need a scope decision.
 
-**Existing behavior:** This is a new case; there is no existing implementation,
-flow, or acceptance-criterion ID to preserve. Future updates must retain IDs
-for unchanged behavior.
+**Existing behavior:** This is a new case with no existing implementation or
+visitor flow to preserve. AC-2 through AC-17 are unchanged from the prior
+requirements; their IDs remain in place. AC-1 is explicitly replaced below.
+Future updates must retain IDs for unchanged behavior.
+
+**Downstream artifacts:** The checkpoint's `design.md` and `scope.md` still
+describe the superseded Figma gate. Their owners must update those artifacts;
+requirements readiness does not mean design, scope, implementation or
+delivery is ready.
 
 ## Actors, outcome and prerequisites
 
 - **Visitor:** Configures sounds and a repeating sequence and listens to it.
 - **Browser and audio output:** Generate and play the sound locally.
-- **UX designer and reviewer:** Create and verify the Figma design through MCP
-  before implementation.
+- **UX designer and reviewer:** Finalize and review the annotated wireframes
+  and interaction handoff before implementation.
 - **Outcome:** The visitor can audition a synthesized sound, program a
   sequence of notes and rests, and start and stop its audible loop.
 - **Prerequisites:** The page is loaded from a static host or local server in a
@@ -110,8 +119,13 @@ They are numbered for traceability, not priority.
 
 ### Design and delivery constraints
 
-- **AC-1:** Before implementation, `design.md` identifies a Figma design
-  created using MCP and records verification of the Figma node for issue #34.
+- **AC-1 [Replaced]:** The original MCP-created and verified Figma requirement
+  is waived for issue #34. Before implementation, `design.md` identifies
+  issue #34, marks the design ready, and contains annotated wireframes for
+  1280 px and 320 px layouts. Its annotations or accompanying interaction
+  notes describe setup, preview, editing, play and stop, tempo validation,
+  empty-pattern and audio-error recovery, and keyboard and responsive
+  behavior. No Figma creation, node or verification is required.
 - **AC-2:** The prototype loads and functions from a static server without a
   build step, backend, secrets, real user data or runtime network dependencies.
   After loading its local files, auditioning and sequencing work offline.

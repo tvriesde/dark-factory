@@ -1,39 +1,24 @@
 # Design: Sound synthesizer and step sequencer
 
 - **Source:** [Issue #34](https://github.com/tvriesde/dark-factory/issues/34)
-- **Design status:** `blocked`
-- **Figma required:** Yes. A design created using MCP and a verified node are
-  required before implementation (AC-1).
+- **Design status:** `ready`
+- **Figma required:** No. On 2026-12-08 the maintainer waived Figma design
+  work in chat for issue #34, superseding the original gate. Revised AC-1
+  requires the annotated wireframes and interaction notes below instead.
 - **Existing interface:** New case; there is no existing `index.html` or
-  interface to update. The sketches below are proposed wireframes, not a
+  interface to update. The sketches below are design wireframes, not a
   Figma design or verified implementation.
-- **Figma destination and node:** None approved or created; no node link or
-  verification evidence exists.
+- **Figma destination and node:** Not applicable; no Figma design is claimed.
 
-## Blocker and next action
+## Handoff
 
-This session exposes no Figma MCP tools, including `use_figma` or
-`get_design_context`. The brief also records no maintainer chat approval of a
-destination. Write access and the team plan could not be checked. These are
-separate blockers: connecting a tool does not authorize a destination, and
-approving a destination does not provide the tool.
+The annotated 1280 px and 320 px layouts and interaction notes are the design
+handoff for revised AC-1. There are no unresolved design blockers and no
+separate maintainer design or scope approval pause was requested. Scope still
+needs to be revisited before architecture and implementation, as recorded in
+the brief; implementation and testing must verify the behaviors below.
 
-Triage: ask the maintainer in chat to connect a Figma MCP session with
-`use_figma` and independent node inspection, and approve either an existing
-editable Design file or a specific team and, if desired, project for a new
-Design file. Record that approval in `brief.md`; grant the connected account
-appropriate access. If a team is not named and `whoami` returns several,
-ask which team. For a new file, resolve the approved team's plan with
-`whoami`, create **Sound synthesizer and step sequencer – use case** once
-with `create_new_file` in the approved project or drafts if no project was
-named, then reuse the link on updates. Do not use the issue URL as a write
-destination. Create editable desktop and narrow frames in one clearly named
-use-case area, preserving unrelated work, and independently inspect the
-written nodes. Record real node links, inspection evidence and criteria
-coverage here before implementation. This is a destination authorization
-request, not a separate scope or design review pause.
-
-## Proposed layout
+## Layout
 
 Single page, generous spacing, clear headings and plain controls. Use only
 synthetic note examples. At 1280 px, constrain the content to a centered
@@ -208,12 +193,13 @@ Volume [──●──────────] 30%                            
 
 ## Criteria coverage and evidence
 
-The sketches and notes specify the intended UX, not proof of implementation
-or Figma creation. All criteria remain subject to implementation and testing.
+The sketches and notes are the design evidence for revised AC-1, not proof of
+implementation. Functional criteria remain subject to implementation and
+testing.
 
-| Criteria | Proposed design coverage |
+| Criteria | Design coverage |
 | --- | --- |
-| AC-1 | **Blocked:** no MCP-created design, node or verification evidence. |
+| AC-1 | **Covered:** issue reference, ready status, annotated 1280/320 px layouts, setup, preview, editing, transport, validation, recovery, keyboard and responsive behavior. Figma is waived. |
 | AC-2 | No external UI content or saved data proposed; offline operation requires implementation verification. |
 | AC-3–AC-4 | Initial defaults, 16 selectable cells, enable and retained-pitch editor. |
 | AC-5–AC-6 | Waveform, percentage volume, Preview and sound-change behavior; audible behavior requires testing. |
