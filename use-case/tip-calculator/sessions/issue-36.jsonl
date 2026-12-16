@@ -1,0 +1,2 @@
+{"agent":"triage","type":"start","text":"Classified issue 36 as a new use case and selected the available tip-calculator slug. No optional maintainer or Figma gate was requested."}
+{"agent":"triage","type":"handoff","to":"business-analyst","text":"Use use-case/tip-calculator/brief.md to write requirements.md in the same directory with numbered acceptance criteria. Clarify calculation, rounding, and validation assumptions, and return session-log entries with the handoff."}
