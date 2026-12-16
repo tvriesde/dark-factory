@@ -1,0 +1,50 @@
+# Tip calculator — architecture
+
+- **Source:** [tvriesde/dark-factory#36](https://github.com/tvriesde/dark-factory/issues/36)
+- **Status:** `ready` for implementation; no blockers. All seven criteria in [requirements.md](requirements.md) can be delivered in a static prototype. [Scope](scope.md) accepts the annotated [design](design.md) wireframes; neither optional gate in the [brief](brief.md) applies. This is not a delivery verdict.
+- **Existing behavior:** New case; the work-branch directory contains planning artifacts and session records, but no implementation to migrate. Leave other cases, shared tooling, and the Pages workflow unchanged.
+
+## Files and delivery
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Entry point. Page heading and intro, labeled controls in source order, field-specific error nodes, Results heading with a definition list, rounding and incomplete-state hints, and an initially empty status region. Put the initial defaults and placeholders in markup. |
+| `styles.css` | Local responsive layout, typography, control sizes, focus, and validation states. Use system fonts. |
+| `calculator.js` | Deferred local script; separate pure parsing, calculation, and formatting functions from event wiring and DOM rendering. No framework or runtime dependencies. |
+
+Use relative assets and browser-native HTML, CSS and JavaScript. No build step, remote requests, telemetry, backend, storage, or credentials. Input and draft values are kept only in the page controls for the current visit; do not put values in the URL. No runtime fixtures; the examples below are synthetic verification data.
+
+## State and event flow
+
+- Keep raw bill, people and custom strings in the inputs; the checked radio is the tip mode (`10`, `15`, `20`, `custom`). Initialize to blank bill, 15%, people `1`, blank custom. Hide the entire custom wrapper with `hidden` and disable its input when inactive; leave the draft value intact. Clear inactive error text and `aria-invalid`; revalidate the draft when reactivated. Do not move focus when revealing the field.
+- Wire text-field `input` and radio `change` events to the same read → validate → calculate → render path; run it once on initialization. No blur or submit dependency; no submit button or navigation on Enter. Render visible values on each event, not on an announcement timer. Update existing nodes with text rather than rebuilding controls; never inject user text as markup.
+- Each active field returns `blank`, `invalid` with a reason, or `valid` with a scaled integer. Validate fields independently; only calculate when all are valid. An invalid result takes precedence over incomplete. In either case render all three `—` placeholders, remove approximation styling and copy, and render the appropriate hint from the design. Valid results replace all three placeholders together; make the share read “About …” and show the rounding note only when needed.
+
+## Parsing, precision, and limits
+
+1. Trim surrounding whitespace without rewriting the visible field. Empty stays blank. For bill and custom, accept ASCII digits with an optional decimal point and at most two fractional digits; allow `.5` and `12.` as plain decimal forms, but not a lone point. People accepts ASCII digits only. Recognize a minus sign on an otherwise numeric entry for the field's minimum-value message; reject other malformed entries with the design's format guidance. Reject signs on otherwise nonnegative entries, grouping, exponents, units, and excess precision; do not use `parseFloat` or browser number-field coercion. Digit-only people `0` (including leading zeros) gets the minimum message.
+2. Convert decimal text directly to integers by padding the fractional part to two digits: cents for the bill and hundredths of a percentage point for the tip (`12.5` → `1250`, preset `15` → `1500`). Use `BigInt` for parsed integers and every arithmetic intermediate. For a bounded prototype, allow each normalized scaled input and the computed total up to `9007199254740991` inclusive. Strip redundant leading zeros and check significant digit length and value against that bound before converting; do not parse unbounded digit strings into `BigInt`. This limit is on magnitude, not a 100% cap. Use the design's field-specific range messages. If the combination overflows the total limit, attach the range message to the custom rate when Custom is selected (reducing it can restore validity); for a preset attach the message to the bill. Suppress all results on overflow. Using exact intermediates means a large product is not by itself a reason to reject a representable total.
+3. For nonnegative numerator `n` and positive denominator `d`, use integer division and increment the quotient if `2 × remainder ≥ d`. Compute `tipCents = roundHalfUp(billCents × rate / 10000)`, then `totalCents = billCents + tipCents`, then `shareCents = roundHalfUp(totalCents / people)`. Compare `shareCents × people` to `totalCents` exactly for the approximation flag; do not allocate remainder cents.
+4. Format integer cents as `$` + whole dollars + `.` + two-digit remainder. No conversion to floating point; grouping is not needed. Zero bill and zero custom tip are valid. The tradeoff is a small amount of integer parsing and formatting logic in exchange for deterministic half-cent behavior.
+
+## Accessibility and responsive implementation
+
+- Use visible `<label>` elements, text inputs with `inputmode="decimal"` for bill/custom and `inputmode="numeric"` for people, and one `<fieldset>` with a `<legend>` and native radios sharing a name. Keep visible checked indicators and focus rings. Use the input's error node ID in `aria-describedby` when showing that error, and set `aria-invalid` only for invalid active fields. Use the design's inline copy and clear associations when errors clear. No color-only indicator, autofocus, focus jumps or scroll commands.
+- Use one pre-existing polite, atomic status node separate from the visible definition list. Debounce typing announcements by about 300 ms while rendering immediately. Cancel stale pending announcements on every new edit or selection. On a radio change publish the latest summary promptly; announce updated valid values or the transition to unavailable and newly shown/changed inline errors. Track the last announced state and error set so unchanged errors or repeated unavailable states are not announced on every keystroke. Include the approximation in a valid summary when applicable; do not make each amount or inline error an independent live region.
+- Use viewport metadata and mobile-first layout. Below 768 CSS px use stacked panels and two-by-two tip options with approximately 16px gutters. From 768px use two top-aligned columns, controls wider than results, about 24px gap, max container width around 960px. Keep controls and option labels at least 44px tall, with full-width fields. Use flexible tracks and `min-width: 0` where needed; wrap messages and long amounts, and let breakdown rows stack instead of clipping. Keep Amount per person visually largest, with tabular numerals if available. Respect the `hidden` attribute when applying layout styles.
+
+## Verification handoff
+
+Preview from the repository root with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/use-case/tip-calculator/`. Verify in a modern browser supporting `BigInt`; record revision, browser, viewport, observations and any unrun checks in `verification.md` against the current issue.
+
+| Criterion | Check and expected evidence |
+| --- | --- |
+| AC-01 | Fresh load: blank bill, 15%, `1`, three labeled dashes, incomplete hint and no inline error. From valid values clear bill, people and active Custom in turn; all amounts disappear and return immediately when the value is restored. Try whitespace-only as well. |
+| AC-02 | Bill `100`, people `2`: 10/15/20% yield `$10.00 / $110.00 / $55.00`, `$15.00 / $115.00 / $57.50`, `$20.00 / $120.00 / $60.00`. With 20% selected type `80` then change people to `4`; expect `$16.00 / $96.00 / $48.00` then `$24.00` share while still focused in each edited field. |
+| AC-03 | With `100` and `2`, Custom starts blank; `12.5` gives `$12.50 / $112.50 / $56.25`, `0` gives `$0.00 / $100.00 / $50.00`. Try `125.5` to confirm rates above 100% work. Make the draft invalid, switch to 15% and check that the error disappears and preset results return; reselect Custom and verify the draft and its error return. |
+| AC-04 | Start valid and independently try negative bill, rate and people; people `0`, `1.5`, and `2.0`; paste `abc`, `1e2`, `1,000`, and bill `1.001`. Expect field-specific guidance, three dashes, no rounding note, and immediate recovery on correction. Check overrange inputs (e.g. bill `90071992547409.92`), and total overflow from bill `90071992547409.91` with 10%; verify field attribution and recovery (with 0% Custom that same bill displays exactly). |
+| AC-05 | Zero bill at 15% for one gives all `$0.00`; `0.05` at 10% for two gives `$0.01 / $0.06 / $0.03` without a note; four people gives `About $0.02` with note. `100` at 0% for three gives `About $33.33` with note, then four gives `$25.00` without note. |
+| AC-06 | At 320 CSS px portrait complete the flow including Custom and error correction. Inspect long error and large valid amount for wrapping, and confirm no horizontal page scroll. At desktop use Tab, Shift+Tab and radio arrow keys with visible focus and no focus jumps. Inspect accessible names, error association and hidden Custom; with a screen reader check status updates, including that a rapid invalid-to-valid edit does not announce stale errors. |
+| AC-07 | Reload from the local server with external access blocked and verify the complete core flow. Confirm only local assets are loaded, and repeat edits with network disabled after load. No build or service setup beyond the static preview. |
+
+**Next action:** Developer implements the three local files using this plan and the wireframe fallback. Tester records evidence for every criterion; delivery remains pending until that evidence passes scope review.
