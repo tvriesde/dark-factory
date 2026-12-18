@@ -1,2 +1,5 @@
 {"agent":"triage","type":"start","text":"Intake started for issue #39; checking the repository contract, related use cases, and any implementation PR."}
 {"agent":"triage","type":"handoff","to":"business-analyst","text":"Define flows, assumptions, open questions, and numbered acceptance criteria for the new retro handheld-style falling-block puzzle at use-case/pocket-block-puzzle/. Read brief.md and write requirements.md; preserve the static self-contained HTML constraints."}
+{"agent":"business-analyst","type":"summary","text":"Defined the falling-block puzzle actors, outcome, flows, rules, assumptions, unchanged constraints, exclusions, unknowns, and 23 numbered acceptance criteria in requirements.md."}
+{"agent":"business-analyst","type":"reply","to":"triage","text":"Requirements are ready for UX and product scope review. The use case is new and there are no existing behavior criteria to preserve beyond repository static-contract constraints."}
+{"agent":"business-analyst","type":"decision","text":"Status: ready. No maintainer blocker remains; presentation, exact scoring, and speed curve details can be resolved in later design and scope work."}
