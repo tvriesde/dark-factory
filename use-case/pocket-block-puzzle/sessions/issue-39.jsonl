@@ -3,3 +3,5 @@
 {"agent":"business-analyst","type":"summary","text":"Defined the falling-block puzzle actors, outcome, flows, rules, assumptions, unchanged constraints, exclusions, unknowns, and 23 numbered acceptance criteria in requirements.md."}
 {"agent":"business-analyst","type":"reply","to":"triage","text":"Requirements are ready for UX and product scope review. The use case is new and there are no existing behavior criteria to preserve beyond repository static-contract constraints."}
 {"agent":"business-analyst","type":"decision","text":"Status: ready. No maintainer blocker remains; presentation, exact scoring, and speed curve details can be resolved in later design and scope work."}
+{"agent":"ux","type":"summary","text":"Created the Pocket Block Puzzle wireframe fallback with desktop and narrow layouts, original retro controls and copy, responsive states, keyboard and touch behavior, accessibility, and criteria coverage."}
+{"agent":"ux","type":"reply","to":"triage","text":"design.md is ready with status wireframe-fallback. Figma is not required by the brief, and no approved Figma destination or write tool was available."}
