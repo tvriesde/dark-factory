@@ -5,3 +5,6 @@
 {"agent":"business-analyst","type":"decision","text":"Status: ready. No maintainer blocker remains; presentation, exact scoring, and speed curve details can be resolved in later design and scope work."}
 {"agent":"ux","type":"summary","text":"Created the Pocket Block Puzzle wireframe fallback with desktop and narrow layouts, original retro controls and copy, responsive states, keyboard and touch behavior, accessibility, and criteria coverage."}
 {"agent":"ux","type":"reply","to":"triage","text":"design.md is ready with status wireframe-fallback. Figma is not required by the brief, and no approved Figma destination or write tool was available."}
+{"agent":"product-manager","type":"summary","text":"Set the complete playable falling-block puzzle as the smallest valuable scope, with all 23 acceptance criteria required and optional or proprietary features excluded."}
+{"agent":"product-manager","type":"reply","to":"triage","text":"Scope is ready for architecture and implementation. The original wireframe-fallback design is sufficient because no maintainer approval or Figma gate was requested."}
+{"agent":"product-manager","type":"decision","text":"ready: issue #39 has a coherent outcome, complete requirements, brand-safe design, and no unresolved scope blocker."}
