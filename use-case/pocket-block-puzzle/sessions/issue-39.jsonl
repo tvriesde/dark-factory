@@ -8,3 +8,6 @@
 {"agent":"product-manager","type":"summary","text":"Set the complete playable falling-block puzzle as the smallest valuable scope, with all 23 acceptance criteria required and optional or proprietary features excluded."}
 {"agent":"product-manager","type":"reply","to":"triage","text":"Scope is ready for architecture and implementation. The original wireframe-fallback design is sufficient because no maintainer approval or Figma gate was requested."}
 {"agent":"product-manager","type":"decision","text":"ready: issue #39 has a coherent outcome, complete requirements, brand-safe design, and no unresolved scope blocker."}
+{"agent":"architecture","type":"summary","text":"Defined the static HTML, CSS, and JavaScript structure, state model, seven-piece bag, scoring, timing, collision, rendering, accessibility, responsive behavior, and verification plan in architecture.md."}
+{"agent":"architecture","type":"reply","to":"triage","text":"Architecture is ready for implementation. It preserves the static contract and leaves no design or scope blocker for the developer."}
+{"agent":"architecture","type":"decision","text":"Ready: implementation should add index.html, styles.css, and game.js in use-case/pocket-block-puzzle without external dependencies or hold/ghost features."}
