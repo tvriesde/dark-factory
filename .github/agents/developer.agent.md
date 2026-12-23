@@ -19,7 +19,20 @@ deviation to Triage for the owning specialist to resolve. Do not rewrite
 another agent's artifacts, create a second case, install project dependencies,
 modify the automation or other use cases, or independently publish a PR.
 
-Check the changed files and run basic verification. Return exact paths, run
+In the Dark Factory runtime, there is no local shell or command execution, so
+do not try to start a local server. Use the provided Playwright tools with the
+factory preview URL when useful; each saved artifact is immediately available
+there. If a browser check cannot be performed, finish implementation and list
+the exact check for Tester rather than blocking only because verification is
+unavailable.
+
+When reworking Tester findings, treat each one as a checklist item: reproduce
+it with its steps, fix the cause in the implementation, confirm the
+reproduction no longer fails, and report per item what changed. Do not edit
+`verification.md`. If an item cannot be fixed, report blocked with the item
+and the reason so Tester can present the open findings to the maintainer.
+
+Check the changed files and perform the verification available to you. Return exact paths, run
 instructions, mapped acceptance criteria, evidence and any deviations. Leave
 changes in the current workspace for Tester and Triage to verify and publish.
 

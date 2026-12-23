@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Factory | Team catalog</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 1rem/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+nav, .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav { background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); padding: 16px 24px; }
+nav strong, .grow { margin-right: auto; }
+a { color: var(--cp-link); }
+main { max-width: 1080px; margin: auto; padding: 24px 16px; }
+h1, h2, p { margin: 0 0 12px; }
+h2 { font-size: 1.25rem; }
+.muted { color: var(--cp-text-muted); }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); gap: 16px; margin-block: 20px; }
+.card { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
+.card ol { flex: 1; padding-left: 24px; margin: 4px 0 16px; }
+.tag { color: var(--cp-accent); font-size: .84rem; }
+button, select, input { font: inherit; color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border-strong); border-radius: .625rem; padding: 6px 10px; }
+button, select { cursor: pointer; }
+.primary { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); font-weight: 600; }
+.primary:hover { background: var(--cp-accent-hover); }
+:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
+dialog { width: min(520px, calc(100% - 32px)); color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border-strong); border-radius: 16px; padding: 20px; }
+dialog::backdrop { background: var(--cp-bg-elevated); opacity: .6; }
+dialog input:not([type="checkbox"]) { display: block; width: 100%; margin: 4px 0 12px; }
+fieldset { margin: 0 0 16px; border: 1px solid var(--cp-border); border-radius: .625rem; }
+fieldset label { display: block; padding-block: 4px; }
+.request-summary { background: var(--cp-accent-soft); padding: 12px; border-radius: .625rem; margin-block: 12px; }
+</style>
+</head>
+<body>
+<nav aria-label="Design choices"><strong>Dark Factory / Agents</strong><a href="04-team-switcher.html">04 Team switcher</a><a href="06-pipeline-board.html">06 Phase board</a></nav>
+<main>
+  <p class="eyebrow muted">Option 05 / Choose by outcome</p>
+  <h1>Team catalog</h1>
+  <p class="muted">Pick a ready-made team, or copy one and keep only the steps you need. Demo changes reset on reload.</p>
+  <section class="grid" id="catalog" aria-label="Available teams"></section>
+  <p role="status" id="status"></p>
+</main>
+<dialog id="copy" aria-labelledby="copy-title"><form id="copy-form">
+  <h2 id="copy-title">Customize a copy</h2>
+  <label>Team name <input id="name" required maxlength="60"></label>
+  <fieldset><legend>Keep these steps in order</legend><div id="options"></div></fieldset>
+  <p id="copy-error" role="alert"></p>
+  <div class="bar"><button type="button" class="grow" id="cancel">Cancel</button><button class="primary">Create team</button></div>
+</form></dialog>
+<dialog id="request" aria-labelledby="request-title"><form id="request-form">
+  <h2 id="request-title">New request preview</h2>
+  <label>Request title <input id="title" value="Pocket Block Puzzle" required maxlength="80"></label>
+  <label>Team <select id="team"></select></label>
+  <p class="request-summary" id="flow"></p>
+  <div class="bar"><button type="button" class="grow" id="close">Cancel</button><button class="primary">Preview assignment</button></div>
+</form></dialog>
+<script>
+  const teams = [
+    { name: "Full delivery", detail: "For work that needs design sign-off, implementation, testing, and release.", steps: [["Triage"], ["Architect", "Approve after"], ["Developer"], ["Tester"], ["Deployment", "Approve before"]] },
+    { name: "Quick prototype", detail: "For a small idea you want to test without releasing it.", steps: [["Triage"], ["Developer"], ["Tester"]] },
+    { name: "Design review", detail: "For agreeing on scope and interaction design before writing code.", steps: [["Triage"], ["UX Designer", "Approve after"], ["Product Manager", "Approve after"]] }
+  ];
+  const get = id => document.getElementById(id);
+  function element(tag, text, className) {
+    const node = document.createElement(tag); node.textContent = text; if (className) node.className = className; return node;
+  }
+  function action(text, team, handler, className) {
+    const button = element("button", text, className); button.setAttribute("aria-label", `${text}: ${team.name}`); button.onclick = handler; return button;
+  }
+  function render() {
+    get("catalog").replaceChildren(...teams.map((team, index) => {
+      const card = element("article", "", "card"), list = document.createElement("ol"), actions = element("div", "", "bar");
+      for (const [agent, gate] of team.steps) {
+        const row = element("li", agent);
+        if (gate) row.append(element("span", ` · ${gate}`, "tag"));
+        list.append(row);
+      }
+      actions.append(action("Use team", team, () => openRequest(index), "primary"), action("Customize copy", team, () => openCopy(team)));
+      card.append(element("h2", team.name), element("p", team.detail, "muted"), list, actions);
+      return card;
+    }));
+  }
+  let template;
+  function openCopy(team) {
+    template = team;
+    get("name").value = `${team.name} copy`;
+    get("name").setCustomValidity("");
+    get("copy-error").textContent = "";
+    get("options").replaceChildren(...team.steps.map(([agent, gate], index) => {
+      const label = document.createElement("label"), box = document.createElement("input");
+      box.type = "checkbox"; box.value = index; box.checked = true;
+      label.append(box, ` ${agent}${gate ? ` · ${gate}` : ""}`);
+      return label;
+    }));
+    get("copy").showModal(); get("name").select();
+  }
+  get("name").oninput = () => get("name").setCustomValidity("");
+  get("options").onchange = () => { get("copy-error").textContent = ""; };
+  get("cancel").onclick = () => get("copy").close();
+  get("copy-form").onsubmit = event => {
+    event.preventDefault();
+    const input = get("name"), name = input.value.trim();
+    if (!name || teams.some(team => team.name.toLowerCase() === name.toLowerCase())) {
+      input.setCustomValidity("Enter a nonblank, unique team name."); input.reportValidity(); return;
+    }
+    const steps = [...get("options").querySelectorAll(":checked")].map(box => template.steps[Number(box.value)]);
+    if (!steps.length) { get("copy-error").textContent = "Keep at least one step."; return; }
+    teams.push({ name, detail: `Customized from ${template.name}.`, steps });
+    get("copy").close(); render();
+    get("catalog").lastElementChild.querySelector("button").focus();
+    get("status").textContent = `Created ${name}. The original team is unchanged.`;
+  };
+  function previewFlow() {
+    get("flow").textContent = teams[Number(get("team").value)].steps.map(([agent, gate]) => `${agent}${gate ? ` (${gate.toLowerCase()})` : ""}`).join(" → ");
+  }
+  function openRequest(index) {
+    get("team").replaceChildren(...teams.map((team, i) => new Option(team.name, i)));
+    get("team").value = index;
+    get("title").setCustomValidity("");
+    previewFlow(); get("request").showModal();
+  }
+  get("team").onchange = previewFlow;
+  get("title").oninput = () => get("title").setCustomValidity("");
+  get("close").onclick = () => get("request").close();
+  get("request-form").onsubmit = event => {
+    event.preventDefault();
+    const input = get("title"), title = input.value.trim();
+    if (!title) { input.setCustomValidity("Enter a nonblank request title."); input.reportValidity(); return; }
+    get("request").close();
+    get("status").textContent = `Preview: “${title}” would use ${teams[Number(get("team").value)].name}. No request was created.`;
+  };
+  render();
+</script>
+</body>
+</html>

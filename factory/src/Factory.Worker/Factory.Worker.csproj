@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-Factory.Worker-57602bb4-fd20-4a4d-87e5-bb2e27f61d61</UserSecretsId>
+    <!-- OPENAI001: the Responses client and token-auth constructor are marked experimental in the OpenAI SDK. -->
+    <NoWarn>$(NoWarn);OPENAI001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Factory.Tests" />
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.29.0" />
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.29.0" />
+    <PackageReference Include="Microsoft.Copilot.SDK" Version="2.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
+    <PackageReference Include="OpenAI" Version="2.15.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Factory.Core\Factory.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RepoAgentsDir>$(MSBuildThisFileDirectory)..\..\..\.github\agents\</RepoAgentsDir>
+    <SeedAgentsDir Condition="Exists('$(RepoAgentsDir)')">$(RepoAgentsDir)</SeedAgentsDir>
+    <SeedAgentsDir Condition="!Exists('$(RepoAgentsDir)')">$(MSBuildThisFileDirectory)..\..\seed\agents\</SeedAgentsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="$(SeedAgentsDir)*.agent.md" Link="seed\agents\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

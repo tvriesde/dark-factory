@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:5080
+
+### Recorded usage for the last seven UTC days
+GET {{baseUrl}}/api/usage?days=7
+X-Factory-Client: 1
+
+### Unsupported window (400)
+GET {{baseUrl}}/api/usage?days=8
+X-Factory-Client: 1

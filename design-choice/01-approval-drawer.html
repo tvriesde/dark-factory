@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Factory | Approval drawer</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 1rem/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+code { font-family: Consolas, "Courier New", Courier, monospace; }
+header, footer { padding: 16px 24px; background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); }
+nav, .actions, .drawer-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav strong { margin-right: auto; }
+a { color: var(--cp-link); }
+main { max-width: 1160px; margin: auto; padding: 32px 20px; }
+h1, h2, h3, p { margin: 0 0 12px; }
+h2 { font-size: 1.65rem; line-height: 1.2; }
+h3 { font-size: 1rem; }
+.eyebrow, .muted { color: var(--cp-text-muted); }
+.eyebrow { font-size: .79rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.card { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; padding: 20px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 8px; margin: 16px 0; }
+.step { display: grid; gap: 4px; background: var(--cp-surface-soft); border-radius: .625rem; padding: 12px; }
+.step span { color: var(--cp-text-muted); }
+.pending { border: 1px solid var(--cp-warning); background: var(--cp-accent-soft); }
+button, textarea { font: inherit; }
+button { cursor: pointer; border: 1px solid var(--cp-border-strong); border-radius: .625rem; background: var(--cp-surface); color: var(--cp-text); padding: 8px 12px; font-weight: 600; }
+.primary { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); }
+.primary:hover { background: var(--cp-accent-hover); }
+:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
+dialog { inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; width: min(100%, 520px); max-width: none; height: 100dvh; max-height: none; background: var(--cp-surface); color: var(--cp-text); box-shadow: var(--cp-shadow); }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+dialog::backdrop { background: var(--cp-bg-elevated); opacity: .48; }
+.drawer-title { justify-content: space-between; }
+.drawer-title p { margin: 0; }
+.drawer-body { overflow: auto; padding: 24px; }
+.drawer-body > * + * { margin-top: 16px; }
+.next { background: var(--cp-accent-soft); padding: 12px 16px; border-radius: .625rem; }
+.drawer-body .card { padding: 16px; }
+details { border-top: 1px solid var(--cp-border); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; }
+footer { border-top: 1px solid var(--cp-border); border-bottom: 0; max-height: 44dvh; overflow: auto; }
+.actions { justify-content: flex-end; }
+label { display: block; font-weight: 600; }
+textarea { display: block; width: 100%; margin: 4px 0 12px; padding: 8px; border: 1px solid var(--cp-border-strong); border-radius: .625rem; background: var(--cp-surface-soft); color: var(--cp-text); }
+.status { margin-top: 12px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><nav aria-label="Design choices">
+  <strong>Dark Factory / Design 01</strong>
+  <a href="02-dedicated-review.html">02 Full review</a>
+  <a href="03-inbox-review.html">03 Inbox queue</a>
+</nav></header>
+<main>
+  <p class="eyebrow">Option 01 / Board-first</p>
+  <h1>Approval drawer</h1>
+  <p class="muted">Try <strong>Review approval</strong> in the Architect step. This prototype does not contact the factory.</p>
+  <section class="card" aria-labelledby="session">
+    <h2 id="session">Pocket Block Puzzle</h2>
+    <p class="muted">Issue #39 / Implementation pipeline</p>
+    <div class="steps">
+      <div class="step"><strong>Triage</strong><span>Done</span></div>
+      <div class="step"><strong>Product Manager</strong><span>Done</span></div>
+      <div class="step pending" id="gate"><strong>Architect</strong><span id="gate-state">Awaiting approval</span><button type="button" class="primary" id="open">Review approval</button></div>
+      <div class="step"><strong>Developer</strong><span id="developer">Not started</span></div>
+      <div class="step"><strong>Tester</strong><span>Not started</span></div>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <button type="button" id="reset" hidden>Reset demo</button>
+  </section>
+</main>
+<dialog id="drawer" aria-labelledby="decision">
+  <header class="drawer-title"><p class="eyebrow">Issue #39 / Pocket Block Puzzle</p><button type="button" id="close" aria-label="Close review">Close</button></header>
+  <div class="drawer-body">
+    <div><h2 id="decision" tabindex="-1">Review the Architect's plan</h2><p class="muted">The Architect finished the implementation plan. No blockers were reported.</p></div>
+    <p class="next"><strong>What happens next:</strong> Approval starts the Developer step.</p>
+    <section class="card" aria-labelledby="changed">
+      <h3 id="changed">What to review</h3>
+      <p>The plan covers the single-page game, keyboard and touch controls, scoring, and accessibility.</p>
+      <details><summary><code>architecture.md</code> excerpt</summary><p>Keep game state separate from rendering. Support keyboard and touch inputs. Keep pause, score, and restart controls visible.</p></details>
+    </section>
+    <details><summary>View agent activity</summary><p>Architect drafted the plan, reported no blockers, and requested approval.</p></details>
+  </div>
+  <footer>
+    <div class="actions" id="decision-actions">
+      <button type="button" id="request">Request changes</button>
+      <button type="button" class="primary" id="approve">Approve &amp; start Developer</button>
+    </div>
+    <form id="feedback-form" hidden>
+      <label for="feedback">What should the Architect change?</label>
+      <textarea id="feedback" rows="2" required></textarea>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Send change request</button></div>
+    </form>
+  </footer>
+</dialog>
+<script>
+  const get = id => document.getElementById(id);
+  const drawer = get("drawer");
+  const form = get("feedback-form");
+  function showFeedback(show) {
+    form.hidden = !show;
+    get("decision-actions").hidden = show;
+    get(show ? "feedback" : "request").focus();
+  }
+  function finish(approved) {
+    get("gate-state").textContent = approved ? "Approved" : "Changes requested";
+    get("developer").textContent = approved ? "Ready to start" : "Waiting on Architect";
+    get("gate").classList.remove("pending");
+    get("open").hidden = true;
+    get("reset").hidden = false;
+    drawer.close();
+    get("status").textContent = approved ? "Demo: Plan approved. Developer is next." : "Demo: Feedback sent to the Architect.";
+    get("reset").focus();
+  }
+  get("open").onclick = () => { drawer.showModal(); get("decision").focus(); };
+  get("close").onclick = () => drawer.close();
+  drawer.onclose = () => {
+    form.reset();
+    get("feedback").setCustomValidity("");
+    form.hidden = true;
+    get("decision-actions").hidden = false;
+  };
+  get("request").onclick = () => showFeedback(true);
+  get("cancel").onclick = () => showFeedback(false);
+  get("approve").onclick = () => finish(true);
+  form.onsubmit = event => {
+    event.preventDefault();
+    finish(false);
+  };
+  get("feedback").oninput = event => event.target.setCustomValidity(event.target.value && !event.target.value.trim() ? "Enter feedback, not just spaces." : "");
+  get("reset").onclick = () => location.reload();
+</script>
+</body>
+</html>

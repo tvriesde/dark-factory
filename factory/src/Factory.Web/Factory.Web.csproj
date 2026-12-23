@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Factory.Core\Factory.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.6.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ClientApp\**;Dockerfile</DefaultItemExcludes>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RepoAgentsDir>$(MSBuildThisFileDirectory)..\..\..\.github\agents\</RepoAgentsDir>
+    <SeedAgentsDir Condition="Exists('$(RepoAgentsDir)')">$(RepoAgentsDir)</SeedAgentsDir>
+    <SeedAgentsDir Condition="!Exists('$(RepoAgentsDir)')">$(MSBuildThisFileDirectory)..\..\seed\agents\</SeedAgentsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="$(SeedAgentsDir)*.agent.md" Link="seed\agents\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

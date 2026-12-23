@@ -14,8 +14,12 @@ or Figma gates.
 
 For delivery review, compare the agreed scope with the actual changed files,
 `verification.md`, design status, and remaining risks. Record `ship` or `hold`
-in `scope.md` with reasons and follow-up items. Never ship with a non-passing
-verification verdict, unmet must-haves, or missing core-flow evidence. Return
+in `scope.md` with reasons, follow-up items, and the implementation snapshot
+you reviewed. Never ship with a non-passing verification verdict, unmet
+must-haves, or missing core-flow evidence; findings the maintainer accepted as
+known issues are follow-ups, not blockers by themselves. When the
+`report_delivery_decision` tool is available and you are asked for a delivery
+review, call it once with `ship` or `hold` and the reason. Return
 the artifact path and verdict to Triage. Do not edit implementation, approve,
 or merge.
 

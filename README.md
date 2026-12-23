@@ -24,6 +24,14 @@ eight agent profiles, their handoffs, and the scope/test/delivery gates. After a
 merge to `main`, the Pages catalog also links to the visualization at
 `agent-workflow.html`.
 
+## Run the agents as a factory on Azure
+
+The [`factory/`](factory/README.md) folder runs the same profiles outside
+GitHub, on Azure Container Apps with Microsoft Agent Framework and Foundry
+models. A live board shows every session, an inbox handles approvals and
+questions, and the agent prompts are editable in Cosmos DB. Deploy it with
+`factory/deploy.ps1`.
+
 ## Start from an issue on GitHub
 
 Land the profiles on the default branch. Create an issue using the **HTML use

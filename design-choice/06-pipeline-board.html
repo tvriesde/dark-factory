@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Factory | Pipeline phase board</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 1rem/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+nav, .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+nav { background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); padding: 16px 24px; }
+nav strong, .grow { margin-right: auto; }
+a { color: var(--cp-link); }
+main { max-width: 1080px; margin: auto; padding: 24px 16px; }
+h1, h2, p { margin: 0 0 12px; }
+h2 { font-size: 1.15rem; }
+.muted { color: var(--cp-text-muted); }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-block: 16px; }
+.phase { background: var(--cp-surface-soft); border: 1px solid var(--cp-border); border-radius: 16px; padding: 16px; }
+.phase ol { padding-left: 20px; margin: 0 0 12px; }
+.phase li { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: .625rem; padding: 8px; margin-bottom: 8px; }
+.phase li small, .phase li button { display: block; margin-top: 4px; }
+.flow { background: var(--cp-accent-soft); padding: 16px; border-radius: .625rem; }
+button, select { font: inherit; color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border-strong); border-radius: .625rem; padding: 6px 10px; cursor: pointer; }
+.primary { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); font-weight: 600; }
+.primary:hover { background: var(--cp-accent-hover); }
+:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
+dialog { width: min(460px, calc(100% - 32px)); color: var(--cp-text); background: var(--cp-surface); border: 1px solid var(--cp-border-strong); border-radius: 16px; padding: 20px; }
+dialog::backdrop { background: var(--cp-bg-elevated); opacity: .6; }
+dialog label { display: grid; gap: 4px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<nav aria-label="Design choices"><strong>Dark Factory / Agents</strong><a href="04-team-switcher.html">04 Team switcher</a><a href="05-team-catalog.html">05 Team catalog</a></nav>
+<main>
+  <p class="eyebrow muted">Option 06 / Visual pipeline editor</p>
+  <h1>Pipeline phase board</h1>
+  <p class="muted">Group handoffs into Plan, Build, Verify, and Release. Steps run in phase order, then top to bottom within a phase. Empty phases are skipped.</p>
+  <div class="bar"><label class="grow">Team <select id="team"></select></label><button class="primary" id="preview">New request preview</button></div>
+  <div class="grid" id="board"></div>
+  <div class="flow"><strong>Run order</strong><div id="flow"></div></div>
+  <p role="status" id="status"></p>
+  <p class="muted">This demo edits sample teams in this tab only. It does not run agents.</p>
+</main>
+<dialog id="step" aria-labelledby="step-title"><form id="step-form">
+  <h2 id="step-title">Edit step</h2>
+  <label id="agent-field">Agent <select id="agent"></select></label>
+  <label>Phase <select id="phase"></select></label>
+  <label>Position <select id="position"></select></label>
+  <label>Approval <select id="gate"><option>No approval</option><option>Approve before</option><option>Approve after</option></select></label>
+  <div class="bar"><button type="button" class="grow" id="cancel">Cancel</button><button type="button" id="remove">Remove step</button><button class="primary">Save step</button></div>
+</form></dialog>
+<dialog id="request" aria-labelledby="request-title"><h2 id="request-title">New request preview</h2>
+  <label>Team for this request <select id="request-team"></select></label>
+  <p id="request-flow"></p><form method="dialog"><button>Close preview</button></form>
+</dialog>
+<script>
+  const phases = ["Plan", "Build", "Verify", "Release"];
+  const agents = ["Triage", "UX Designer", "Product Manager", "Architect", "Developer", "Tester", "Deployment"];
+  const step = (agent, gate = "No approval") => ({ agent, gate });
+  const teams = [
+    { name: "Full delivery", phases: [[step("Triage"), step("Architect", "Approve after")], [step("Developer")], [step("Tester")], [step("Deployment", "Approve before")]] },
+    { name: "Quick prototype", phases: [[step("Triage")], [step("Developer")], [step("Tester")], []] },
+    { name: "Design review", phases: [[step("Triage"), step("UX Designer", "Approve after"), step("Product Manager", "Approve after")], [], [], []] }
+  ];
+  const get = id => document.getElementById(id);
+  const current = () => teams[Number(get("team").value)];
+  const available = () => agents.filter(agent => !current().phases.flat().some(step => step.agent === agent));
+  const runOrder = team => team.phases.flat().map(({ agent, gate }) => `${agent}${gate === "No approval" ? "" : ` (${gate.toLowerCase()})`}`).join(" → ");
+  function node(tag, text, className) {
+    const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; return el;
+  }
+  function action(text, label, handler) {
+    const button = node("button", text); button.setAttribute("aria-label", label); button.onclick = handler; return button;
+  }
+  function render(focusLabel) {
+    get("board").replaceChildren(...current().phases.map((steps, p) => {
+      const card = node("section", "", "phase"), list = document.createElement("ol");
+      card.setAttribute("aria-label", phases[p]);
+      card.append(node("h2", `${p + 1}. ${phases[p]}`));
+      steps.forEach(({ agent, gate }, i) => {
+        const row = document.createElement("li");
+        row.append(node("strong", agent), node("small", gate, gate === "No approval" ? "muted" : ""),
+          action("Edit step", `Edit ${agent}`, () => edit(p, i)));
+        list.append(row);
+      });
+      card.append(steps.length ? list : node("p", "Skipped until you add a step.", "muted"));
+      const add = action("Add step", `Add step to ${phases[p]}`, () => edit(p));
+      add.disabled = !available().length;
+      card.append(add);
+      return card;
+    }));
+    get("flow").textContent = runOrder(current());
+    if (focusLabel) {
+      const target = [...get("board").querySelectorAll("button:not(:disabled)")].find(b => b.getAttribute("aria-label") === focusLabel);
+      (target ?? get("team")).focus();
+    }
+  }
+  let fromPhase, fromIndex;
+  function edit(phase, index) {
+    fromPhase = phase; fromIndex = index;
+    const previous = current().phases[phase][index];
+    get("step-title").textContent = previous ? `Edit ${previous.agent}` : "Add agent to a phase";
+    get("agent-field").hidden = Boolean(previous);
+    get("agent-field").style.display = previous ? "none" : "";
+    get("agent").replaceChildren(...available().map(agent => new Option(agent)));
+    get("phase").value = phase;
+    get("gate").value = previous?.gate ?? "No approval";
+    get("remove").hidden = !previous;
+    get("remove").disabled = current().phases.flat().length === 1;
+    positions();
+    if (previous) get("position").value = index;
+    get("step").showModal();
+  }
+  function positions() {
+    const phase = Number(get("phase").value);
+    const count = current().phases[phase].length + (phase === fromPhase && fromIndex !== undefined ? 0 : 1);
+    get("position").replaceChildren(...Array.from({ length: count }, (_, i) => new Option(String(i + 1), i)));
+    get("position").value = count - 1;
+  }
+  get("phase").replaceChildren(...phases.map((phase, i) => new Option(phase, i)));
+  get("phase").onchange = positions;
+  get("cancel").onclick = () => get("step").close();
+  get("remove").onclick = () => {
+    const [removed] = current().phases[fromPhase].splice(fromIndex, 1);
+    get("step").close(); render(`Add step to ${phases[fromPhase]}`);
+    get("status").textContent = `${removed.agent} removed from ${current().name}.`;
+  };
+  get("step-form").onsubmit = event => {
+    event.preventDefault();
+    const team = current(), phase = Number(get("phase").value), position = Number(get("position").value);
+    const agent = fromIndex === undefined ? get("agent").value : team.phases[fromPhase].splice(fromIndex, 1)[0].agent;
+    team.phases[phase].splice(position, 0, step(agent, get("gate").value));
+    get("step").close(); render(`Edit ${agent}`);
+    get("status").textContent = `${agent} saved in ${phases[phase]}, position ${position + 1}.`;
+  };
+  for (const id of ["team", "request-team"]) get(id).replaceChildren(...teams.map((team, i) => new Option(team.name, i)));
+  get("team").onchange = () => { render(); get("status").textContent = ""; };
+  function preview() { get("request-flow").textContent = runOrder(teams[Number(get("request-team").value)]); }
+  get("request-team").onchange = preview;
+  get("preview").onclick = () => { get("request-team").value = get("team").value; preview(); get("request").showModal(); };
+  render();
+</script>
+</body>
+</html>

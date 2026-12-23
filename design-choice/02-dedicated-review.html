@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Factory | Dedicated review</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--cp-bg); color: var(--cp-text); font: 1rem/1.6 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+code { font-family: Consolas, "Courier New", Courier, monospace; }
+a { color: var(--cp-link); }
+header, footer { padding: 12px 24px; background: var(--cp-surface); border-bottom: 1px solid var(--cp-border); }
+nav, .bar { max-width: 860px; margin: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+nav strong, .bar > p { margin-right: auto; }
+main { flex: 1; width: min(100%, 900px); margin: auto; padding: 32px 20px; }
+h1, h2, h3, p { margin: 0 0 12px; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+.eyebrow, .muted { color: var(--cp-text-muted); }
+.eyebrow { font-size: .79rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.next { padding: 12px 16px; background: var(--cp-accent-soft); border-radius: .625rem; }
+article { margin: 24px 0 16px; padding: clamp(16px, 5vw, 32px); background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; }
+article section { margin-top: 20px; }
+article ul { margin-block: 0; padding-left: 24px; }
+article li + li { margin-top: 4px; }
+details summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; }
+footer { position: sticky; bottom: 0; border-top: 1px solid var(--cp-border); border-bottom: 0; }
+.bar > p { margin-bottom: 0; }
+button, textarea { font: inherit; }
+button { cursor: pointer; padding: 8px 12px; border: 1px solid var(--cp-border-strong); border-radius: .625rem; color: var(--cp-text); background: var(--cp-surface); font-weight: 600; }
+.primary { color: var(--cp-accent-fg); background: var(--cp-accent); border-color: var(--cp-accent); }
+.primary:hover { background: var(--cp-accent-hover); }
+:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 3px; }
+dialog { width: min(500px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); color: var(--cp-text); box-shadow: var(--cp-shadow); }
+dialog::backdrop { background: var(--cp-bg-elevated); opacity: .48; }
+label { display: block; font-weight: 600; }
+textarea { display: block; width: 100%; margin: 4px 0 12px; padding: 8px; border: 1px solid var(--cp-border-strong); border-radius: .625rem; color: var(--cp-text); background: var(--cp-surface-soft); }
+.actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><nav aria-label="Design choices">
+  <strong>Dark Factory / Design 02</strong>
+  <a href="01-approval-drawer.html">01 Board &amp; drawer</a>
+  <a href="03-inbox-review.html">03 Inbox queue</a>
+</nav></header>
+<main>
+  <p class="eyebrow">Option 02 / Dedicated review page</p>
+  <h1>Review the Architect's plan</h1>
+  <p class="muted">Pocket Block Puzzle / Issue #39 <span aria-hidden="true">·</span> Sample data only</p>
+  <p class="next" id="next"><strong>What happens next:</strong> Approval starts the Developer step.</p>
+  <article aria-labelledby="plan">
+    <p class="eyebrow"><code>architecture.md</code> / Rendered artifact</p>
+    <h2 id="plan">Pocket Block Puzzle implementation plan</h2>
+    <p>Build a single-page block puzzle inspired by handheld games. The Architect reported no blockers.</p>
+    <section>
+      <h3>Game state and rendering</h3>
+      <p>Keep the board, active piece, score, and game status in one state object. Render the board from that state after input or a game tick. Reset the state on restart.</p>
+    </section>
+    <section>
+      <h3>Controls and accessibility</h3>
+      <ul>
+        <li>Support keyboard movement and rotation, with equivalent buttons for touch.</li>
+        <li>Keep pause, score, and restart visible without covering the game.</li>
+        <li>Use visible focus and announce significant changes, such as game over.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Verification</h3>
+      <p>Check collisions, row clearing, scoring, and restart. Walk through a full game with keyboard-only navigation and on a narrow touch screen.</p>
+    </section>
+  </article>
+  <details><summary>View agent activity</summary><p>The Architect drafted the plan, reported no blockers, and requested approval.</p></details>
+</main>
+<footer>
+  <div class="bar">
+    <p id="status" role="status">Awaiting your decision</p>
+    <button type="button" id="request">Request changes</button>
+    <button type="button" id="approve" class="primary">Approve &amp; start Developer</button>
+    <button type="button" id="reset" hidden>Reset demo</button>
+  </div>
+</footer>
+<dialog id="change-dialog" aria-labelledby="change-title">
+  <form id="feedback-form">
+    <h2 id="change-title">Request changes</h2>
+    <label for="feedback">What should the Architect change?</label>
+    <textarea id="feedback" rows="3" required autofocus></textarea>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Send change request</button></div>
+  </form>
+</dialog>
+<script>
+  const get = id => document.getElementById(id);
+  const dialog = get("change-dialog");
+  function finish(approved) {
+    get("status").textContent = approved ? "Demo: Plan approved." : "Demo: Changes requested.";
+    get("next").textContent = approved ? "The Developer step is next." : "The Architect reviews your feedback before the Developer step can start.";
+    get("request").hidden = true;
+    get("approve").hidden = true;
+    get("reset").hidden = false;
+    get("reset").focus();
+  }
+  get("request").onclick = () => dialog.showModal();
+  get("cancel").onclick = () => dialog.close();
+  get("approve").onclick = () => finish(true);
+  get("reset").onclick = () => location.reload();
+  get("feedback").oninput = event => event.target.setCustomValidity(event.target.value && !event.target.value.trim() ? "Enter feedback, not just spaces." : "");
+  get("feedback-form").onsubmit = event => {
+    event.preventDefault();
+    dialog.close();
+    finish(false);
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+bin/
+obj/
+seed/
+src/Factory.Web/wwwroot/
+src/Factory.Web/ClientApp/node_modules/
+.env

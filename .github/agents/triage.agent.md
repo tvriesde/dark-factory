@@ -50,10 +50,18 @@ and applicable checkpoint in `brief.md`, not a copy of the chat.
    Ask `developer` to implement the approved plan, then `tester` to test the
    actual changed files and write `verification.md` against the numbered
    criteria. Never substitute a textual description of the implementation for
-   the changes. Review changed paths and allow one targeted fix and retest.
+   the changes. On `fail` or `blocked`, send each open finding with its
+   reproduction steps back to `developer` as a checklist and have `tester`
+   retest every finding in a real browser, repeating up to three fix rounds.
+   If findings remain, show the maintainer the verdict and open findings and
+   ask whether to accept them as known issues or request more fixes. Accepted
+   findings are a waiver, not a pass: have `tester` retest the same
+   implementation and report `pass` for every criterion not accepted.
 5. Ask `product-manager` to record the delivery verdict in `scope.md`. Only
-   after a Tester `pass` and a PM `ship`, update `brief.md` and invoke
-   `deployment` with the use-case path and the same implementation Tester checked. Report its PR URL
+   after a Tester `pass` and a PM `ship` for the same implementation
+   snapshot, update `brief.md` and invoke
+   `deployment` with the use-case path and the same implementation Tester checked.
+   A request to approve Deployment is not evidence that verification passed. Report its PR URL
    or checkpoint its blocker. Do not create a second PR, approve or merge it,
    or push directly to `main`.
 
