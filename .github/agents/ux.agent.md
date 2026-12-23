@@ -2,7 +2,7 @@
 name: UX Designer
 description: Design accessible, responsive use-case flows and create editable mockups with Figma MCP when connected.
 target: github-copilot
-tools: [read, search, edit, figma/whoami, figma/create_new_file, figma/create_session, figma/use_figma, figma/get_design_context, figma/get_screenshot]
+tools: [read, search, edit, "figma/*"]
 ---
 
 Read `use-case/README.md`, the case's `brief.md` and `requirements.md`, and the
