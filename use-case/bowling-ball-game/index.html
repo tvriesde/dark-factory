@@ -6,6 +6,32 @@
   <meta name="theme-color" content="#e9eadb">
   <title>Bowling — Pocket Arcade</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .lane {
+      height: 530px;
+      min-height: 530px;
+      touch-action: none;
+    }
+    .ball {
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .ball.dragging {
+      cursor: grabbing;
+      transition: none !important;
+      z-index: 5;
+    }
+    .aim-control[hidden], #roll-button[hidden] {
+      display: none !important;
+    }
+    @media (max-width: 700px) {
+      .lane {
+        height: 450px;
+        min-height: 450px;
+      }
+    }
+  </style>
   <script src="game.js" defer></script>
 </head>
 <body>
@@ -52,7 +78,7 @@
         </div>
 
         <div class="game-controls">
-          <div class="aim-control">
+          <div class="aim-control" hidden aria-hidden="true">
             <div class="control-heading">
               <label for="aim">Aim</label>
               <output id="aim-value" for="aim">Aim: 50%</output>
@@ -60,10 +86,10 @@
             <input id="aim" type="range" min="0" max="100" value="50" aria-label="Horizontal aim from left to right">
           </div>
           <div class="action-row">
-            <button id="roll-button" class="button button-primary" type="button">Roll Ball <span aria-hidden="true">↗</span></button>
+            <button id="roll-button" class="button button-primary" type="button" hidden aria-hidden="true">Roll Ball <span aria-hidden="true">↗</span></button>
             <button id="reset-button" class="button button-secondary" type="button">New Game</button>
           </div>
-          <p id="game-status" class="game-status" role="status" aria-live="polite">Ready. Frame 1, Roll 1.</p>
+          <p id="game-status" class="game-status" role="status" aria-live="polite">Ready. Click the ball, swipe up, then release to throw.</p>
         </div>
 
         <section class="scorecard-section" aria-labelledby="scorecard-title">
@@ -78,12 +104,11 @@
           <p class="eyebrow">The original time-killer</p>
         </div>
         <h2 id="how-to-title">One more<br>roll?</h2>
-        <p class="intro">Aim across the lane and send the ball toward the remaining pins.</p>
+        <p class="intro">Take aim with a real swipe: start on the ball and send it up the lane.</p>
         <div class="how-to">
           <h3>HOW TO PLAY</h3>
           <ul>
-            <li><span class="key-hint" aria-hidden="true">← →</span><span>Arrow keys to aim</span></li>
-            <li><span class="key-hint" aria-hidden="true">↵</span><span>Enter or Space to roll</span></li>
+            <li><span class="key-hint" aria-hidden="true">↑</span><span>Click the ball, swipe up, then release to throw.</span></li>
             <li><span class="key-hint" aria-hidden="true">10</span><span>Ten frames. Go for the spare.</span></li>
           </ul>
         </div>
@@ -99,5 +124,86 @@
 
     <footer class="page-footer"><span>MADE FOR THE IN-BETWEEN MOMENTS</span><span>© POCKET ARCADE</span></footer>
   </main>
+  <script>
+    (() => {
+      const lane = document.querySelector("#lane");
+      const ball = document.querySelector("#ball");
+      const rollButton = document.querySelector("#roll-button");
+      const resetButton = document.querySelector("#reset-button");
+      const status = document.querySelector("#game-status");
+      const dragThreshold = 40;
+      let drag = null;
+
+      function clearBallDrag() {
+        ball.classList.remove("dragging");
+        ball.style.removeProperty("left");
+        ball.style.removeProperty("top");
+        ball.style.removeProperty("bottom");
+        ball.style.removeProperty("transform");
+      }
+
+      function cancelDrag(announce) {
+        if (!drag) return;
+        drag = null;
+        clearBallDrag();
+        if (announce) status.textContent = "Swipe up to throw. Try again.";
+      }
+
+      function isLocked() {
+        const message = status.textContent.toLowerCase();
+        return rollButton.getAttribute("aria-disabled") === "true" || message.includes("rolling") || message.includes("complete");
+      }
+
+      function moveBall(clientX, clientY) {
+        const laneBounds = lane.getBoundingClientRect();
+        const ballBounds = ball.getBoundingClientRect();
+        const radius = Math.max(ballBounds.width, ballBounds.height) / 2;
+        const x = Math.max(radius, Math.min(laneBounds.width - radius, clientX - laneBounds.left));
+        const y = Math.max(radius, Math.min(laneBounds.height - radius, clientY - laneBounds.top));
+        ball.style.left = `${x}px`;
+        ball.style.top = `${y}px`;
+        ball.style.bottom = "auto";
+        ball.style.transform = "translate(-50%, -50%)";
+      }
+
+      ball.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || !event.isPrimary || event.button !== 0 || drag || isLocked()) return;
+        event.preventDefault();
+        drag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
+        lane.setPointerCapture(event.pointerId);
+        ball.classList.add("dragging");
+        moveBall(event.clientX, event.clientY);
+      });
+
+      lane.addEventListener("pointermove", (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        moveBall(event.clientX, event.clientY);
+      });
+
+      lane.addEventListener("pointerup", (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        const swipeUp = drag.startY - event.clientY >= dragThreshold;
+        drag = null;
+        clearBallDrag();
+        if (swipeUp && !isLocked()) {
+          rollButton.click();
+        } else {
+          status.textContent = "Swipe up to throw. Try again.";
+        }
+      });
+
+      lane.addEventListener("pointercancel", () => cancelDrag(true));
+      lane.addEventListener("lostpointercapture", () => cancelDrag(true));
+      resetButton.addEventListener("click", () => {
+        cancelDrag(false);
+        window.setTimeout(() => {
+          status.textContent = "Ready. Click the ball, swipe up, then release to throw.";
+        }, 0);
+      });
+      document.addEventListener("DOMContentLoaded", () => {
+        status.textContent = "Ready. Click the ball, swipe up, then release to throw.";
+      });
+    })();
+  </script>
 </body>
 </html>
