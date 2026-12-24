@@ -1,30 +1,71 @@
-# Verification report
+# Bowling Ball Game Verification
 
-- **Verdict:** pass
-- **Source issue:** Not provided in brief.
-- **Retest date:** 2026-12-24. Current uncommitted implementation, tested at the factory static preview route `https://df2-web.proudglacier-6c1a412a.switzerlandnorth.azurecontainerapps.io/preview/d8c14a970ebf/e0980016490945f08e808a94bde418f3/use-case/bowling-ball-game/`. The route, CSS and JavaScript returned HTTP 200. This is a new static use case, not an update to an existing game.
-- **Implementation paths and SHA-256 hashes**, fetched from the preview for comparison before delivery:
-  - `use-case/bowling-ball-game/index.html`: `947a56430da723dd1f72a2fa9610f56c1d3390ec1259d124852875be37042a98`
-  - `use-case/bowling-ball-game/styles.css`: `4d5d38ea54d02c910cbc834e756c779f0f2283576e6eeba49ea01acf137cfdf6`
-  - `use-case/bowling-ball-game/game.js`: `f902d86eb96ca59a1bb69714936f580dd6487a31e27a9ac91ac6f3f9b2614d91`
-- **Environment:** Real browser against factory preview; no local server was started because this runtime does not permit one. Browser closed after checks. `use-case/README.md` read from repository main; specifications and implementation read from session artifacts.
+- **Verdict:** fail
+- **Source issue:** No issue link provided; intake request is recorded in `.factory/f10d86badf62/brief.md`.
+- **Tested revision / snapshot:** Session implementation snapshot served from the factory preview; implementation file `use-case/bowling-ball-game/index.html`, SHA-256 `dedbb9631e5bbf6725ff4828f0627ca3ce36e3d8026ee2de3ec763743dc43333` (8734 bytes). This is the current session snapshot, not a Git commit.
+- **Changed paths:** `use-case/bowling-ball-game/index.html` (developer handoff reports only this implementation path changed).
 
-## Evidence by criterion
+## Evidence
 
-- **BBG-001, 002, 021, 023, 028:** Browser loaded the directory route with a visible lane, ten standing pins, ball, Aim at 50%, Roll Ball, Frame 1/Roll 1, ten empty frame cells, unresolved current score `—`, and ready status. Screenshot showed the desktop lane, controls, scorecard, and notes. Network log showed only the local document/CSS/JS and test fingerprint fetches, all HTTP 200; no external resources. Console contained zero warnings or errors. Manual source inspection confirms relative local CSS/JS and no external assets.
-- **BBG-003:** Browser focused Aim and pressed ArrowRight: value 50 to 51, label `Aim: 51%`, target left 51%; frame and pins remained at their ready state. Tab moved to Roll Ball.
-- **BBG-004, 027 — previous finding retested and resolved:** In a fresh browser, extended only the application's 780ms timer to 5000ms using a browser-only `setTimeout` wrapper; focused Aim, pressed Tab, then Enter. During `Rolling…`, `document.activeElement.id` was `roll-button`, `aria-disabled` was `true`, native `disabled` was false, ball had `rolling`, and the scorecard had no entries. Repeated Enter, Space, and a programmatic click added no roll. After 5.2 seconds focus was still `roll-button`, `aria-disabled` was `false`, the single result was a strike, and the game advanced to Frame 2. At final completion, another Enter left score and marks unchanged; focus remained on Roll Ball, and Tab reached New Game. The button exposes unavailable state through ARIA rather than native disabling, with input guarded in JavaScript.
-- **BBG-005, 006, 007, 008, 009, 020:** Browser-driven complete games at different aim sequences showed bounded pinfall, second rolls from the remaining rack, gutter `–` and zero-pin status, strikes, spares, and open frames. For example, in one game Frame 3 showed `8 /`, fresh rack at Frame 4, and Frame 2 showed `3 4` open; another showed gutter in Frame 6 followed by Roll 2 with all ten pins still standing. Several full traces showed fresh racks on frame advance.
-- **BBG-010–014:** Browser scorecard showed ten labeled frames, separate roll slots and an extra tenth slot only for strike/spare. In an observed mixed game the frame marks were `X | 3 4 | 8 / | X | 8 1 | 5 2 | X | X | X | 7 / X`, frame scores `17,7,20,19,9,7,30,27,20,20`, and total 176. Separately, browser-executed production scoring functions returned null for an unresolved strike and spare, 17 for strike followed by 4,3, and 14 for spare 7,3 followed by 4. These function checks supplement, not replace, the UI flows.
-- **BBG-015–018:** Browser completed games with open tenth (2,1; no extra roll; score 45), spare tenth (7,/ then X; exactly one extra; score 176), and strike tenth (X,X,3; two extra rolls with fresh racks; score 96). Each completed game displayed Game Complete and its final score, and repeated activation did not alter results. Roll timing was shortened to 5ms only for these repeated browser UI runs.
-- **BBG-019, 028:** During an active roll with its timer lengthened to 1200ms, New Game reset aim to 50%, Frame 1/Roll 1, ten pins, empty marks, `—`, ready status, and nonrolling ball; these persisted 1.4 seconds later. After a completed game, keyboard Tab then Space on New Game restored the ready state and retained focus on New Game.
-- **BBG-022:** Browser measurements at desktop 1280px and portrait 390px/280px showed document width equal to viewport width, all ten score frames, and lane and controls present. At 280px, lane was 252px, both action buttons 264px wide and 48px high, and scorecard used five columns. Desktop used two columns; mobile stacked. Screenshot visually inspected at desktop.
-- **BBG-024–026:** Browser-executed production scoring functions calculated perfect game: ten 30s and 300; 20 gutter balls: ten zeroes and 0; specified mixed sequence: `[20,19,9,18,8,10,6,30,28,19]` and 167. These exact sequences were checked at the scoring-function level; complete browser UI games were also exercised as described above, but not deterministic perfect or all-gutter UI games.
-- **Accessibility/motion:** Browser observed native arrow/Tab/Enter/Space behavior, stable focus during rolling and completion, live status (`role=status`, `aria-live=polite`), lane image role and scorecard label. With reduced motion emulated, animation duration was 0.12s and pin transition 0s.
+### FAIL - BBG-029/BBG-031/BBG-032/BBG-036 - Assets and rendered experience
+**Severity:** critical
 
-## Unrun checks
+Manual/browser: Loaded `https://df2-web.proudglacier-6c1a412a.switzerlandnorth.azurecontainerapps.io/preview/f10d86badf62/864bd8ef2b5f456facbcfbe58d3146ed/use-case/bowling-ball-game/` at 1280x720 and 390x844.
 
-- Direct `file://` launch, a localhost server, and Pages publication/build were not run: this runtime cannot launch a local server or shell. Static preview was exercised instead, as allowed by BBG-023. Publication behavior was read from the repository convention, not executed.
-- Screen-reader announcement quality and physical touch devices were not tested. No external assets or error UI are required; repeated activation and zero/empty states were exercised.
+- Browser console contains 404 errors for `game.js` and `styles.css`.
+- The lane is rendered at 530px desktop and 450px narrow, but the external stylesheet is absent, so ball/pins/layout are not styled and the ball has a 0px height (desktop/narrow measurement: ball width 1264px/374px, height 0px).
+- The required visible instructions remain in the DOM, but the complete styled interaction is unavailable.
 
-No unresolved findings.
+Expected: the existing CSS/JS assets load and render the taller styled lane with a usable ball. Actual: both assets 404 in the preview and no usable 2D ball target is present.
+
+### FAIL - BBG-030/BBG-031/BBG-032/BBG-033/BBG-034 - Mouse gesture cannot execute
+**Severity:** critical
+
+Manual/browser: At 390x844, attempted a real mouse swipe from the apparent ball location (195,263), a press elsewhere, a short/no-movement release, and a horizontal swipe.
+
+- The `ball` element has 0px height and cannot be targeted as a ball; the drag did not enter `ball.dragging` state.
+- Valid, outside, click, and horizontal attempts left frame `FRAME 1`, roll `ROLL 1`, pins standing `10`, score `—`, and status unchanged.
+- The valid swipe did not advance the existing game or show pinfall/status feedback.
+- No active dragging state was observable, and no invalid-gesture cancellation status appeared.
+
+Expected: press on ball starts feedback; valid upward release launches one roll; invalid gestures cancel and announce “Swipe up to throw. Try again.”; outside release cleans up. Actual: no gesture can be performed against a usable target and game state never changes.
+
+### FAIL - BBG-002 through BBG-028 - Core gameplay/lifecycle unverified and unavailable
+**Severity:** high
+
+Manual/source: `game.js` 404s, so the existing scoring, animation, frame progression, pin state, completion lockout, and reset logic are not loaded in the browser. Repeated sample fixture or complete-game play cannot be verified.
+
+- Initial values visible in static markup: frame 1, roll 1, ten pins, score `—`.
+- Browser input did not change those values after a valid swipe.
+- Tenth-frame, strike/spare/open, complete-game, reset state, and repeated-input lockout were not exercised with a functioning JS game.
+
+Expected: existing ten-frame lifecycle remains playable. Actual: core gameplay is unavailable because `game.js` does not load.
+
+### FAIL - BBG-022/BBG-023/BBG-036 - Narrow layout and overflow
+**Severity:** high
+
+Manual/browser: At 390x844, lane width 374px and lane height 450px, document scroll width 390px; no horizontal overflow was reported. However, this is unstyled layout and not evidence of a usable taller game surface because the ball and pins lack their stylesheet rules and the lane children are not visibly usable.
+
+Expected: responsive layout keeps ball/pins/control/scorecard visible and usable with the lane visibly taller. Actual: only the lane's inline height survived; external layout and game element styling are missing.
+
+### PASS - static markup partial checks
+**Severity:** informational
+
+Manual/source: The served HTML snapshot contains ten pin elements, frame/roll labels, scorecard container, New Game button, exact requested ready/status instruction, and hides the old aim and Roll Ball controls in markup/CSS declarations.
+
+This pass does not substitute for runtime behavior: the external CSS/JS assets are missing and the core flow failed.
+
+### PASS - New Game reset target remains in markup
+**Severity:** low
+
+Browser: New Game remains present in the DOM and the inline reset listener updates the status to the ready instruction. This pass is limited to the inline listener; it was not used to validate a functioning in-memory reset because `game.js` is unavailable.
+
+## Unrun/unresolved checks
+- Perfect game, all-spares, and open-game fixture progression through `game.js`.
+- Tenth-frame extra-roll behavior and completion lockout.
+- Ball drag feedback and release-outside behavior with functioning CSS/JS assets.
+- Desktop/narrow styled screenshots, scorecard readability, focus order, and console cleanliness after assets load.
+- Keyboard/tab/focus checks beyond DOM presence; New Game focus behavior could not be validated as a complete styled flow.
+
+## Re-test notes
+Changes to the implementation or asset paths require a fresh preview load and a fresh browser pass. The preview must serve `styles.css` and `game.js` at their relative URLs, and the styled ball must have a non-zero target size.
