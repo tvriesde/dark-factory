@@ -3,128 +3,96 @@
 ## Status
 
 - **State:** ready
-- **Source issue:** Not provided; no source issue link is available in the session brief.
-- **Unresolved blocker:** None. The missing issue link is an intake reference gap, not a product decision needed to begin requirements or implementation.
+- **Source issue:** No issue link was provided; intake request is recorded in `.factory/f10d86badf62/brief.md`.
+- **Open questions:** None that block implementation.
 
-## Overview
+## Actors and outcome
 
-Create a distinct, static HTML bowling ball game for one player. The player aims a bowling ball along a lane and rolls it toward ten pins. The game presents the remaining pins, tracks standard 10-pin frame and score state, supports restarting, and works responsively in a modern browser.
-
-## Actors
-
-- **Player:** Starts a game, aims and rolls the ball, views pinfall and scores, and optionally restarts.
-- **Static game:** Updates lane and pin state, resolves the roll, calculates the score, and reports the end of the game.
-
-## Outcomes
-
-- A player can complete a standard 10-pin bowling game in the browser.
-- The player always has a clear way to aim and roll, understand the current frame and roll, and see a total score.
-- The game remains usable on desktop and mobile screens without network access or a build step.
+- **Primary actor:** A solo player using the game in a browser with a mouse.
+- **System:** The existing self-contained bowling game.
+- **Outcome:** The player can complete a standard ten-frame bowling game by clicking the on-lane ball, swiping upward, and releasing to throw. The lane/track is visibly taller than before.
 
 ## Prerequisites
 
-- JavaScript is enabled in a modern browser.
-- The game loads as static HTML with local CSS and JavaScript; no account, backend, or external assets are required.
-- The initial state is an empty, not-yet-started lane ready for the player to begin or roll.
+- The game page has loaded, and the ball is in its ready position.
+- The game is not currently animating a throw or complete; the current frame/roll accepts a throw.
+- The player can see the ball, track, standing pins, current frame, and score.
 
-## Requested Requirements
+## Main flow
 
-1. Provide a self-contained 10-pin lane experience with a visible bowling ball, ten standing pins, and a roll control.
-2. Let the player choose a horizontal aim position before rolling.
-3. Resolve each roll to leave zero or more pins standing and advance the game state correctly.
-4. Calculate and display standard 10-pin scoring, including strikes and spares and the tenth-frame extra rolls.
-5. Display the current frame, roll, running or cumulative score, and a frame-by-frame scorecard.
-6. Support a restart or new-game action that clears all previous game state.
-7. Use responsive HTML/CSS/JavaScript and keep the game functional without a backend or network dependency.
+1. The player presses the mouse button on the ready ball.
+2. The player swipes upward from the ball; the ball follows the drag as feedback.
+3. The player releases the mouse button; the game launches the ball up the track and resolves visible pinfall.
+4. The game updates standing pins, roll/frame state, scorecard, current score, and status according to standard ten-pin rules.
+5. The player repeats throws until the game ends, then sees the final result and can start a new game.
 
-## Safe Assumptions
+## Alternate and validation flows
 
-- The first roll of a frame is aimed toward a fresh set of ten pins.
-- A second roll in a frame uses only the pins left standing after the first roll.
-- Standard 10-pin rules apply: a strike is 10 pins plus the next two rolls; a spare is 10 pins plus the next roll; the tenth frame awards up to two extra rolls after a strike or spare.
-- The lane is a local game animation rather than a real-time physics simulation. Pinfall may be visibly animated, but exact pin trajectories are not specified.
-- “Aim” is represented by a simple horizontal control and no additional real-user or account data is collected.
-- Desktop pointer/keyboard and touch input are all valid ways to interact.
+- A press that starts off the ball does not throw or start a drag.
+- A click/release with no meaningful upward drag, or a drag that is not upward, does not throw; the ball returns to ready and the game remains on the same roll.
+- A pointer release outside the ball still ends an active drag and resolves it according to the drag direction; it must not leave the ball stuck in a dragging state.
+- Input during a throw animation or after the game is complete does not cause an additional throw or alter the completed score.
+- A player may use **New Game** at any time to reset the board, scorecard, frame/roll, pins, and ball to a fresh game.
 
-## Main Flow
+## Business rules and preserved behavior
 
-1. The player opens the game and sees a ready lane, all ten pins standing, the starting frame, and a roll control.
-2. The player adjusts the horizontal aim control.
-3. The player activates Roll Ball.
-4. The ball travels down the lane toward the selected aim position; the pins knocked down are shown and the standing pins update.
-5. The game records the roll and updates the frame scorecard and current score.
-6. If the frame continues, the game resets the lane view to show only the standing pins and prompts for the next roll.
-7. If the frame ends, the game advances to the next frame and presents a fresh rack of pins.
-8. After the tenth frame completes under standard bowling rules, the game shows the final score and a completed-state restart action.
+- Keep the existing single-player, static, self-contained game; do not introduce backend, network, external assets, or persistence.
+- Preserve the existing ten-pin arrangement, pinfall/standing-pin feedback, ten-frame progression, standard scoring (including strike/spare bonuses and tenth-frame extra rolls), scorecard, current frame/roll and score displays, status feedback, and new-game reset.
+- Preserve responsive presentation and the existing visual style except for the requested taller track and updated throw instructions/controls.
+- The throw is initiated by a mouse drag beginning on the ball and completed on release. The previous aim-and-activate-a-roll interaction is replaced; it must not remain necessary to aim using a separate control and then activate a separate roll button.
+- A drag must result in at most one throw. A canceled/invalid drag must not consume a roll or change scoring state.
 
-## Alternate and Empty/Error Flows
+## Assumptions
 
-- **Restart mid-game:** The player activates Restart/New Game; the game asks for no confirmation and immediately returns to frame 1 with ten pins and a zeroed scorecard.
-- **Repeated Roll Ball action during animation:** The game ignores or disables roll input until the current roll animation and pinfall resolution finish, preventing extra rolls from being recorded.
-- **Tenth-frame strike/spare:** The game retains the correct extra-roll opportunities and updates only after all required rolls are complete.
-- **No pins knocked down:** The roll is recorded as zero and the remaining state advances normally.
-- **Roll with no standing pins:** The game starts a fresh rack or completes the tenth-frame state as required; it never permits an extra ordinary roll in an already-complete frame.
-- **Game already complete:** Roll Ball is unavailable, and only the new-game/restart action creates a playable state.
+- “Actual mouse” means a direct mouse/pointer drag that starts on the ball, moves upward, and throws on release; this does not require keyboard or touch input to emulate the throw.
+- “Increase the height” means the rendered track is taller than the current version at the same viewport size on desktop and narrow/mobile layouts. No exact pixel increase was requested.
+- Upward drag distance may control the simulated throw strength, but the game remains an arcade simulation; realistic bowling physics are not required. Horizontal aiming is not required for this request.
+- A short minimum upward movement may be used to distinguish an intentional swipe from a click; its exact threshold is an implementation detail as long as invalid gestures do not throw.
 
-## Business Rules
+## Acceptance criteria
 
-1. A game contains ten frames and, in the tenth frame only, up to three rolls subject to strike/spare rules.
-2. A frame containing a strike ends after one roll, except that the tenth-frame strike requires the next two rolls.
-3. A frame containing a spare ends after two rolls, except that the tenth-frame spare requires one extra roll.
-4. An open frame has no bonus; its score is the number of pins knocked down in that frame.
-5. A strike score is 10 plus the pinfall from the next two rolls; a spare score is 10 plus the pinfall from the next roll.
-6. A frame is not final until all bonus rolls needed to score it are available.
-7. The cumulative score may show dashes or a blank for unresolved frames and must show a number once resolved.
-8. A roll cannot be negative or exceed the number of pins standing at the start of that roll.
-9. Restarting removes prior frame records, scores, aim state, and animation state.
-10. The initial game never invents or displays a score other than zero or unresolved for each frame.
+The existing behavior identifiers **BBG-001 through BBG-028** remain assigned to the unchanged game behavior below. The new mouse interaction and lane-height requirements use new identifiers; the superseded separate aim-and-roll interaction is not required.
 
-## Existing Behavior
+1. **BBG-001** — On page load, the game is ready at frame 1, roll 1, with all ten pins standing and the ball at its ready position.
+2. **BBG-002** — The game displays the current frame and roll and updates them when play advances.
+3. **BBG-003** — The ten pins are visibly represented in their bowling formation.
+4. **BBG-004** — The lane shows the ball, pins, and pinfall/standing state throughout a roll.
+5. **BBG-005** — After each valid roll, the display reflects which pins remain standing and how many remain.
+6. **BBG-006** — The scorecard shows all ten frames and their roll results as the game progresses.
+7. **BBG-007** — The game follows standard ten-pin frame progression for strikes, spares, and open frames.
+8. **BBG-008** — A strike records a strike and applies its next-two-roll bonus when those rolls are available.
+9. **BBG-009** — A spare records a spare and applies its next-roll bonus when that roll is available.
+10. **BBG-010** — An open frame records the pins knocked down across its rolls and advances to the next frame.
+11. **BBG-011** — The second roll of a frame can knock down only pins still standing after the first roll.
+12. **BBG-012** — Pinfall never exceeds the number of pins standing before the roll.
+13. **BBG-013** — The current score display and scorecard show calculated scores as their required bonus rolls become available.
+14. **BBG-014** — In the tenth frame, a strike or spare grants the appropriate extra roll(s) and resets pins for those extra rolls.
+15. **BBG-015** — The tenth frame ends without an extra roll when its rules do not grant one.
+16. **BBG-016** — After the final tenth-frame roll, the game displays the completed score and final result.
+17. **BBG-017** — A complete game can be played through to the final result without reloading the page.
+18. **BBG-018** — New Game restores all ten pins, frame 1/roll 1, the ready ball, and a fresh scorecard.
+19. **BBG-019** — Starting a new game clears prior game results; scores and pin state do not carry over.
+20. **BBG-020** — The status area communicates ready state and roll/game progress to the player.
+21. **BBG-021** — Frame, roll, standing-pin, and score information remain visible during play.
+22. **BBG-022** — The game remains usable at narrow viewport widths without the game controls or score information becoming inaccessible.
+23. **BBG-023** — The track and its game elements remain visible and usable at desktop and mobile/narrow widths.
+24. **BBG-024** — The game loads and runs without network access or external runtime dependencies.
+25. **BBG-025** — A completed game cannot accept another scoring roll until New Game starts a fresh game.
+26. **BBG-026** — Repeated input during a roll animation cannot start overlapping rolls or award duplicate pinfall.
+27. **BBG-027** — Each valid roll updates the game once, then leaves it ready for the next legal roll after its animation resolves.
+28. **BBG-028** — New Game remains available after game completion and makes another full game playable.
+29. **BBG-029** — Instructions explain that the player clicks the ball, swipes upward, and releases to throw; a separate aim-then-roll-button sequence is not presented as the required throw flow.
+30. **BBG-030** — Pressing the mouse button on the ready ball begins a drag; pressing elsewhere does not start a throw or change the current roll.
+31. **BBG-031** — While dragging, the ball visibly follows the pointer or otherwise provides clear feedback that the drag is active.
+32. **BBG-032** — Releasing after an intentional upward swipe that began on the ball launches exactly one roll and updates pinfall/game state through the existing game flow.
+33. **BBG-033** — A click without sufficient upward movement or a non-upward drag cancels without consuming a roll or changing pins, score, or frame; the ball returns to its ready position and status remains understandable.
+34. **BBG-034** — Releasing outside the ball after a valid drag ends the active gesture and does not leave the game stuck in a dragging state.
+35. **BBG-035** — Mouse input during a roll animation or after game completion is ignored for scoring; it cannot start an overlapping or extra roll.
+36. **BBG-036** — At the same viewport size, the track is visibly taller than the existing implementation on both desktop and narrow/mobile layouts, and pins and ball remain visible and usable within it.
 
-- No existing bowling-ball-game use case or behavior was found in `use-case/`.
-- Therefore, there are no unchanged criterion IDs or prior behaviors that require preservation.
+## Out of scope
 
-## Out of Scope
-
-- Multiplayer, accounts, leaderboards, persistence, matchmaking, or real-time network play.
-- Backend services, APIs, secrets, analytics, or external assets.
-- Realistic ball weight, oil patterns, spin physics, commercial lane equipment, or exact professional pin physics.
-- League tables, player profiles, custom bowling shoes, paid items, or settings beyond the in-game controls needed to play.
-- Audio, if not implemented, is not required; there is no audio service or asset dependency.
-- Source issue maintenance or issue-link creation.
-
-## Acceptance Criteria
-
-1. **[BBG-001] Ready state:** When the page opens, the player sees the lane, a visible bowling ball, ten pins, a usable aim control, and a Roll Ball control.
-2. **[BBG-002] Start state:** The initial frame is Frame 1, the first roll state is Roll 1, no pins are knocked down, and no resolved frame score is shown.
-3. **[BBG-003] Aim control:** The player can move the aim position horizontally before a roll, and the ball's visible target direction changes accordingly.
-4. **[BBG-004] Roll animation:** Activating Roll Ball starts one observable ball roll and disables or ignores additional roll activation until that roll is resolved.
-5. **[BBG-005] Pin resolution:** Each completed roll leaves the correct remaining standing pin count and never records negative or impossible pinfall for the pins available.
-6. **[BBG-006] Second roll:** After a non-strike first roll, the next roll uses only the pins left standing and Frame 1 advances only after its first or second roll according to standard rules.
-7. **[BBG-007] Strike:** A roll that knocks down all ten pins on the first roll in Frames 1 through 9 is shown as a strike, ends that frame, and advances to the next frame with a fresh rack.
-8. **[BBG-008] Spare:** A frame in Frames 1 through 9 that knocks down all remaining ten pins across two rolls is shown as a spare and advances to the next frame with a fresh rack.
-9. **[BBG-009] Open frame:** A frame that leaves pins standing after both rolls in Frames 1 through 9 is recorded as open and advances to the next frame.
-10. **[BBG-010] Scorecard:** The scorecard shows frames 1 through 10 and a separate or clearly identified roll entry for each roll, including tenth-frame extra rolls.
-11. **[BBG-011] Strike bonus:** When two following rolls are available, a strike frame is scored as 10 plus those two rolls; until they are available, its bonus remains unresolved.
-12. **[BBG-012] Spare bonus:** When the roll following a spare is available, the spare frame is scored as 10 plus that roll; until it is available, its bonus remains unresolved.
-13. **[BBG-013] Open-frame score:** An open frame has no bonus and is resolved to the two rolls' combined pinfall once the frame completes.
-14. **[BBG-014] Cumulative total:** The displayed running or cumulative score equals the sum of resolved frame scores and does not increase for unresolved bonus frames beyond the confirmed frame totals.
-15. **[BBG-015] Tenth strike:** If the tenth-frame first roll is a strike, the player receives exactly two extra rolls and pins are reset for those rolls as standard 10-pin rules require.
-16. **[BBG-016] Tenth spare:** If the tenth-frame first two rolls make a spare, the player receives exactly one extra roll and the tenth frame completes after that roll.
-17. **[BBG-017] Tenth open frame:** If the tenth frame's first two rolls do not make a strike or spare, it ends after those two rolls and grants no extra roll.
-18. **[BBG-018] Final state:** After the tenth frame is complete, the game stops accepting ordinary rolls and shows the final cumulative score and a clear restart/new-game action.
-19. **[BBG-019] Restart:** Activating restart at any point clears the scorecard, pin state, frame and roll state, and visible animation state and returns to the ready state of Frame 1, Roll 1.
-20. **[BBG-020] Gutter ball:** A roll that knocks down zero pins is recorded as zero/gutter for that roll and follows normal frame advancement rules.
-21. **[BBG-021] Zero state:** The new game has no fabricated frame result, strike, spare, or bonus score and remains in an unresolved/ready state until rolls occur.
-22. **[BBG-022] Responsive layout:** At a common desktop viewport and a common mobile portrait viewport, lane, pins, aim control, roll control, and scorecard remain visible and operable without horizontal page scrolling.
-23. **[BBG-023] Static operation:** Opening index.html locally or through the repository's static preview shows and plays the game without external network requests or a build step.
-24. **[BBG-024] Completion with perfect game:** In a 12-strike perfect game, the final score is 300 and no ordinary roll remains after the tenth-frame completion.
-25. **[BBG-025] Completion with all gutter balls:** In a 20-roll all-gutter game, all frame pinfall values are zero and the final score is 0.
-26. **[BBG-026] Completion with mixed open/spare/strike frames:** Given a valid mixed pinfall sequence, the scorecard and cumulative score match standard 10-pin bonus and cumulative scoring rules.
-27. **[BBG-027] Invalid or impossible repeated roll:** If a roll action occurs while the game is animating or already complete, no additional pinfall or frame record is added.
-28. **[BBG-028] Empty/reset state:** When no game data exists or Restart is used, the UI represents an empty scorecard and ten standing pins rather than stale or partially resolved results.
-
-## Material Unknowns
-
-- No maintainer-specified visual design, theme, artwork, sound, difficulty, or target physics model was provided.
-- The brief does not specify whether the intended experience is a full 10-pin game or an arcade simplification. This specification adopts standard 10-pin gameplay as the safest complete interpretation; a later maintainer decision could narrow or change that scope, but it is not required to implement a working first version.
+- Multiplayer, accounts, leaderboards, matchmaking, networking, backend, APIs, analytics, or saved game state.
+- Realistic lane, ball, spin, oil, weight, or professional pin physics.
+- New audio, external artwork/assets, or unrelated visual redesign.
+- New control modes or broad accessibility work beyond what is needed to use and understand the requested mouse throw.
