@@ -25,10 +25,20 @@ Deliver a static, local game that implements one complete ten-frame game, one ho
 ## Source issue
 Not provided. The source issue link is an intake reference gap, not a blocker to requirements or implementation.
 
-## Decision
+## Scope decision
 **ready**
 
 Rationale: The brief, requirements, and design are internally aligned on the static HTML implementation, and no material maintainer decision or review gate is blocking a first complete version. The missing issue URL is recorded but does not change the scope.
 
 ## Material decision needed
 None to start implementation. A later maintainer decision could add a distinct visual identity, Figma source, audio, or a simplified bowling mode, but these are not required for the smallest valuable scope.
+
+## Delivery review
+**ship**
+
+- Changed implementation files: `index.html`, `styles.css`, and `game.js` only. These implement the agreed static game and stay within the smallest valuable scope and exclusions.
+- Verification: `.factory/d8c14a970ebf/verification.md` reports **pass** for the current implementation snapshot. It provides browser evidence for initial state, aiming, animation/input guard, pin bounds, responsive layouts, restart, completed game UI, and scoring cases including perfect, gutter, and mixed games.
+- Must-haves and core flow: BBG-001 through BBG-028 are met per the Tester report. A full randomized browser game reached completion with a locked final state and working restart; the scoring engine was also checked against specified game sequences.
+- Design: `design.md` is `design: ready` using the documented wireframe fallback. No Figma or maintainer review gate was requested, so no gate was waived.
+- Remaining risk/follow-up: deterministic UI-driven perfect-game, all-gutter, and mixed-sequence runs were not performed; the scoring logic was directly verified, and the complete UI flow was exercised with a randomized game. Consider deterministic end-to-end fixtures in future test coverage; this is non-blocking for this delivery.
+- Source issue: not provided; recorded as an intake reference gap, not a delivery blocker.
