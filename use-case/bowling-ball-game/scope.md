@@ -1,45 +1,47 @@
 # Bowling Ball Game Scope
 
-## Product outcome
-Allow a one-player browser user to complete a standard 10-pin bowling game on a responsive, self-contained HTML/CSS/JavaScript page, with aim control, animated rolls, pin state, accurate frame scoring, restart, and clear final results.
+## Source and decision
+
+- **Source issue:** No GitHub issue link or number was provided; the request is recorded in `.factory/f10d86badf62/brief.md`.
+- **Scope status:** `ready` — this is a focused update to the existing bowling game workflow.
+- **Rationale:** The requested interaction and lane-height change are bounded by the current requirements and design. No material maintainer decision is needed.
+- **Design gate:** `design: ready`; annotated wireframes are included in `design.md`. No Figma review gate or human approval was specified, so none is being waived.
+
+## User outcome
+
+A player throws by pressing the on-lane ball, swiping upward with the mouse, and releasing; the ball visibly follows the drag and the release launches one roll. The track is visibly taller at desktop and narrow/mobile widths while pins and ball remain usable. Existing ten-pin play and scoring continue to work.
 
 ## Smallest valuable scope
-Deliver a static, local game that implements one complete ten-frame game, one horizontal aim control, one roll action, visible pinfall and standing-pin state, frame-by-frame standard scoring, tenth-frame extras, a new-game reset, and responsive desktop/mobile presentation. Audio, accounts, networking, persistence, and realistic physics are excluded.
 
-## Must-have criterion IDs
-- BBG-001 through BBG-028
+1. Replace the separate aim-and-roll interaction with a direct upward mouse drag starting on the ready ball, including clear drag feedback, release handling, and cancellation of invalid gestures.
+2. Increase the track's vertical play area at desktop and narrow/mobile widths without clipping its game elements.
+3. Update throw instructions and ready/cancel status to match the gesture.
+4. Preserve the existing game lifecycle, pinfall, standard scoring, scorecard, progress/status, responsive presentation, and New Game reset; do not broaden or redesign them.
+
+## Must-have criteria
+
+- **BBG-029:** Instructions accurately describe click-ball, swipe-up, release; no separate aim/roll sequence is required.
+- **BBG-030:** A press on the ready ball starts a drag; a press elsewhere does not throw.
+- **BBG-031:** The ball follows the pointer or otherwise clearly indicates an active drag.
+- **BBG-032:** A valid upward swipe and release launches exactly one roll through the existing game flow.
+- **BBG-033:** Clicks without sufficient upward movement and non-upward drags cancel without changing game state; the ball returns ready and status remains understandable.
+- **BBG-034:** Release outside the ball ends the gesture and cannot leave it stuck dragging.
+- **BBG-035:** Input during animation or after completion cannot cause overlapping or extra scoring rolls.
+- **BBG-036:** The track is visibly taller at the same desktop and narrow/mobile viewport sizes, with ball and pins visible and usable.
+- **Preservation baseline:** BBG-001–028 remain intact, especially ten-frame progression, standard scoring, responsive usability, and New Game reset.
 
 ## Exclusions
-- Multiplayer, accounts, leaderboards, matchmaking, persistence, backend, APIs, analytics, or network play.
-- External artwork, assets, or network dependencies.
-- Realistic lane, ball, spin, oil, weight, or professional pin physics.
-- Sound and nonessential settings or progression systems.
-- Source issue-link creation or issue maintenance.
 
-## Tradeoffs
-- Use a local CSS/JavaScript pinfall approximation rather than realistic physics so the game remains deterministic, static, and maintainable.
-- Use the Pocket Arcade responsive layout and wireframes as the design fallback because no Figma or maintainer visual gate was requested.
-- Adopt standard 10-pin rules; any arcade simplification or themed visual identity is intentionally deferred to a later decision.
-- The aim control affects the visible target and roll resolution; exact physical trajectories are not part of the outcome.
+Multiplayer, accounts, leaderboards, persistence, network/backend features, realistic bowling physics, new assets/audio, unrelated visual redesign, horizontal aiming, and new control modes. No broad accessibility work beyond the gesture's understandable instruction and feedback is included.
 
-## Source issue
-Not provided. The source issue link is an intake reference gap, not a blocker to requirements or implementation.
+## Tradeoffs and constraints
 
-## Scope decision
-**ready**
-
-Rationale: The brief, requirements, and design are internally aligned on the static HTML implementation, and no material maintainer decision or review gate is blocking a first complete version. The missing issue URL is recorded but does not change the scope.
-
-## Material decision needed
-None to start implementation. A later maintainer decision could add a distinct visual identity, Figma source, audio, or a simplified bowling mode, but these are not required for the smallest valuable scope.
+- Use a direct pointer/mouse drag and existing arcade simulation; no separate aim slider or roll button remains necessary.
+- A modest upward-distance threshold may distinguish intentional swipes from clicks; exact threshold is implementation detail, but invalid gestures must not consume a roll.
+- No exact height increment was requested; use a clear increase on both viewport classes while preserving responsive layout.
+- Keep the implementation static, self-contained, and free of external runtime dependencies.
 
 ## Delivery review
-**ship**
 
-- **Current implementation:** The latest revision changes `game.js` and `styles.css` from the previously reviewed implementation; `index.html` remains unchanged. The full implementation is limited to `index.html`, `styles.css`, and `game.js`, all within the agreed static game scope and exclusions.
-- **Verification:** `use-case/bowling-ball-game/verification.md` reports **pass** for the current implementation (snapshot `3ff4500eecb5`); the factory confirms the Tester covered these exact implementation files. Browser checks retested keyboard focus during the roll lock and after resolution, repeated activation guards, scoring, tenth-frame progression, restart, responsive layout, and static local-resource loading.
-- **Must-haves and core flow:** BBG-001 through BBG-028 are met per the Tester report. Core-flow evidence includes full browser games, all tenth-frame completion paths, and restart; perfect, all-gutter, and mixed exact sequences were also checked using the production scoring functions.
-- **Design:** `design.md` remains `design: ready` with the documented wireframe fallback. No Figma or maintainer design gate was requested or waived.
-- **Remaining risks/follow-ups:** Direct `file://` launch, screen-reader announcement quality, physical touch devices, and publication were not tested. Perfect-game and all-gutter exact sequences were scoring-function checks, not deterministic full UI runs; consider deterministic UI fixtures in later test coverage. These are non-blocking given the passed verification and exercised end-to-end flows.
-- **Intake/deployment follow-up:** No source issue link was provided. The brief records that deployment PR creation previously failed with HTTP 403 due to missing permissions; a maintainer must grant PR creation access before deployment can proceed. This is a deployment prerequisite, not a reason to hold the verified implementation.
-- **Decision:** Ship this exact Tester-verified implementation. Do not expand scope to address the listed follow-ups before delivery.
+- **Verdict:** Pending; this scope review is not a delivery review.
+- **Reason:** No implementation changes or `verification.md` are present yet, so changed-file conformance, must-have evidence, verification verdict, and remaining delivery risks cannot be assessed. Do not treat this as approval to ship; run a delivery review after implementation and testing. A delivery review must record `ship` or `hold`; any non-passing verification, unmet must-have, or missing core-flow evidence requires `hold`.
