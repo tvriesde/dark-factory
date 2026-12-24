@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9eadb">
+  <title>Bowling — Pocket Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="masthead">
+      <a class="wordmark" href="./" aria-label="Pocket Arcade home">POCKET<span>ARCADE</span></a>
+      <p class="edition">CLASSIC SERIES <span aria-hidden="true">/</span> 10PIN</p>
+    </header>
+
+    <section class="game-layout" aria-labelledby="game-title">
+      <div class="game-column">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">A little bit of bowling</p>
+            <h1 id="game-title">Bowling<span class="heading-dot">.</span></h1>
+          </div>
+          <div class="frame-card" aria-label="Current frame and roll">
+            <span id="frame-label">FRAME 1</span>
+            <strong id="roll-label">ROLL 1</strong>
+          </div>
+        </div>
+
+        <div class="lane-frame">
+          <div class="lane-topline">
+            <span>THE LANES</span>
+            <span aria-hidden="true">● ● ●</span>
+          </div>
+          <div id="lane" class="lane" role="img" aria-label="Bowling lane, 10 pins standing, ball ready">
+            <div class="lane-lines" aria-hidden="true"></div>
+            <div id="target" class="target" aria-hidden="true"></div>
+            <div id="pins" class="pins" aria-label="Ten standing pins">
+              <div class="pin-row pin-row-back">
+                <span class="pin" data-pin="1" aria-hidden="true">1</span><span class="pin" data-pin="2" aria-hidden="true">2</span><span class="pin" data-pin="3" aria-hidden="true">3</span><span class="pin" data-pin="4" aria-hidden="true">4</span>
+              </div>
+              <div class="pin-row pin-row-middle">
+                <span class="pin" data-pin="5" aria-hidden="true">5</span><span class="pin" data-pin="6" aria-hidden="true">6</span><span class="pin" data-pin="7" aria-hidden="true">7</span>
+              </div>
+              <div class="pin-row pin-row-front">
+                <span class="pin" data-pin="8" aria-hidden="true">8</span><span class="pin" data-pin="9" aria-hidden="true">9</span><span class="pin" data-pin="10" aria-hidden="true">10</span>
+              </div>
+            </div>
+            <div id="ball" class="ball" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <div class="aim-control">
+            <div class="control-heading">
+              <label for="aim">Aim</label>
+              <output id="aim-value" for="aim">Aim: 50%</output>
+            </div>
+            <input id="aim" type="range" min="0" max="100" value="50" aria-label="Horizontal aim from left to right">
+          </div>
+          <div class="action-row">
+            <button id="roll-button" class="button button-primary" type="button">Roll Ball <span aria-hidden="true">↗</span></button>
+            <button id="reset-button" class="button button-secondary" type="button">New Game</button>
+          </div>
+          <p id="game-status" class="game-status" role="status" aria-live="polite">Ready. Frame 1, Roll 1.</p>
+        </div>
+
+        <section class="scorecard-section" aria-labelledby="scorecard-title">
+          <h2 id="scorecard-title">SCORECARD</h2>
+          <div id="scorecard" class="scorecard" role="group" aria-label="Bowling scorecard, frames 1 through 10"></div>
+        </section>
+      </div>
+
+      <aside class="side-notes" aria-labelledby="how-to-title">
+        <div class="note-top">
+          <span class="note-icon" aria-hidden="true">✣</span>
+          <p class="eyebrow">The original time-killer</p>
+        </div>
+        <h2 id="how-to-title">One more<br>roll?</h2>
+        <p class="intro">Aim across the lane and send the ball toward the remaining pins.</p>
+        <div class="how-to">
+          <h3>HOW TO PLAY</h3>
+          <ul>
+            <li><span class="key-hint" aria-hidden="true">← →</span><span>Arrow keys to aim</span></li>
+            <li><span class="key-hint" aria-hidden="true">↵</span><span>Enter or Space to roll</span></li>
+            <li><span class="key-hint" aria-hidden="true">10</span><span>Ten frames. Go for the spare.</span></li>
+          </ul>
+        </div>
+        <div class="current-box">
+          <h3>CURRENT</h3>
+          <p id="current-frame">Frame 1 / Roll 1</p>
+          <p id="pins-standing">Pins standing: 10</p>
+          <p>Current score: <strong id="current-score">—</strong></p>
+        </div>
+        <p class="side-footnote"><span aria-hidden="true">●</span> NO WIFI. JUST ONE MORE TRY.</p>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>MADE FOR THE IN-BETWEEN MOMENTS</span><span>© POCKET ARCADE</span></footer>
+  </main>
+</body>
+</html>
