@@ -55,7 +55,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: var(--green); }
 .button-primary { background: var(--lime); color: var(--ink); }
 .button-primary span { float: right; }
 .button-secondary { background: transparent; }
-.button:disabled { cursor: not-allowed; opacity: .55; }
+.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
 .game-status { min-height: 38px; margin: 10px 0 0; border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
 .scorecard-section { margin-top: 10px; }
 .scorecard-section h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: 2px; }
