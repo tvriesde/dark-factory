@@ -1,6 +1,6 @@
 name: Check Pages build
 
-# Validates the Pages artifact and session logs on pull requests, so agents without a shell
+# Validates the Pages artifact on pull requests, so agents without a shell
 # (such as the Dark Factory Deployment agent) do not need to run scripts/build_pages.py locally.
 on:
   pull_request:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build the use-case catalog and validate session logs
+      - name: Build the use-case catalog
         run: python3 scripts/build_pages.py "$RUNNER_TEMP/pages-site"
       - name: Check the catalog links every use case and every local link resolves in the artifact
         run: python3 scripts/check_pages_artifact.py "$RUNNER_TEMP/pages-site"

@@ -64,6 +64,6 @@ Keep `sessions/issue-<n>.jsonl` alongside the artifacts. It is an activity
 record, not the spec. The first entry is `start`; resumed runs append to the
 same file. Each line is a JSON object with `agent`, `type`, and plain-language
 `text` of at most 400 characters. Use profile stems as agent IDs, and set `to`
-on `handoff` and `reply` entries. Use `scripts/session_log.py` to validate the
-file. The build turns these logs into Session insights on Pages, so leave
-out commands, command output, secrets, and personal or private data.
+on `handoff` and `reply` entries. The Pages build neither checks nor publishes
+these logs. Leave out commands, command output, secrets, and personal or
+private data.
