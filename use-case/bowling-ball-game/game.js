@@ -193,7 +193,8 @@
     renderPins();
     buildScorecard();
 
-    rollButton.disabled = state.isRolling || state.isComplete;
+    const rollUnavailable = state.isRolling || state.isComplete;
+    rollButton.setAttribute("aria-disabled", String(rollUnavailable));
     if (state.isRolling) rollButton.textContent = "Rolling…";
     else if (state.isComplete) rollButton.textContent = "Game Complete";
     else rollButton.innerHTML = 'Roll Ball <span aria-hidden="true">↗</span>';
@@ -279,7 +280,7 @@
     if (state.isRolling || state.isComplete) return;
     state.isRolling = true;
     const capturedAim = state.aim;
-    rollButton.disabled = true;
+    rollButton.setAttribute("aria-disabled", "true");
     rollButton.textContent = "Rolling…";
     setStatus("Rolling…");
 
