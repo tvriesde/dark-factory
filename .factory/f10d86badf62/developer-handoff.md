@@ -1,7 +1,20 @@
-# Developer handoff — Bowling Ball Game
+# Developer handoff — verification round 1
 
-- **Implementation path:** `use-case/bowling-ball-game/index.html` (only solution file changed).
-- **Run:** From the repository root, `python -m http.server 8000 --bind 127.0.0.1`; open `http://127.0.0.1:8000/use-case/bowling-ball-game/`.
-- **Mapped criteria:** BBG-029 (updated visible directions and removed visible aim/roll controls); BBG-030–034 (mouse-only primary pointer press on the ball, pointer capture, visible ball tracking, upward-distance threshold, one roll trigger on release, cancellation feedback and capture-loss cleanup); BBG-035 (existing roll lock/completion status checked before drag and release); BBG-036 (lane set to 530px desktop and 450px at narrow widths). Existing gameplay is intended to continue through the existing Roll Ball handler.
-- **Evidence:** Read the approved requirements, design, scope, architecture, existing README and original case markup. Static source inspection confirms the instruction wording, pointer gating/capture/release logic, lock checks, responsive height rules, local relative CSS/JS and absence of external dependencies. No shell or browser is available here, so the static-server gesture/scoring/layout checks remain for Tester; no runtime claim is made.
-- **Deviation for Triage:** The architecture assigns gesture logic to `game.js` and lane styles to `styles.css`. The existing JS/CSS contents could not be retrieved intact with this runtime's repository tools, so compatibility behavior and the height/drag styling are implemented inline in the existing `index.html`; existing aim and roll controls are retained hidden for the legacy game script to keep working, with the roll handler invoked programmatically after a valid swipe. Tester should verify that the hidden handler still resolves one roll and that no legacy instruction/controls remain visible. Triage should route architecture alignment to the owning specialist if the inline approach is not accepted.
+**Status: blocked; no implementation files changed in this round.**
+
+The Tester observed missing `styles.css` and `game.js` in the factory preview, leaving the ball unstyled and the game logic unavailable. Both files exist on the repository's default branch under `use-case/bowling-ball-game/`, but the available GitHub file tool redirects their contents to temporary files because the responses are too large. This runtime has no tool to read those temporary files, no shell, and no browser. The previous handoff incorrectly assumed the existing assets would be available in the preview.
+
+The implementation cannot safely restore the original style and gameplay or integrate the swipe with the existing game state without access to those source files. Replacing the scoring and presentation from scratch would depart from the approved preservation plan. No browser reproduction or post-fix checks were possible here.
+
+## Blocked checklist items
+
+1. BBG-029/031/032/036: preview assets and styled lane/ball remain unresolved; the stylesheet source is unavailable in this runtime.
+2. BBG-030/033/034: drag behavior cannot be safely integrated with the unavailable game state and verified in a browser.
+3. BBG-002–028: the existing game logic cannot be inspected or restored to the preview, so lifecycle/scoring preservation is unresolved.
+4. BBG-022/023/036: original responsive styles cannot be inspected or verified at narrow widths.
+
+## Next step for Triage
+
+Route to an environment that can read the original `use-case/bowling-ball-game/styles.css` and `game.js`, save changed assets into the factory snapshot, and run browser checks. Integrate the gesture with the existing animation/completion state and remove the inline hidden-button workaround. Verify both asset URLs and all four Tester reproductions at 1280x720 and 390x844, including scoring fixtures and New Game.
+
+Run from the repository root with `python -m http.server 8000 --bind 127.0.0.1`; open `http://127.0.0.1:8000/use-case/bowling-ball-game/`.
