@@ -36,6 +36,23 @@ class PagesBuildTests(unittest.TestCase):
             )
             self.assertFalse((destination / "use-case/example/design.md").exists())
 
+    def test_ignores_session_logs(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir) / "source"
+            (root / "scripts").mkdir(parents=True)
+            sessions = root / "use-case" / "example" / "sessions"
+            sessions.mkdir(parents=True)
+            copyfile(ROOT / "scripts" / "pages-index.html", root / "scripts" / "pages-index.html")
+            copyfile(ROOT / "agent-workflow.html", root / "agent-workflow.html")
+            (sessions.parent / "index.html").write_text("Example", encoding="utf-8")
+            (sessions / "issue-unknown.jsonl").write_text("not json", encoding="utf-8")
+
+            destination = Path(temp_dir) / "site"
+            build(root, destination)
+
+            self.assertEqual(list(destination.rglob("*.jsonl")), [])
+            self.assertNotIn("insights", (destination / "index.html").read_text(encoding="utf-8"))
+
     def test_rejects_symlinked_workflow(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir) / "source"
