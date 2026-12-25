@@ -1,2 +1,3 @@
 {"agent":"triage","type":"start","text":"Started triage for issue 46: change the existing bowling ball in the bowling game to red."}
 {"agent":"triage","type":"handoff","to":"business-analyst","text":"Issue 46 is an update to use-case/bowling-ball-game/. No open matching PR was found; brief.md records the request and next action."}
+{"agent":"ux","type":"handoff","to":"product-manager","text":"Created design.md for issue 46. The design keeps all layout and gameplay unchanged and specifies a clearly recognizable red ball in desktop, narrow, keyboard, state, and accessible-label contexts."}
