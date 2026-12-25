@@ -2,129 +2,70 @@
 
 ## Status
 
-- **State:** ready
-- **Source issue:** Not provided; no source issue link is available in the session brief.
-- **Unresolved blocker:** None. The missing issue link is an intake reference gap, not a product decision needed to begin requirements or implementation.
+- **State:** blocked
+- **Source issue:** [tvriesde/dark-factory#46](https://github.com/tvriesde/dark-factory/issues/46)
+- **Smallest unresolved question:** Can Triage provide the existing `requirements.md` acceptance criteria and their IDs so unchanged criteria can be retained verbatim?
+- **Reason:** The existing requirements file is present on `main`, but its contents were not available to review in this session. Its criterion IDs cannot be preserved safely without them. The criteria below are provisional for issue 46 and must be reconciled with the existing IDs before proceeding.
 
-## Overview
+## Actors and outcome
 
-Create a distinct, static HTML bowling ball game for one player. The player aims a bowling ball along a lane and rolls it toward ten pins. The game presents the remaining pins, tracks standard 10-pin frame and score state, supports restarting, and works responsively in a modern browser.
-
-## Actors
-
-- **Player:** Starts a game, aims and rolls the ball, views pinfall and scores, and optionally restarts.
-- **Static game:** Updates lane and pin state, resolves the roll, calculates the score, and reports the end of the game.
-
-## Outcomes
-
-- A player can complete a standard 10-pin bowling game in the browser.
-- The player always has a clear way to aim and roll, understand the current frame and roll, and see a total score.
-- The game remains usable on desktop and mobile screens without network access or a build step.
+- **Primary actor:** Player.
+- **Supporting actor:** Browser rendering the static bowling game.
+- **Outcome:** The bowling ball is visibly red, while the existing bowling game remains playable and behaves as before.
 
 ## Prerequisites
 
-- JavaScript is enabled in a modern browser.
-- The game loads as static HTML with local CSS and JavaScript; no account, backend, or external assets are required.
-- The initial state is an empty, not-yet-started lane ready for the player to begin or roll.
+- The player opens the existing bowling game in a browser with its local HTML, CSS, and JavaScript available.
+- The game has loaded into its ready state. No account, network access, or other setup is required.
 
-## Requested Requirements
+## Main flow
 
-1. Provide a self-contained 10-pin lane experience with a visible bowling ball, ten standing pins, and a roll control.
-2. Let the player choose a horizontal aim position before rolling.
-3. Resolve each roll to leave zero or more pins standing and advance the game state correctly.
-4. Calculate and display standard 10-pin scoring, including strikes and spares and the tenth-frame extra rolls.
-5. Display the current frame, roll, running or cumulative score, and a frame-by-frame scorecard.
-6. Support a restart or new-game action that clears all previous game state.
-7. Use responsive HTML/CSS/JavaScript and keep the game functional without a backend or network dependency.
+1. The player opens the game and sees the ball in the lane, visibly red.
+2. The player adjusts the aim and rolls the ball.
+3. The ball remains visibly red while it moves and returns to its ready/resting state according to the existing game behavior.
+4. The player continues the game and sees the existing frame, roll, pins, and score updates.
 
-## Safe Assumptions
+## Alternate flows
 
-- The first roll of a frame is aimed toward a fresh set of ten pins.
-- A second roll in a frame uses only the pins left standing after the first roll.
-- Standard 10-pin rules apply: a strike is 10 pins plus the next two rolls; a spare is 10 pins plus the next roll; the tenth frame awards up to two extra rolls after a strike or spare.
-- The lane is a local game animation rather than a real-time physics simulation. Pinfall may be visibly animated, but exact pin trajectories are not specified.
-- “Aim” is represented by a simple horizontal control and no additional real-user or account data is collected.
-- Desktop pointer/keyboard and touch input are all valid ways to interact.
+- The player uses the keyboard controls already offered by the game to aim and roll; the ball remains red.
+- The player starts a new game; the existing initial game state is restored and the ball is red.
+- The player reaches an existing end-of-game or no-pins-standing state; game flow remains unchanged and any displayed ball remains red.
 
-## Main Flow
+## Business rules
 
-1. The player opens the game and sees a ready lane, all ten pins standing, the starting frame, and a roll control.
-2. The player adjusts the horizontal aim control.
-3. The player activates Roll Ball.
-4. The ball travels down the lane toward the selected aim position; the pins knocked down are shown and the standing pins update.
-5. The game records the roll and updates the frame scorecard and current score.
-6. If the frame continues, the game resets the lane view to show only the standing pins and prompts for the next roll.
-7. If the frame ends, the game advances to the next frame and presents a fresh rack of pins.
-8. After the tenth frame completes under standard bowling rules, the game shows the final score and a completed-state restart action.
+- This is a presentation-only change to the bowling ball, not a gameplay rule change.
+- Use a clearly recognizable red. No exact shade, finish, or color code was requested.
+- Apply the requested color consistently to the bowling ball in all states in which the ball is visible; preserve its shape, size, position, movement, and existing visual details except where needed to make its red color apparent.
+- Keep the existing local, static implementation model; do not introduce a backend, network dependency, or setup requirement.
 
-## Alternate and Empty/Error Flows
+## Acceptance criteria
 
-- **Restart mid-game:** The player activates Restart/New Game; the game asks for no confirmation and immediately returns to frame 1 with ten pins and a zeroed scorecard.
-- **Repeated Roll Ball action during animation:** The game ignores or disables roll input until the current roll animation and pinfall resolution finish, preventing extra rolls from being recorded.
-- **Tenth-frame strike/spare:** The game retains the correct extra-roll opportunities and updates only after all required rolls are complete.
-- **No pins knocked down:** The roll is recorded as zero and the remaining state advances normally.
-- **Roll with no standing pins:** The game starts a fresh rack or completes the tenth-frame state as required; it never permits an extra ordinary roll in an already-complete frame.
-- **Game already complete:** Roll Ball is unavailable, and only the new-game/restart action creates a playable state.
+The IDs below are provisional for issue 46. Retain the existing IDs for unchanged behavior when these criteria are merged with the original requirements.
 
-## Business Rules
+1. **I46-AC1 — Red appearance:** On initial load, the visible bowling ball has a clearly recognizable red body, distinguishable from the lane and pins.
+2. **I46-AC2 — Color across states:** The ball remains visibly red while rolling, at rest after a roll, and after starting a new game. No normal gameplay state changes it back to the prior color.
+3. **I46-AC3 — Aiming and rolling unchanged:** The existing aim control, on-screen roll button, and supported keyboard aim/roll controls continue to work as before; changing the ball's color does not alter aim or roll outcomes.
+4. **I46-AC4 — Game state unchanged:** After a roll, the existing frame and roll indicators, standing-pin count, scorecard, current score, and game status continue to update according to the existing rules. A new game restores the existing initial state, including all ten standing pins and the initial frame/roll.
+5. **I46-AC5 — Existing input bounds unchanged:** The aim control continues to accept its existing range of 0 through 100 inclusive; the ball-color change adds no new player input or validation requirement.
+6. **I46-AC6 — Empty and terminal states unchanged:** The initial unscored display and any existing completed-game/no-pins state remain as before; the color change does not invent an empty-state message, change game completion, or prevent a new game.
+7. **I46-AC7 — Load/error regression:** With the existing local page and assets available, the game loads without a new error and meets I46-AC1. Existing behavior and controls remain available. No new configuration or remote asset is needed to show the red ball.
 
-1. A game contains ten frames and, in the tenth frame only, up to three rolls subject to strike/spare rules.
-2. A frame containing a strike ends after one roll, except that the tenth-frame strike requires the next two rolls.
-3. A frame containing a spare ends after two rolls, except that the tenth-frame spare requires one extra roll.
-4. An open frame has no bonus; its score is the number of pins knocked down in that frame.
-5. A strike score is 10 plus the pinfall from the next two rolls; a spare score is 10 plus the pinfall from the next roll.
-6. A frame is not final until all bonus rolls needed to score it are available.
-7. The cumulative score may show dashes or a blank for unresolved frames and must show a number once resolved.
-8. A roll cannot be negative or exceed the number of pins standing at the start of that roll.
-9. Restarting removes prior frame records, scores, aim state, and animation state.
-10. The initial game never invents or displays a score other than zero or unresolved for each frame.
+## Requested requirements
 
-## Existing Behavior
+- Make the bowling ball in the existing bowling game red.
 
-- No existing bowling-ball-game use case or behavior was found in `use-case/`.
-- Therefore, there are no unchanged criterion IDs or prior behaviors that require preservation.
+## Safe assumptions
 
-## Out of Scope
+- “Red” means clearly red to a player, not a specific shade or finish.
+- The request applies to the visible ball whenever the ball is rendered, including normal movement and reset states.
+- All game behavior and presentation other than the ball's color should remain unchanged.
 
-- Multiplayer, accounts, leaderboards, persistence, matchmaking, or real-time network play.
-- Backend services, APIs, secrets, analytics, or external assets.
-- Realistic ball weight, oil patterns, spin physics, commercial lane equipment, or exact professional pin physics.
-- League tables, player profiles, custom bowling shoes, paid items, or settings beyond the in-game controls needed to play.
-- Audio, if not implemented, is not required; there is no audio service or asset dependency.
-- Source issue maintenance or issue-link creation.
+## Material unknowns
 
-## Acceptance Criteria
+- The existing acceptance-criteria wording and IDs must be retrieved to preserve unchanged criterion IDs. No product clarification about color shade is needed to proceed once that artifact is available.
 
-1. **[BBG-001] Ready state:** When the page opens, the player sees the lane, a visible bowling ball, ten pins, a usable aim control, and a Roll Ball control.
-2. **[BBG-002] Start state:** The initial frame is Frame 1, the first roll state is Roll 1, no pins are knocked down, and no resolved frame score is shown.
-3. **[BBG-003] Aim control:** The player can move the aim position horizontally before a roll, and the ball's visible target direction changes accordingly.
-4. **[BBG-004] Roll animation:** Activating Roll Ball starts one observable ball roll and disables or ignores additional roll activation until that roll is resolved.
-5. **[BBG-005] Pin resolution:** Each completed roll leaves the correct remaining standing pin count and never records negative or impossible pinfall for the pins available.
-6. **[BBG-006] Second roll:** After a non-strike first roll, the next roll uses only the pins left standing and Frame 1 advances only after its first or second roll according to standard rules.
-7. **[BBG-007] Strike:** A roll that knocks down all ten pins on the first roll in Frames 1 through 9 is shown as a strike, ends that frame, and advances to the next frame with a fresh rack.
-8. **[BBG-008] Spare:** A frame in Frames 1 through 9 that knocks down all remaining ten pins across two rolls is shown as a spare and advances to the next frame with a fresh rack.
-9. **[BBG-009] Open frame:** A frame that leaves pins standing after both rolls in Frames 1 through 9 is recorded as open and advances to the next frame.
-10. **[BBG-010] Scorecard:** The scorecard shows frames 1 through 10 and a separate or clearly identified roll entry for each roll, including tenth-frame extra rolls.
-11. **[BBG-011] Strike bonus:** When two following rolls are available, a strike frame is scored as 10 plus those two rolls; until they are available, its bonus remains unresolved.
-12. **[BBG-012] Spare bonus:** When the roll following a spare is available, the spare frame is scored as 10 plus that roll; until it is available, its bonus remains unresolved.
-13. **[BBG-013] Open-frame score:** An open frame has no bonus and is resolved to the two rolls' combined pinfall once the frame completes.
-14. **[BBG-014] Cumulative total:** The displayed running or cumulative score equals the sum of resolved frame scores and does not increase for unresolved bonus frames beyond the confirmed frame totals.
-15. **[BBG-015] Tenth strike:** If the tenth-frame first roll is a strike, the player receives exactly two extra rolls and pins are reset for those rolls as standard 10-pin rules require.
-16. **[BBG-016] Tenth spare:** If the tenth-frame first two rolls make a spare, the player receives exactly one extra roll and the tenth frame completes after that roll.
-17. **[BBG-017] Tenth open frame:** If the tenth frame's first two rolls do not make a strike or spare, it ends after those two rolls and grants no extra roll.
-18. **[BBG-018] Final state:** After the tenth frame is complete, the game stops accepting ordinary rolls and shows the final cumulative score and a clear restart/new-game action.
-19. **[BBG-019] Restart:** Activating restart at any point clears the scorecard, pin state, frame and roll state, and visible animation state and returns to the ready state of Frame 1, Roll 1.
-20. **[BBG-020] Gutter ball:** A roll that knocks down zero pins is recorded as zero/gutter for that roll and follows normal frame advancement rules.
-21. **[BBG-021] Zero state:** The new game has no fabricated frame result, strike, spare, or bonus score and remains in an unresolved/ready state until rolls occur.
-22. **[BBG-022] Responsive layout:** At a common desktop viewport and a common mobile portrait viewport, lane, pins, aim control, roll control, and scorecard remain visible and operable without horizontal page scrolling.
-23. **[BBG-023] Static operation:** Opening index.html locally or through the repository's static preview shows and plays the game without external network requests or a build step.
-24. **[BBG-024] Completion with perfect game:** In a 12-strike perfect game, the final score is 300 and no ordinary roll remains after the tenth-frame completion.
-25. **[BBG-025] Completion with all gutter balls:** In a 20-roll all-gutter game, all frame pinfall values are zero and the final score is 0.
-26. **[BBG-026] Completion with mixed open/spare/strike frames:** Given a valid mixed pinfall sequence, the scorecard and cumulative score match standard 10-pin bonus and cumulative scoring rules.
-27. **[BBG-027] Invalid or impossible repeated roll:** If a roll action occurs while the game is animating or already complete, no additional pinfall or frame record is added.
-28. **[BBG-028] Empty/reset state:** When no game data exists or Restart is used, the UI represents an empty scorecard and ten standing pins rather than stale or partially resolved results.
+## Out of scope
 
-## Material Unknowns
-
-- No maintainer-specified visual design, theme, artwork, sound, difficulty, or target physics model was provided.
-- The brief does not specify whether the intended experience is a full 10-pin game or an arcade simplification. This specification adopts standard 10-pin gameplay as the safest complete interpretation; a later maintainer decision could narrow or change that scope, but it is not required to implement a working first version.
+- Changing bowling physics, aiming, pin collisions, scoring, frame progression, keyboard or button controls, or game reset behavior.
+- Adding color-selection controls, a new ball design/shape, sound, new gameplay, or responsive-layout changes unrelated to rendering the ball red.
+- Adding external assets, network access, a backend, or a build step.
