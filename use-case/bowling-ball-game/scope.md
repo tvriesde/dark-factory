@@ -1,45 +1,39 @@
 # Bowling Ball Game Scope
 
 ## Product outcome
-Allow a one-player browser user to complete a standard 10-pin bowling game on a responsive, self-contained HTML/CSS/JavaScript page, with aim control, animated rolls, pin state, accurate frame scoring, restart, and clear final results.
+The player sees the existing bowling ball clearly red in all normal visible gameplay states, without changing the game's layout, controls, physics, scoring, reset behavior, or accessibility.
 
 ## Smallest valuable scope
-Deliver a static, local game that implements one complete ten-frame game, one horizontal aim control, one roll action, visible pinfall and standing-pin state, frame-by-frame standard scoring, tenth-frame extras, a new-game reset, and responsive desktop/mobile presentation. Audio, accounts, networking, persistence, and realistic physics are excluded.
+Update the existing static bowling game presentation so the ball's visible main fill is red while preserving the current shape, size, position, motion, lane, pins, controls, and all gameplay behavior.
 
 ## Must-have criterion IDs
-- BBG-001 through BBG-028
+- I46-AC1 through I46-AC7
+- Existing baseline: BBG-001 through BBG-028
+
+The issue-specific IDs are used for the red-ball change. Existing BBG IDs remain must-haves for unchanged bowling behavior and should be retained as-is during requirements reconciliation.
 
 ## Exclusions
-- Multiplayer, accounts, leaderboards, matchmaking, persistence, backend, APIs, analytics, or network play.
-- External artwork, assets, or network dependencies.
-- Realistic lane, ball, spin, oil, weight, or professional pin physics.
-- Sound and nonessential settings or progression systems.
-- Source issue-link creation or issue maintenance.
+- Changing ball size, shape, position, motion, lane, pins, layout, responsive breakpoints, controls, physics, frame scoring, reset, or terminal behavior.
+- Adding a shade picker, settings UI, badge, new control, animation, sound, game mode, asset, backend, network dependency, or build step.
+- Replacing or removing existing visual details except as needed for the red main fill.
+- Maintainer approval or Figma evidence beyond the documented ready design fallback; neither gate was requested.
 
 ## Tradeoffs
-- Use a local CSS/JavaScript pinfall approximation rather than realistic physics so the game remains deterministic, static, and maintainable.
-- Use the Pocket Arcade responsive layout and wireframes as the design fallback because no Figma or maintainer visual gate was requested.
-- Adopt standard 10-pin rules; any arcade simplification or themed visual identity is intentionally deferred to a later decision.
-- The aim control affects the visible target and roll resolution; exact physical trajectories are not part of the outcome.
+- Use a clearly recognizable medium-to-bright red with sufficient lane contrast; no exact shade or Pantone was requested.
+- Preserve the existing highlight and darker edge treatment where available instead of redesigning the ball.
+- Keep the red local and static through the existing implementation assets; do not add a new remote dependency.
+- Preserve the existing lane label, status region, Tab order, aim bounds, and keyboard bindings.
 
 ## Source issue
-Not provided. The source issue link is an intake reference gap, not a blocker to requirements or implementation.
+- [tvriesde/dark-factory#46](https://github.com/tvriesde/dark-factory/issues/46)
 
 ## Scope decision
 **ready**
 
-Rationale: The brief, requirements, and design are internally aligned on the static HTML implementation, and no material maintainer decision or review gate is blocking a first complete version. The missing issue URL is recorded but does not change the scope.
+Rationale: The request is narrow and the requirements and design agree on a presentation-only red fill across initial, aiming, rolling, at-rest, reset, and terminal states. The existing static implementation model is preserved, no new player decision or external design gate is requested, and no maintainer choice is material. Existing game behavior remains a regression must-have rather than scope expansion.
 
 ## Material decision needed
-None to start implementation. A later maintainer decision could add a distinct visual identity, Figma source, audio, or a simplified bowling mode, but these are not required for the smallest valuable scope.
+None. A clearly recognizable red is sufficient; if a maintainer later requires an exact brand shade or finish, that is a new design decision rather than a blocker to this scope.
 
 ## Delivery review
-**ship**
-
-- **Current implementation:** The latest revision changes `game.js` and `styles.css` from the previously reviewed implementation; `index.html` remains unchanged. The full implementation is limited to `index.html`, `styles.css`, and `game.js`, all within the agreed static game scope and exclusions.
-- **Verification:** `use-case/bowling-ball-game/verification.md` reports **pass** for the current implementation (snapshot `3ff4500eecb5`); the factory confirms the Tester covered these exact implementation files. Browser checks retested keyboard focus during the roll lock and after resolution, repeated activation guards, scoring, tenth-frame progression, restart, responsive layout, and static local-resource loading.
-- **Must-haves and core flow:** BBG-001 through BBG-028 are met per the Tester report. Core-flow evidence includes full browser games, all tenth-frame completion paths, and restart; perfect, all-gutter, and mixed exact sequences were also checked using the production scoring functions.
-- **Design:** `design.md` remains `design: ready` with the documented wireframe fallback. No Figma or maintainer design gate was requested or waived.
-- **Remaining risks/follow-ups:** Direct `file://` launch, screen-reader announcement quality, physical touch devices, and publication were not tested. Perfect-game and all-gutter exact sequences were scoring-function checks, not deterministic full UI runs; consider deterministic UI fixtures in later test coverage. These are non-blocking given the passed verification and exercised end-to-end flows.
-- **Intake/deployment follow-up:** No source issue link was provided. The brief records that deployment PR creation previously failed with HTTP 403 due to missing permissions; a maintainer must grant PR creation access before deployment can proceed. This is a deployment prerequisite, not a reason to hold the verified implementation.
-- **Decision:** Ship this exact Tester-verified implementation. Do not expand scope to address the listed follow-ups before delivery.
+Deferred until implementation and verification are complete. Do not ship with a failing verification verdict, unmet must-haves, or missing core-flow evidence.
