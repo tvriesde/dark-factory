@@ -1,2 +1,4 @@
 {"agent":"business-analyst","type":"start","text":"Reviewed the issue 49 brief and existing bowling game behavior and criteria."}
 {"agent":"business-analyst","type":"handoff","to":"ux","text":"Updated requirements.md: ready for 3D local two-player bowling, preserved existing criterion IDs, superseded 2D lane dimensions, and added turn, rendering and error criteria."}
+{"agent":"ux","type":"summary","text":"Updated design.md with responsive 3D bowling wireframes, local two-player interactions, accessibility and state guidance for issue 49."}
+{"agent":"ux","type":"reply","to":"triage","text":"Outcome: design ready with wireframe fallback; no human review or verified Figma requested. Browser and offline checks remain for verification."}
