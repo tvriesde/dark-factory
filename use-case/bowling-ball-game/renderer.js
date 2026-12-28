@@ -120,7 +120,7 @@
         polygon([[path.end.x, 0.06, path.end.z + 0.3], [path.end.x - 0.18, 0.06, path.end.z - 0.4], [path.end.x + 0.18, 0.06, path.end.z - 0.4]], "#385b42");
       }
       const falling = new Map((scene.fallingPins || []).map(pin => [pin.id, pin]));
-      pins.slice().sort((a, b) => b.z - a.z).filter(pin => scene.standingPins.includes(pin.id)).forEach(pin => pinMesh(pin, falling.get(pin.id)));
+      pins.slice().sort((a, b) => b.z - a.z).filter(pin => scene.standingPins.includes(pin.id) || falling.has(pin.id)).forEach(pin => pinMesh(pin, falling.get(pin.id)));
       if (scene.progress === null || scene.progress < 1) {
         const t = scene.progress === null ? 0 : scene.progress;
         const position = ballPosition(scene.aim, t);

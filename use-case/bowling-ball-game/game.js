@@ -96,7 +96,7 @@
   const cards = [document.querySelector("#scorecard-1"), document.querySelector("#scorecard-2")];
   const totals = [document.querySelector("#total-1"), document.querySelector("#total-2")];
   let game = makeGame(), aimPosition = 50, phase = "ready", renderer = null, graphicsFailed = false;
-  let animation = null, generation = 0, pointerId = null, sceneProgress = null, scenePins = null, sceneFallingPins = [];
+  let animation = null, generation = 0, pointerId = null, sceneProgress = null, scenePins = null, sceneFallingPins = [], settledPins = [];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const activePlayer = () => game.players[game.active];
   const unavailable = () => graphicsFailed || phase !== "ready" || game.complete;
@@ -111,14 +111,14 @@
   function graphicsError() {
     graphicsFailed = true; generation += 1;
     if (animation !== null) cancelAnimationFrame(animation);
-    animation = null; clearPointer(); sceneProgress = null; scenePins = null; sceneFallingPins = []; phase = "error";
+    animation = null; clearPointer(); sceneProgress = null; scenePins = null; sceneFallingPins = []; settledPins = []; phase = "error";
     error.hidden = false;
     setStatus("The 3D game could not start. Check your browser's graphics support and reload the page.");
     renderUI();
   }
   function draw() {
     if (graphicsFailed || !renderer) return;
-    try { renderer.draw({ aim: aimPosition, progress: sceneProgress, standingPins: scenePins || activePlayer().standingPins, fallingPins: sceneFallingPins }); }
+    try { renderer.draw({ aim: aimPosition, progress: sceneProgress, standingPins: scenePins || activePlayer().standingPins, fallingPins: [...settledPins, ...sceneFallingPins] }); }
     catch (err) { console.error("Bowling graphics failed:", err); graphicsError(); }
   }
   function setAim(value) {
@@ -184,7 +184,8 @@
   }
   function rollBall() {
     if (unavailable() || pointerId !== null) return;
-    const player = activePlayer(), playerNumber = game.active + 1, capturedAim = aimPosition;
+    const player = activePlayer(), playerIndex = game.active, playerNumber = playerIndex + 1, frameIndex = player.frameIndex, capturedAim = aimPosition;
+    const standingCount = player.standingPins.length;
     const impacts = resolvePinContacts(player.standingPins, capturedAim);
     const knocked = impacts.map(event => event.id);
     const token = generation, duration = reducedMotion.matches ? 500 : 1400, impactDuration = reducedMotion.matches ? 250 : 650;
@@ -210,6 +211,9 @@
       if (elapsed < completionTime) { animation = requestAnimationFrame(tick); return; }
       animation = null;
       const result = applyRoll(game, knocked);
+      const sameRack = game.active === playerIndex && player.frameIndex === frameIndex &&
+        player.standingPins.length === standingCount - knocked.length;
+      settledPins = sameRack ? [...settledPins, ...sceneFallingPins] : [];
       scenePins = null; sceneProgress = null; sceneFallingPins = []; phase = "ready";
       setStatus(game.complete ? resultMessage() : `Player ${playerNumber}: ${result} ${turnText()}.`);
       renderUI(); draw();
@@ -219,7 +223,7 @@
   function resetGame() {
     generation += 1;
     if (animation !== null) cancelAnimationFrame(animation);
-    animation = null; clearPointer(); game = makeGame(); scenePins = null; sceneProgress = null; sceneFallingPins = [];
+    animation = null; clearPointer(); game = makeGame(); scenePins = null; sceneProgress = null; sceneFallingPins = []; settledPins = [];
     phase = graphicsFailed ? "error" : "ready";
     setAim(50);
     if (!graphicsFailed) setStatus("Ready. Player 1, Frame 1, Roll 1.");
