@@ -4,3 +4,5 @@
 ","to":"business-analyst"}
 {"agent":"business-analyst","type":"handoff","text":"Wrote requirements.md with mouse press-drag-release, exact taller lane heights, preserved controls and BBG-001 through BBG-028 behavior, plus criteria BBG-029 through BBG-033.
 ","to":"ux"}
+{"agent":"ux","type":"handoff","text":"Wrote design.md with desktop and narrow wireframes, mouse press-drag-release behavior, taller lane heights, exact controls and copy, keyboard/focus rules, states, and acceptance coverage.
+","to":"product-manager"}

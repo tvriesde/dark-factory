@@ -1,155 +1,139 @@
-# Bowling Ball Game
+# Bowling Ball Game Design
 
-- **Source issue:** Not provided; no source issue link is available in the session brief.
-- **Design status:** `design: ready` — no maintainer/Figma review was requested, so this is a ready wireframe fallback.
-- **Scope:** Standard 10-pin, single-player HTML game. The interface covers acceptance criteria BBG-001 through BBG-028: lane and pin state, aiming and rolling, frame and roll state, frame-by-frame scoring, restart, tenth-frame rules, final state, gutter balls, and responsive/static use.
+## Status
 
-## Existing pattern reuse
+- **Design status:** `design: ready`
+- **Source issue:** Not provided; the request is recorded in the triage brief and session update log.
+- **Source request:** Change the bowling ball game so the ball is thrown with the mouse and increase the height of the track.
+- **Maintainer review:** Not requested; no Figma source was provided.
 
-Follow the Pocket Arcade catalog pattern: masthead, concise game heading, one primary play column, a small instructional side column on wide screens, and a compact mobile stack. Use only local HTML/CSS/JavaScript. Do not introduce accounts, networking, persistence, sound, or additional settings.
+## Acceptance criteria covered
 
-## Desktop wireframe
+- Taller lane: desktop lane play area is 420px at viewport widths of 761px and above; mobile is 330px above 360px and 300px at 360px and below (BBG-032, BBG-033).
+- Press-drag-release mouse/touch throw: horizontal dragging changes the visible target while ready or between rolls and does not alter game state until release (BBG-029).
+- Releasing starts exactly one roll and suppresses duplicate actions during animation or after completion (BBG-030).
+- Existing Aim range and Roll Ball and New Game controls remain available and unchanged as keyboard and touch alternatives (BBG-031).
+- Existing ready, roll, pinfall, scoring, reset, completion, and responsive behavior remains covered by BBG-001 through BBG-028.
 
-```text
-+----------------------------------------------------------------------------------+
-| POCKET ARCADE                                            CLASSIC SERIES / 10PIN |
-+----------------------------------------------------------------------------------+
-| A little bit of bowling                                                        |
-| Bowling.                                                          FRAME 1  ROLL 1 |
-|                                                                                 |
-| +-----------------------------------------------+  +---------------------------+
-| |  LANE                                         |  | THE ORIGINAL TIME-KILLER  |
-| |                                               |  |                           |
-| |                 [1][2][3][4]                  |  | ONE MORE ROLL?            |
-| |                   [5][6][7]                  |  | Aim across the lane and    |
-| |                     [8][9][10]               |  | send the ball toward the   |
-| |                                               |  | remaining pins.            |
-| |                     BALL                       |  |                           |
-| |                     [ o ]                     |  | HOW TO PLAY                |
-| |                                               |  | Arrow Left/Right: aim      |
-| |  <----------------+---------------->           |  | Tab: move between controls |
-| |  AIM                      50%                 |  | Enter/Space: activate      |
-| |  [=====================|=======]               |  |                           |
-| |  [      Roll Ball      ]  [ New Game ]        |  | CURRENT                    |
-| |  Rolling... or Roll recorded: 4 pins down      |  | Frame 1 / Roll 1           |
-| +-----------------------------------------------+  | Pins standing: 10          |
-|                                                   |  | Current score: —           |
-| |  SCORECARD                                      |  +---------------------------+
-| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10          |
-| | - -| - -| - -| - -| - -| - -| - -| - -| -- --    |
-| | -  | -  | -  | -  | -  | -  | -  | -  | -  | -    |
-| +--------------------------------------------------+
-+----------------------------------------------------------------------------------+
-| MADE FOR THE IN-BETWEEN MOMENTS                                  © POCKET ARCADE |
-+----------------------------------------------------------------------------------+
-```
-
-- The lane occupies the dominant left area. Pins appear at the top and the ball starts at the bottom.
-- Aim is one labeled range control; a target marker follows the selected horizontal position and is visible against the lane.
-- “Roll Ball” is the primary action. “New Game” is a secondary action, available in every non-complete state and in the final state.
-- The frame heading, roll heading, pins standing, and current cumulative score remain visible near the controls.
-- The scorecard is a 10-frame grid below the lane. Each frame has one or two roll boxes; frame 10 has three boxes only when a tenth extra roll is relevant. Frame score appears below its rolls and unresolved totals use “—”.
-- Header/edition and footer are decorative; no navigation is required.
-
-## Narrow wireframe
+## Desktop layout (761px and above)
 
 ```text
-+--------------------------+
-| POCKET ARCADE    / 10PIN |
-+--------------------------+
-| A little bit of bowling |
-| Bowling.    FRAME 1     |
-|             ROLL 1      |
-|                          |
-| +----------------------+ |
-| | LANE                 | |
-| | [1][2][3][4]         | |
-| |   [5][6][7]          | |
-| |     [8][9][10]       | |
-| |          BALL [ o ]   | |
-| +----------------------+ |
-| Aim                      |
-| <--------|------------>  |
-| [====|===============]   |
-| [     Roll Ball      ]   |
-| [      New Game      ]   |
-| Rolling... / roll result |
-|                          |
-| Pins standing: 10        |
-| Current score: —         |
-|                          |
-| SCORECARD                |
-| |1|2|3|4|5|             |
-| |-|-|-|-|-|             |
-| |6|7|8|9|10|            |
-| |-|-|-|-|-- --|         |
-+--------------------------+
-| NO WIFI. JUST ONE MORE   |
-| TRY.                     |
-+--------------------------+
++--------------------------------------------------------------------------------------------------+
+| POCKETARCADE                                         CLASSIC SERIES / 10PIN                     |
++--------------------------------------------------------------------------------------------------+
+| Bowling.                                                    FRAME 1 [ROLL 1]                     |
+|                                                                                                  |
+| +----------------------------------------------------------------------------+  +--------------+
+| | THE LANES                                              ● ● ●             |  | SIDE NOTES   |
+| |                                                                            |  |              |
+| |                              pins                                         |  | One more     |
+| |                                                                            |  | roll?        |
+| |                         420px lane                                        |  |              |
+| |                                                                            |  | HOW TO PLAY  |
+| |                                                                            |  | drag to aim  |
+| |                                                                            |  | / release    |
+| |                                aim target                                  |  |              |
+| |                                                                            |  | CURRENT      |
+| |                              ball                                          |  | ...          |
+| +----------------------------------------------------------------------------+  +--------------+
+| | Aim                                 Aim: 50%                                            |
+| | [===========================●==============]                                              |
+| | [ Roll Ball  ↗ ]                           [ New Game ]                                  |
+| | Ready. Frame 1, Roll 1.                                                                  |
+| +                                                                                                  |
+| SCORECARD                                                                                        |
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10                                                         |
++--------------------------------------------------------------------------------------------------+
+| MADE FOR THE IN-BETWEEN MOMENTS                         © POCKET ARCADE                       |
++--------------------------------------------------------------------------------------------------+
 ```
 
-- The lane and controls fit a 280px minimum viewport without horizontal page scrolling.
-- The scorecard wraps into two rows of five frames. Frame 10 retains separate roll slots without widening the page.
-- The aim control and both action buttons use full usable width. Action targets are at least 44px high.
-- The frame/roll status and roll result use the space between the lane and scorecard rather than overlaying the lane.
+Keep the existing Pocket Arcade desktop grid and right-side notes column. The lane play area is 420px tall, with the lane frame and topline unchanged. The pins remain in the upper area, the starting ball remains at the bottom, and the whole ball and pinfield stay inside the lane bounds.
+
+The side notes should add a mouse instruction where the existing HOW TO PLAY list fits, preserving the existing arrow-key, Enter/Space, and ten-frame hints:
+
+- `Mouse` / `Drag across the lane to aim, then release to roll`
+- `← →` / `Arrow keys to aim`
+- `↵` / `Enter or Space to roll`
+- `10` / `Ten frames. Go for the spare.`
+
+## Narrow layout (760px and below)
+
+```text
++--------------------------------+
+| POCKETARCADE      10PIN        |
++--------------------------------+
+| Bowling.             FRAME 1   |
+|                      ROLL 1    |
++--------------------------------+
+| THE LANES          ● ● ●       |
+|                                |
+|            pins                |
+|                                |
+|       330px lane               |
+|       (300px at <=360px)       |
+|                                |
+|        aim target              |
+|                                |
+|           ball                 |
++--------------------------------+
+| Aim          Aim: 50%          |
+| [======●================]      |
+| [ Roll Ball  ↗ ]               |
+| [ New Game ]                   |
+| Ready. Frame 1, Roll 1.         |
++--------------------------------+
+| SCORECARD                      |
+| 1 | 2 | 3 | 4 | 5 | 10         |
+| 6 | 7 | 8 | 9 | extra         |
++--------------------------------+
+```
+
+At widths above 360px, the lane is 330px tall. At 360px and below, it is 300px tall. Stack the controls and keep the existing five-column scorecard on narrow layouts. Do not add horizontal page scrolling. The side notes become a compact section below the game; hide the HOW TO PLAY list at the existing 760px breakpoint as now, while leaving the lane, controls, status, and scorecard operable.
 
 ## Controls and exact copy
 
-| Control | Copy | Action |
-| --- | --- | --- |
-| Aim range | **Aim**; accessible value `0%` to `100%`, with live text such as `Aim: 50%` | Changes the horizontal target for the next roll. Arrow Left/Right or touch/pointer adjustment moves the target; the lane marker updates immediately. |
-| Roll Ball | **Roll Ball** | Begins one roll. The button changes to **Rolling…** and is disabled until pinfall resolution is complete. It is ignored while rolling or after game completion. |
-| New Game | **New Game** | Immediately resets frame and roll state, scorecard, standing pins, aim, and animation, with no confirmation. |
+- **Lane / aiming area:** Press and drag horizontally to change the target; dragging vertically has no effect. Keep a pointer captured while dragging, clamp the horizontal target to 0-100%, and update the existing Aim range value and target marker continuously. The cursor can become a grab cursor while ready and a grabbing cursor while dragging.
+- **Lane release:** Releasing the pointer starts one roll at the last captured horizontal aim. Releasing outside the lane uses the last valid lane aim. A second pointer or repeated release has no effect until the 780ms roll resolution completes.
+- **Aim range:** Label: `Aim`; accessible label: `Horizontal aim from left to right`; output: `Aim: 50%`, updating to `Aim: N%`. It changes the visible target and captured roll aim but does not alter pins or frame state.
+- **Roll Ball:** Exact copy: `Roll Ball ↗`; during the roll: `Rolling…`; at final completion: `Game Complete`. It remains available as a native button for keyboard and touch, but uses `aria-disabled="true"` and ignores activation while rolling or complete.
+- **New Game:** Exact copy: `New Game`. It immediately clears the current game and returns to `Ready. Frame 1, Roll 1.` with Aim at 50%, ten standing pins, and an empty scorecard. It is also available during an active roll.
+- **Status:** Keep the existing live status region and copy patterns: `Ready. Frame 1, Roll 1.`, `Rolling…`, strike/spare/open/gutter completion messages, and `Game complete. Final score: N`.
+- **Lane label:** The lane is an image-like game region. Update its dynamic label to include the standing pin count and state, for example `Bowling lane, 10 pins standing, ball ready`; add the interaction instruction to the visible HOW TO PLAY copy rather than making lane pointer gestures the only discoverable method.
 
-Status copy examples:
+## Pointer behavior
 
-- Ready: `Ready. Frame 1, Roll 1.`
-- After first open-frame roll: `Roll recorded: 4 pins down. Roll 2.`
-- Gutter: `Gutter ball. 0 pins down.`
-- Frame outcome: `Strike!`, `Spare!`, or `Frame 1 complete: 7 pins.`
-- Animation: `Rolling…`
-- Final: `Game complete. Final score: 300.` or `Game complete. Final score: 0.`
+1. A pointer press on the lane in a ready, between-roll, or final-state-not-complete state starts dragging.
+2. Horizontal pointer movement updates Aim 0-100% and the target marker. Pins, frame, roll, score, and roll button remain unchanged during drag.
+3. Pointer release starts exactly one roll from the last clamped lane aim.
+4. If the pointer leaves the lane while pressed, continue tracking it and retain the last valid horizontal position; a release anywhere starts exactly one roll using that aim.
+5. If the pointer is pressed during rolling or after final completion, ignore it. If the pointerup event is repeated or the lane receives a second pointer action, ignore it until resolution or reset.
+6. Restart cancels an active roll timer and pointer-drag state and resets all target and ball visuals.
 
-No additional confirmation, alert, or error copy should appear for valid UI actions. Invalid repeated activation is prevented at the control level and does not add state.
+## Keyboard and focus order
 
-## Keyboard and focus
+On desktop and narrow layouts, the normal tab order remains:
 
-1. Tab order is the Aim range, Roll Ball, New Game, then page links if any are added by the catalog shell.
-2. If the Aim range is omitted while rolling, focus remains where it was and Roll Ball remains disabled rather than disappearing.
-3. Pressing Arrow Left/Right on Aim adjusts it. Pressing Enter or Space on Roll Ball starts a roll. Pressing Enter or Space on New Game resets immediately.
-4. Do not steal focus after a roll resolves or a frame advances. Roll Ball returns to enabled and receives no forced focus move.
-5. At final completion, Roll Ball is disabled and New Game remains available. Focus stays stable when state changes.
-6. The lane has `role="img"` with an updated label such as `Bowling lane, 10 pins standing, ball ready`; pin-by-pin detail is announced through the concise status region.
+1. `Pocket Arcade` wordmark link.
+2. Aim range.
+3. Roll Ball button.
+4. New Game button.
 
-Accessible labels:
+The lane itself is not a tab stop because it is a direct-manipulation enhancement to the existing range and button controls. The Aim range retains native left/right or up/down arrow behavior; Roll Ball retains Enter and Space activation; New Game retains Enter and Space activation.
 
-- Aim: `Horizontal aim from left to right`
-- Roll Ball: `Roll Ball`
-- New Game: `Start a new game`
-- Lane: `Bowling lane: [frame], [roll], [pins] pins standing`
-- Scorecard: `Bowling scorecard, frames 1 through 10`
+During rolling, focus stays on the activated control when it is keyboard-triggered. `aria-disabled="true"` communicates the unavailable state without removing keyboard focus. Repeated Enter or Space is ignored. After completion, Tab continues to New Game; after a reset, New Game retains focus if it was activated by keyboard. Pointer interaction does not move focus away from the user's existing position.
 
-## State behavior
+## States
 
-- **Ready/reset:** Ten pins stand, aim is visually centered, Frame 1/Roll 1 is shown, scorecard cells are empty, and cumulative score is “—” or `0` only where labels clearly represent a no-score/unresolved state. The initial state must not fabricate pinfall or bonus results.
-- **Aiming:** Pins and frame state do not change. Aim text and lane target update.
-- **Rolling:** Roll Ball is disabled and reads `Rolling…`; aim may remain usable but should not alter an already-started roll. Pins do not update until resolution.
-- **Pinfall:** Standing pins visually drop or fade; resolved standing pins remain in place. The status announces pin count and strike/spare/gutter/open outcome.
-- **First roll, open frame:** Remaining pins stay downed; next state is Roll 2 and only those standing pins may be knocked down.
-- **Strike/spare/frame advance:** After frames 1–9, complete a strike or spare and advance immediately to a fresh rack and the next frame. Open frames also advance after two rolls.
-- **Tenth frame:** Preserve the exact extra-roll rules and show extra slots only as needed. A strike starts with a reset rack and permits exactly two extra rolls; a spare permits exactly one extra roll; an open frame ends after two rolls.
-- **Complete:** Roll Ball is disabled and visually labeled `Game Complete`; New Game remains primary or clearly emphasized; status and a final score panel show the final cumulative total.
-- **Restart:** No stale pins, roll records, bonus values, animation classes, or aim position remain.
-
-## Motion and fallback
-
-- Use a short, observable ball travel and pinfall transition. Honor `prefers-reduced-motion` by removing travel bounces and reducing pinfall transitions to a brief or no animation.
-- Every state must also be communicated through text: no pinfall state may rely on animation or color alone.
-- State transitions must not cause page scrolling or change focus unexpectedly.
+- **Ready / empty:** Ten standing pins, Aim 50%, target at 50%, Frame 1/Roll 1, unresolved frame scores, current score `—`, and `Ready. Frame 1, Roll 1.`
+- **Aiming:** Target marker and Aim output move horizontally; pins and frame state do not change. The range and lane gesture stay synchronized.
+- **Rolling:** Status reads `Rolling…`, Roll Ball reads `Rolling…`, its `aria-disabled` state is true, and the ball animation observes the selected aim. Repeated activation is ignored.
+- **Pinfall resolved:** Remaining pins update only after resolution; the status, frame/roll labels, scorecard, and current score update according to existing scoring rules.
+- **Next roll / frame:** Reset the rack only as standard bowling rules require and retain or reset pins as the frame rules specify.
+- **Error / invalid action:** There is no separate validation error. A pointer press outside a playable state or repeated roll action is ignored; impossible pinfall is not recorded.
+- **Final success:** Roll Ball reads `Game Complete`, ordinary roll actions are ignored, the status names the final score, and New Game remains clearly available.
+- **Restart:** Immediately return to ready state; cancel animation and timer state; reset aim, target, pins, frame, roll, marks, score, status, and pointer state.
 
 ## Open questions
 
-- No confirmed visual identity beyond the repository’s Pocket Arcade convention; a later maintainer decision could supply a distinct theme or artwork.
-- No confirmed lane or pin artwork is specified; use clear CSS shapes, not external assets.
-- No Figma source or issue URL was provided. The wireframes in this file are the design source until a human supplies one.
+- None. The mouse gesture is press-drag-release with no drag threshold or strength model, as specified by the requirements. Touch and mouse use the same pointer behavior; keyboard and range alternatives remain in place.
