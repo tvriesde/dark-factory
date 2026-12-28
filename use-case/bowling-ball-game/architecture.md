@@ -2,142 +2,59 @@
 
 ## Status
 
-**Architecture: ready** for the mouse/touch throw update in `use-case/bowling-ball-game/`.
+- **Architecture: ready** for issue [#49](https://github.com/tvriesde/dark-factory/issues/49), an update to `use-case/bowling-ball-game/`.
+- Scope: BBG-001-031 and BBG-034-040 in `requirements.md`; BBG-032-033 are superseded. Follow the issue-specific wireframes in `design.md`, not the prior 2D dimensions or prior verification.
+- No unsafe static-prototype requirement or implementation blocker identified. Graphics-capable browser and JavaScript are prerequisites; failure must be explicit, not disguised as a playable game.
+- Browser, offline and command-based checks could not be run in this environment. Tester must execute the verification plan on the implementation before delivery.
 
-- Source issue: not provided; the update is recorded in `.factory/2aa5c8c71880/brief.md` and `use-case/bowling-ball-game/sessions/issue-update.jsonl`.
-- The missing issue URL remains an intake-reference gap, not an implementation blocker.
-- Preserve the Pocket Arcade static prototype and all existing 10-pin behavior covered by BBG-001 through BBG-028.
-- Add BBG-029 through BBG-033 without replacing the existing Aim range or Roll Ball control.
+## Solution and tradeoffs
 
-## Solution shape
+Keep the existing static page and use vanilla JavaScript with a local Canvas 2D software-projected 3D scene. This is a true perspective projection of 3D coordinates and dimensional geometry into the canvas, not the current top-down CSS animation. It avoids a framework download, vendored dependency, build step and WebGL requirement. A framework is permitted, not mandatory. A fixed bowler-height camera looks along the lane toward the rack; construct the lane, gutters, back wall and lights as local geometry and draw depth-ordered, shaded ball and pin meshes. Use a simple perspective transform, world-space lighting/highlights and shadows; approximate realism is sufficient, not photorealism or a professional physics simulation. No external images, services, fonts, telemetry or persistence.
 
-Use only repository-relative HTML, CSS, and vanilla JavaScript:
+Represent pins by stable IDs and positions in four triangular rows of 1, 2, 3 and 4, with the single head pin nearest the player. A sphere and a lathed pin profile made from shaded polygons give visible volume; rotate the ball mesh and its contrasting finger-hole markings during travel so the roll is observable. Project the lane and aim path in the same coordinate system as the ball and pins. Handle canvas device-pixel ratio and resize while preserving game state and a legible scene. Keep canvas dimensions bounded for mobile and order overlapping geometry correctly; avoid clipping the ball or rack. This modest local renderer is more code than using a hosted 3D engine but has no runtime dependency and supports direct-file loading.
 
-- `index.html`: retain the semantic lane, controls, scorecard, and status; add discoverable mouse/touch instructions to the existing HOW TO PLAY area. The lane remains an image-like region and is not an additional tab stop.
-- `styles.css`: add the exact lane-height breakpoints and pointer cursor/touch behavior. Adjust ball travel and target geometry so the full ball and rack remain inside the taller lane.
-- `game.js`: add pointer drag state and pointer release-to-roll orchestration. Reuse the existing state model, scoring engine, roll timer, pin resolution, and reset path.
+Continue the existing bounded seeded pinfall approximation, not physical collision simulation. Choose knocked IDs only from standing pins, favoring pins near the projected aim/impact position when selecting among them; show exactly those IDs falling or disappearing at impact. A gutter/no-pins result is valid. For the impact and frame-handoff path, display the post-impact rack long enough to perceive the result before replacing it with the next frame's full rack. The score record and visible pinfall must agree. Keep the rolling lock until the handoff is finished. Do not promise trajectory-level physics, force or spin input.
 
-No backend, build tooling, package installation, persistence, telemetry, external asset, or network request is needed.
+## Files and dependencies
 
-## Files to change
+| File | Planned change |
+| --- | --- |
+| `index.html` | Replace the flat `.lane` internals with a canvas in the existing image-like lane container and an accessible graphics error; add a persistent short drag instruction. Add active-player text and two individually headed scorecards/totals; retain Aim, Roll Ball, New Game, polite status and existing masthead/notes. Keep relative `styles.css` and deferred `game.js`. |
+| `styles.css` | Replace flat lane/pin/ball rules with responsive canvas, indicator, error and layout styles. Preserve Pocket Arcade styling, focus visibility, 760px stack and five-column scorecard wrap per player. Fit the camera scene without fixed legacy 2D heights or page overflow. |
+| `game.js` | Refactor existing single-player state, frame transitions and render orchestration for two independent players; retain/reuse the existing scoring and seeded bounded pinfall logic where correct. Add local geometry/projection/rendering and animation, guarded controls, graphics-failure handling and accessible scorecard/status rendering. |
 
-| File | Change |
-|---|---|
-| `use-case/bowling-ball-game/index.html` | Add `Mouse / Drag across the lane to aim, then release to roll` to the existing HOW TO PLAY list. Do not add a lane tab stop or remove existing controls. |
-| `use-case/bowling-ball-game/styles.css` | Set desktop lane play area to 420px at `761px+`; 330px above 360px; 300px at `360px` and below. Remove stale 360px/270px lane-height rules. Add lane cursor states, `touch-action`, and ball/travel geometry for the final lane height. |
-| `use-case/bowling-ball-game/game.js` | Synchronize pointer aim with the existing Aim range and target; add guarded press-drag-release events; capture aim at roll activation; cancel pointer state and timers on reset. |
+No new runtime files are required. If a separate local renderer file improves clarity, reference it relatively and load it before `game.js`; do not introduce a build or dependencies. The existing `window.BowlingGameLogic` scoring exports are a useful regression/test seam: preserve them or update their direct dependents consistently. Existing `verification.md` and prior issue logs are historical, not evidence for issue #49. Implementation changes, not architecture work, are the developer's responsibility.
 
-No other implementation files are required. The existing verification and Markdown artifacts are not publication assets.
+## State and interactions
 
-## Data model and state extensions
-
-Keep the existing `state` object as the sole game-state source of truth. It already owns frame, roll, pin, scoring, aim, rolling, complete, status, and reset state.
-
-Add only transient pointer fields outside or alongside the existing state:
-
-```text
-pointerDrag = {
-  active: false,
-  pointerId: null,
-  capturedAim: 50
-}
-```
-
-Do not store pointer position in the frame/score model. `capturedAim` must remain synchronized with `state.aim` during a valid lane drag.
-
-Existing DOM and `rollBall()` behavior remains authoritative: pointer release calls the same roll guard and animation path as the Roll Ball button, using the synchronized aim. Changes made during a roll must not alter the already-captured roll.
-
-## Pointer interaction
-
-1. On `pointerdown` on `#lane`, ignore the event if `state.isRolling || state.isComplete || pointerDrag.active`.
-2. Set the pointer ID and active drag state. Call `lane.setPointerCapture(pointerId)` when supported. Use a window-level `pointermove`/`pointerup` fallback or capture so release outside the lane is observed.
-3. On `pointermove`, if the active pointer ID matches and the horizontal pointer position is within lane bounds, calculate:
-   `aim = clamp(round((clientX - laneRect.left) / laneRect.width * 100), 0, 100)`.
-   Update `state.aim`, `#aim.value`, `#aim-value`, and `#target.left` immediately. Pins, frame, score, and roll lock remain unchanged.
-   If the pointer leaves the horizontal lane bounds, retain the last valid captured lane aim rather than changing it to 0 or 100.
-4. Vertical movement has no effect.
-5. On `pointerup`, only the active pointer ID may end the drag. Clear capture state before calling the existing `rollBall()` guard. A second pointer or repeated `pointerup` is ignored until the roll resolves.
-6. `pointercancel` clears pointer state without starting a roll. Restart clears pointer state and any active pointer capture state and remains immediately usable.
-7. Pointer input may be started by mouse or touch. CSS `touch-action: none` on the lane prevents browser pan from stealing the gesture. The lane cursor is `grab`; active dragging is `grabbing`.
-
-The lane pointer enhancement does not alter range input behavior. Range `input` remains the source for target, value, and roll aim updates. All Roll Ball activation paths capture `state.aim` once and then guard against `isRolling` or `isComplete`.
-
-## Lane and animation dimensions
-
-| Viewport | Lane `.lane` height |
-|---|---:|
-| Width >= 761px | 420px |
-| Width 361-760px | 330px |
-| Width <= 360px | 300px |
-
-Keep the existing lane frame/topline and pin rack positioning, and tune only geometry needed for visibility:
-
-- Pins remain in the upper lane area and all rack elements stay inside the lane.
-- Starting ball remains at the bottom; ball width/height remains 48px desktop and existing responsive scale may remain, provided it is fully visible.
-- Target marker remains vertical and centered on the horizontal aim with no vertical drag effect.
-- Ball travel keyframes end near the lane's pinfield, using a height-relative bottom value such as `calc(100% - 66px)` rather than the existing fixed `270px`; the `--target-x` and `--start-x` variables continue to control horizontal direction.
-- Mobile overrides must not retain the existing 270px ball endpoint or 300px lane typo; the lane height and endpoint must match the 330px/300px breakpoints.
-
-The 780ms roll lock and timer behavior remain unchanged. Reducing motion can retain the existing short `.12s` ball duration and zero pin transition.
-
-## Existing behavior to preserve
-
-- Standard 10-pin scoring and tenth-frame rack rules already implemented in `game.js` remain unchanged.
-- Pinfall remains bounded by the standing rack and is recorded only after the existing animation timer resolves.
-- Roll Ball remains a native button with `aria-disabled=true` and JavaScript guards while rolling or complete.
-- New Game can reset during animation, cancel the roll timer and animation class, and restore ready state immediately.
-- Range, Roll Ball, New Game, status live region, scorecard, score symbols, and frame/rack reset behavior remain intact.
-- Local seed/pinfall approximation is retained; no new physics or network dependency is introduced.
+- Keep two player records: each owns ten `{ rolls }` frames, flattened rolls for bonuses, frame/roll position, standing pin IDs and deterministic random seed. Start both empty with full racks. Global state owns active player, aim (50), game phase (`ready`, `rolling`, `impact`, `complete`, or graphics error), and an animation/reset generation token. Scores are derived, not shared or fabricated.
+- Player 1 starts frame 1. Each frame remains with the active player until strike or second roll in frames 1-9, or all entitled tenth-frame rolls are done. Player 2 then bowls the same numbered frame; after Player 2 completes it, Player 1 starts the next frame. Switching players supplies the next player's correct full rack. Player 1's tenth completion hands off to Player 2; only both complete ends the game. Keep player histories and bonus cursors independent.
+- Within a frame remove only knocked standing IDs. In frame 10, reset after a first strike for roll 2; after a strike on that fresh rack reset for roll 3, otherwise retain its remainder. A spare on the first two rolls resets for its one bonus. An open tenth ends after two; a strike or spare ends after its third. Clamp/reject invalid pinfall before recording, never let a stale callback credit a different player, and derive X, /, zero, pending and frame/total scores per player using that player's rolls only.
+- While ready, a lane pointerdown starts one tracked pointer drag; in-lane horizontal moves update Aim 0-100 and the projected target without changing game data. Ignore extra pointers. Release inside or outside uses the last valid in-lane aim and starts one shared roll path; cancellation or lost capture cancels without a roll. Use pointer capture plus window-level fallback; process only the tracked ID, clear it before release handling, and use lane `touch-action` to support touch. Do not add a lane tab stop.
+- Range and Roll Ball remain native keyboard/touch alternatives; update the aim output and target together. Capture aim, player, standing IDs and generation at roll start. Lock all aim and roll inputs through travel and impact. `aria-disabled` retains focus: guard button events and prevent/revert range changes while unavailable, including keyboard changes. Report `Rolling…`; activate by mouse release or button exactly once. Draw the ball visibly traveling and rotating toward the aim before resolving the result. Respect reduced motion with a shorter but still observable roll, not an instant invisible state change.
+- Restart at any point increments the generation, cancels requestAnimationFrame/timers and pointer capture, then recreates both players, default aim, rack, labels and scorecards. Check the generation and phase before every scheduled resolution/handoff so no pending animation can mutate reset state. New Game cannot clear a genuine graphics error or imply recovery.
+- Obtain the 2D context and draw the first frame before enabling gameplay. If canvas/context initialization or required rendering fails, including a lost context, stop/cancel active work, show the specified accessible error, lock aim and roll and record no pending roll. Reload is the recovery route; do not silently substitute a blank scene. Preserve already recorded history if failure occurs mid-game; never resolve the interrupted roll.
 
 ## Accessibility and responsive constraints
 
-- Tab order remains wordmark, Aim range, Roll Ball, New Game. The lane is not a tab stop.
-- Lane remains `role="img"`; its label continues to report standing pins and game state and gains no pointer-only instructions.
-- Pointer support has discoverability in the visible HOW TO PLAY text. Keyboard users can still aim with arrows and roll with Enter/Space.
-- `aria-disabled=true` on unavailable Roll Ball remains; native button focus is not removed while it is unavailable.
-- Pointer interaction must not steal focus or add a custom key handler.
-- Status updates remain `role="status"` and `aria-live="polite"`.
-- Mobile scorecard remains two rows of five; no horizontal page scrolling is introduced.
-- Lane and controls use at least the existing 44px targets and fit within the 280px/360px/390px and desktop layouts.
+Use `role="img"` on the lane container with a dynamic description naming the active player, standing pins and ready/rolling state; make canvas decorative within that description. Keep a visible lane instruction even when mobile notes are hidden. Expose active player, frame and roll as text, and use the existing polite live status for actual result, handoff, final winner/tie and graphics failure. Label both scorecards by player, list frames in order, and expose strike, spare, zero and pending scores as understandable text rather than symbols alone. Empty roll slots stay empty; an unresolved frame score is pending, not zero.
+
+Tab order remains wordmark, Aim, Roll Ball, New Game. Native range arrows and button Enter/Space work; do not shift focus on roll, handoff or keyboard reset. Indicate unavailable controls to assistive technology while retaining focus and guarding their behavior. The error remains readable and announced. At desktop use the existing game/notes columns; at 760px and below stack them and wrap each ten-frame card into two rows of five. At common mobile portrait widths and small viewports, scene, controls and both scorecards remain reachable by vertical scrolling without horizontal page scrolling; keep pins and ball legible and visible. Preserve reduced-motion and visible-focus support.
 
 ## Sample data and verification seams
 
-Reuse existing pure scoring functions and manual sequences:
+Use fresh player records and the existing scoring helpers or a pure transition seam with explicit valid pinfall inputs in browser tests; do not ship a user-facing debug control. Check individual frame scores, marks, totals, rack and active player, not just final totals:
 
-- Perfect game: 12 strikes -> frame totals 30 and final score 300.
-- All gutter: 20 zeroes -> ten zero frame totals and final score 0.
-- Mixed example: `10,7,3,9,0,10,0,8,8,2,0,6,10,10,10,8,1` -> final score 167.
+- Player 1 perfect: 12 strikes = 300; 10th has three rolls. Interleave Player 2 gutter frames so Player 1 bonuses resolve only on Player 1 rolls.
+- Player 2 all gutter: 20 zeroes = 0, ten completed frames. Player 1's score and pending bonuses must not change on these rolls.
+- Mixed single-player roll sequence, interleaved with another player's valid frames: `10, 7, 3, 9, 0, 10, 0, 8, 8, 2, 0, 6, 10, 10, 10, 8, 1` = 167. Check the strike and spare stay pending until that player's next required roll(s).
+- Tenth racks: `X, X, X` has a fresh rack before each bonus; `X, 7, 3` retains three pins before roll 3; `7, 3, X` resets for its bonus; `7, 2` ends after two. Test Player 1's complete bonus sequence before Player 2's tenth starts and compare both final totals for each winner and a tie.
 
-Pointer verification can use real browser mouse/touch events or browser automation:
+## Verification plan for Tester
 
-- Dispatch pointerdown/mouse movement within `#lane`, inspect state via the existing DOM, and confirm the target and Aim output move while score/pins/frame do not change.
-- Dispatch pointerup inside or outside the lane and confirm exactly one roll starts.
-- Press and drag a second pointer or release repeatedly during the 780ms timer and confirm no second roll record.
-- Dispatch pointerdown after completion and confirm no roll or pin/state mutation.
-- Reset mid-drag or mid-animation and confirm pointer state, timer, ball, aim, pins, frame, and status reset.
-
-No debug-only state or test-only API is required.
-
-## Verification plan
-
-Tester should verify at minimum:
-
-1. **Desktop lane dimensions - BBG-032:** At 1280px and another width >=761px, computed lane `.lane` height is exactly 420px. Confirm pins, target, and ball remain inside its bounds and the desktop two-column layout has no overflow.
-2. **Mobile lane dimensions - BBG-033:** At 390px, computed lane height is exactly 330px; at 360px and 280px, exactly 300px. Confirm controls and two-row scorecard remain visible without horizontal scrolling.
-3. **Mouse drag - BBG-029:** Press-drag horizontally updates target and Aim continuously but not pins, frame, roll, score, or roll button. Vertical movement does not change aim. Range remains synchronized.
-4. **Mouse release - BBG-030:** Release starts one roll at the final valid aim. Release outside the lane uses the last valid lane aim. Repeated release/additional pointerdown cannot add a second roll during resolution or after completion.
-5. **Pointer lock/reset - BBG-027, 019:** Pointer press during rolling or final state is ignored. Restart mid-drag/mid-roll cancels timer and pointer state and restores 50%/ready/ten pins.
-6. **Existing controls - BBG-031:** Range arrows, Enter/Space, and native button behavior preserve the existing aim-and-roll experience and 780ms lock.
-7. **Accessibility/layout - BBG-001 through 022:** Lane label, status, focus order, reduced motion, and narrow layout remain usable.
-8. **Regression scoring - BBG-006 through 018, 024 through 026:** Execute perfect, gutter, and mixed sequences through pure functions and/or UI; verify 300, 0, and 167 and standard tenth-frame behavior.
-9. **Static delivery - BBG-023:** Open through the static preview and confirm only relative `index.html`, CSS, and JS load, with no build or external dependency.
-10. **Repository result:** Verify `index.html`, `styles.css`, and `game.js` are updated and Markdown/hidden session files are excluded from Pages publication.
-
-## Tradeoffs and blockers
-
-- Horizontal press-drag-release is an additive pointer interaction, not a replacement for keyboard/touch alternatives.
-- No gesture force or drag-speed model is introduced. Only horizontal position controls aim.
-- Pointer movement outside the lane retains the last valid lane aim; it does not throw at an extrapolated position on release.
-- A deterministic physics model is intentionally not added; the existing bounded pseudo-random pinfall remains.
-- The source issue URL is unknown but is not a blocker.
-- No remaining requirement is unsafe for a static prototype. No backend or external dependency is required or recommended.
+1. **Static and graphics (BBG-023, 034, 040):** Open `index.html` directly and via local static preview, with network disabled/requests inspected. Confirm no external requests or build and a bowler-height, shaded perspective lane, dimensional ball and ten triangular pins. Force context creation failure and context loss; verify the accessible error remains after New Game, input is unavailable and no interrupted roll is recorded.
+2. **Aim, animation, pinfall (BBG-001-006, 020, 029-031, 035):** On desktop drag left/right with mouse and observe synchronized target/range without game mutation. Release and watch one rotating ball travel in depth before impact; compare the aim direction, recorded count and exact visible standing pins. Exercise gutter and a non-strike followed by a second roll at only remaining pins. Repeat via touch, range arrows and keyboard Roll Ball.
+3. **Input races/reset (BBG-019, 027-030, 039):** Release outside the lane at last valid aim; cancel a pointer; send additional pointers, repeated button/release actions during travel/impact and after completion. Reset during drag, travel and impact, then wait beyond all animation deadlines; assert no late roll, stale aim, changed score or turn. Check focus remains on the keyboard-activated control and unavailable range cannot change.
+4. **Turns and scoring (BBG-007-018, 021, 024-026, 028, 036-038):** Run the sample sequences and tenth rack cases above through deterministic pure transition/scoring tests plus a representative browser flow. Check strike, spare, open, zero, pending and resolved per-frame values, independent bonus resolution and totals, complete-frame alternation, fresh racks and final winner/tie. Verify no ordinary roll after both finish and restart returns two empty scorecards.
+5. **Responsive and accessibility (BBG-022, 031, 034, 040):** At desktop and mobile portrait including 280px, 360px and 390px, check scene and all controls/cards remain visible or vertically reachable without horizontal page scrolling. Inspect keyboard order, focus, text contrast, accessible lane/player/roll/score descriptions, polite status and failure announcement, touch input and reduced-motion behavior.
+6. **Regression and publication:** Run the smallest existing relevant test suite and Pages publication checks available in the checkout, then verify both direct-file and preview paths in a browser. Record exact commands, browser/device evidence, unrun checks and issue #49 verdict in `verification.md`; prior passes do not cover this update.
