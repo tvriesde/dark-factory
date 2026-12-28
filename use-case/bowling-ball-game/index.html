@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#e9eadb">
   <title>Bowling — Pocket Arcade</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
   <script src="game.js" defer></script>
 </head>
 <body>
@@ -22,7 +23,8 @@
             <p class="eyebrow">A little bit of bowling</p>
             <h1 id="game-title">Bowling<span class="heading-dot">.</span></h1>
           </div>
-          <div class="frame-card" aria-label="Current frame and roll">
+          <div class="frame-card" aria-label="Current player, frame and roll">
+            <span id="player-label">PLAYER 1</span>
             <span id="frame-label">FRAME 1</span>
             <strong id="roll-label">ROLL 1</strong>
           </div>
@@ -33,25 +35,14 @@
             <span>THE LANES</span>
             <span aria-hidden="true">● ● ●</span>
           </div>
-          <div id="lane" class="lane" role="img" aria-label="Bowling lane, 10 pins standing, ball ready">
-            <div class="lane-lines" aria-hidden="true"></div>
-            <div id="target" class="target" aria-hidden="true"></div>
-            <div id="pins" class="pins" aria-label="Ten standing pins">
-              <div class="pin-row pin-row-back">
-                <span class="pin" data-pin="1" aria-hidden="true">1</span><span class="pin" data-pin="2" aria-hidden="true">2</span><span class="pin" data-pin="3" aria-hidden="true">3</span><span class="pin" data-pin="4" aria-hidden="true">4</span>
-              </div>
-              <div class="pin-row pin-row-middle">
-                <span class="pin" data-pin="5" aria-hidden="true">5</span><span class="pin" data-pin="6" aria-hidden="true">6</span><span class="pin" data-pin="7" aria-hidden="true">7</span>
-              </div>
-              <div class="pin-row pin-row-front">
-                <span class="pin" data-pin="8" aria-hidden="true">8</span><span class="pin" data-pin="9" aria-hidden="true">9</span><span class="pin" data-pin="10" aria-hidden="true">10</span>
-              </div>
-            </div>
-            <div id="ball" class="ball" aria-hidden="true"><span></span></div>
+          <div id="lane" class="lane" role="img" aria-label="Bowling lane, Player 1, 10 pins standing, ball ready">
+            <canvas id="scene" aria-hidden="true"></canvas>
           </div>
+          <p id="graphics-error" class="graphics-error" role="alert" hidden>The 3D game could not start. Check your browser's graphics support and reload the page.</p>
         </div>
 
         <div class="game-controls">
+          <p class="drag-instruction">Drag across the lane to aim, then release to roll.</p>
           <div class="aim-control">
             <div class="control-heading">
               <label for="aim">Aim</label>
@@ -63,12 +54,16 @@
             <button id="roll-button" class="button button-primary" type="button">Roll Ball <span aria-hidden="true">↗</span></button>
             <button id="reset-button" class="button button-secondary" type="button">New Game</button>
           </div>
-          <p id="game-status" class="game-status" role="status" aria-live="polite">Ready. Frame 1, Roll 1.</p>
+          <p id="game-status" class="game-status" role="status" aria-live="polite">Ready. Player 1, Frame 1, Roll 1.</p>
         </div>
 
-        <section class="scorecard-section" aria-labelledby="scorecard-title">
-          <h2 id="scorecard-title">SCORECARD</h2>
-          <div id="scorecard" class="scorecard" role="group" aria-label="Bowling scorecard, frames 1 through 10"></div>
+        <section class="scorecard-section" aria-labelledby="scorecard-title-1">
+          <div class="scorecard-heading"><h2 id="scorecard-title-1">Player 1 Scorecard</h2><strong id="total-1">Total: —</strong></div>
+          <div id="scorecard-1" class="scorecard" role="group" aria-labelledby="scorecard-title-1"></div>
+        </section>
+        <section class="scorecard-section" aria-labelledby="scorecard-title-2">
+          <div class="scorecard-heading"><h2 id="scorecard-title-2">Player 2 Scorecard</h2><strong id="total-2">Total: —</strong></div>
+          <div id="scorecard-2" class="scorecard" role="group" aria-labelledby="scorecard-title-2"></div>
         </section>
       </div>
 
@@ -90,7 +85,7 @@
         </div>
         <div class="current-box">
           <h3>CURRENT</h3>
-          <p id="current-frame">Frame 1 / Roll 1</p>
+          <p id="current-frame">Player 1 / Frame 1 / Roll 1</p>
           <p id="pins-standing">Pins standing: 10</p>
           <p>Current score: <strong id="current-score">—</strong></p>
         </div>

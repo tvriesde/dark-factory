@@ -1,43 +1,46 @@
 # Bowling Ball Game Scope
 
-## Product outcome
-Let a one-player browser user aim and throw a bowling ball naturally with mouse or touch dragging while completing the standard 10-pin game on a taller, responsive lane. Preserve the existing range and button controls for keyboard and touch users.
+- **Source issue:** https://github.com/tvriesde/dark-factory/issues/49
+- **Use case:** `use-case/bowling-ball-game/` (update)
+
+## User outcome
+
+Two people sharing a browser can take turns bowling a complete ten-pin game, throwing with a mouse and watching a ball roll toward pins in a realistic-looking alley viewed from the bowler's position. Each player can follow their own score and see the final result.
 
 ## Smallest valuable scope
-Update the existing static bowling game to add press-drag-release lane aiming and throwing, increase the lane play area to 420px on desktop and 330px/300px on mobile, and preserve complete 10-pin bowling behavior and the existing Aim, Roll Ball, and New Game controls.
+
+Replace the existing flat lane with the ready design's recognizable 3D alley, perspective, dimensional ball and pins, lighting and visible rolling motion. Keep mouse/touch drag-to-aim and release-to-throw, plus the Aim range and Roll Ball keyboard/touch alternatives. Support two same-device players alternating complete frames, independent standard scoring and tenth-frame bonuses, final scores and winner/tie, and immediate New Game reset. Keep the responsive, accessible, static and offline operation and show an accessible error if required graphics cannot initialize.
 
 ## Must-have criterion IDs
-- BBG-029 through BBG-033
-- BBG-001 through BBG-028 remain in scope because existing behavior must be preserved.
+
+- **BBG-001 through BBG-031:** preserved gameplay, scoring, responsive operation and controls, interpreted per player as specified in `requirements.md`.
+- **BBG-034 through BBG-040:** 3D scene and roll, two-player turn and state independence, final result, cancellation/reset and graphics failure.
+- **BBG-032 and BBG-033:** superseded for this issue; the former fixed 2D lane heights do not apply. Responsive visibility and no horizontal page scrolling remain required under BBG-022.
 
 ## Exclusions
-- Speed or force-based throwing and any drag-threshold model.
-- Realistic ball weight, spin, lane oil, or professional pin trajectories.
-- A mouse-only interaction replacement for existing controls.
-- Multiplayer, accounts, leaderboards, persistence, matchmaking, backend, APIs, analytics, network play, or external assets.
-- Audio, additional settings, visual identity changes, and source issue-link maintenance.
+
+- Network play, matchmaking, accounts, customization, leaderboards, persistence, backend services and real user data.
+- Professional ball physics, spin, lane oil, exact pin trajectories, gesture strength, audio or a particular framework or visual theme.
+- Build steps, external runtime assets or services, analytics and credentials.
 
 ## Tradeoffs
-- Use press-drag-release with horizontal aim only; no gesture strength or launch-force model.
-- Pointer and touch use the lane, while the existing Aim range and Roll Ball remain keyboard and touch alternatives.
-- Taller lane heights take precedence over an incremental design change; desktop lane height becomes 420px, 330px at mobile widths above 360px, and 300px at 360px and below.
-- Preserve existing Pocket Arcade layout, controls, scorecard, 780ms roll-lock behavior, and standard 10-pin rules.
-- Treat the missing source issue URL as an intake reference gap, not a blocker for implementation.
 
-## Source issue
-Not provided. The request is recorded in `.factory/2aa5c8c71880/brief.md` and `use-case/bowling-ball-game/sessions/issue-update.jsonl`.
+- Alternate complete frames, including tenth-frame bonus rolls; two players share one device rather than playing online. Both complete frame 10 before the result.
+- Horizontal aim is sufficient; do not add force controls. Preserve accessible range, button and touch input alongside the mouse gesture.
+- Require the design's legible perspective, dimensional objects and shading rather than photorealism or professional simulation. Any permitted rendering approach and assets must work locally without a build or network dependency.
+- Use the documented responsive wireframes, not the superseded fixed 2D lane heights. A graphics failure must be explicit and prevent rolls, not silently fall back to a falsely playable state.
 
 ## Scope decision
+
 **ready**
 
-Rationale: The brief, requirements, and design agree on the update's interaction and measurable lane heights. BBG-029 through BBG-033 define the mouse/touch behavior and responsive dimensions, while BBG-001 through BBG-028 protect existing gameplay. No material maintainer choice or Figma gate remains unresolved.
-
-## Material decision needed
-None. Mouse/touch press-drag-release behavior and lane heights are settled for implementation. No visual or physics embellishments are required.
+The issue-specific brief, requirements and ready design align on the smallest outcome and its measurable criteria. Design uses annotated wireframes; neither optional maintainer approval nor verified Figma was requested. Normal architecture, implementation and tester reviews remain required. No material maintainer decision is needed; rendering technology and visual details within these constraints are for architecture and implementation.
 
 ## Delivery review
-**ship**
 
-Rationale: The changed implementation files (`index.html`, `styles.css`, and `game.js`) match the agreed scope: pointer drag-to-aim and release-to-throw, the exact 420px/330px/300px lane heights, and retention of existing controls and 10-pin behavior. The design is marked ready, with its interaction and responsive layouts documented; no Figma gate remains. `verification.md` reports pass with evidence for BBG-029 through BBG-033, preserved behavior, responsive dimensions, keyboard controls, reset, scoring functions, and static operation. The factory confirms that the Tester pass covers these exact implementation files.
+**ship** - issue #49 verification passes for the implementation confirmed by the factory.
 
-Follow-up: No blocking risk identified. The static preview emitted a non-impacting `/favicon.ico` 404, and full perfect/gutter/mixed sequences were checked through scoring functions rather than full UI runs; these do not contradict the passing evidence or agreed must-haves.
+- Reviewed the implementation files reported changed: `index.html`, `styles.css`, `game.js` and new local `renderer.js`. They implement the agreed perspective alley, mouse/touch and keyboard controls, two independent players, scoring, restart and explicit graphics failure without a runtime network dependency or build. The separate renderer is permitted by architecture; no scope expansion identified.
+- `verification.md` records an issue-specific pass covering BBG-001-031 and BBG-034-040. Core-flow evidence includes a real mouse throw and visible animation, frame handoffs and independent scoring, complete browser games with final scores and winner/tie, reset during animation, graphics failure, responsive layouts and local static-preview loading. BBG-032-033 remain superseded, not waived. The factory confirms that the pass covers the current implementation files.
+- Design remains ready with annotated wireframes; neither human review nor verified Figma was requested. No material decision is outstanding.
+- Remaining limitations: direct `file://` loading, a physical touch device and a screen reader were unavailable; static preview, touch emulation and accessibility inspection passed. Reset during a drag or impact is not separately evidenced in the test report, although the implementation clears pending pointer and animation state. Follow up with those checks when suitable devices or a local browser are available; report any regression. This review environment cannot run commands or independently inspect the Git changed-file list, so it relies on the developer handoff and factory file coverage confirmation.
