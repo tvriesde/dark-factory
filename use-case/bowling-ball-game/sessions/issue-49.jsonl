@@ -2,3 +2,5 @@
 {"agent":"business-analyst","type":"handoff","to":"ux","text":"Updated requirements.md: ready for 3D local two-player bowling, preserved existing criterion IDs, superseded 2D lane dimensions, and added turn, rendering and error criteria."}
 {"agent":"ux","type":"summary","text":"Updated design.md with responsive 3D bowling wireframes, local two-player interactions, accessibility and state guidance for issue 49."}
 {"agent":"ux","type":"reply","to":"triage","text":"Outcome: design ready with wireframe fallback; no human review or verified Figma requested. Browser and offline checks remain for verification."}
+{"agent":"product-manager","type":"summary","text":"Scope ready for issue 49; delivery on hold pending implementation and issue-specific passing verification. See scope.md."}
+{"agent":"product-manager","type":"reply","to":"triage","text":"Scope ready: use-case/bowling-ball-game/scope.md. Delivery hold pending implementation, current core-flow evidence and verification; architecture is next."}
