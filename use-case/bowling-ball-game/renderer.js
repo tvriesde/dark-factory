@@ -8,6 +8,15 @@
     }
   }
 
+  function ballPath(aim) {
+    const x = (Math.max(0, Math.min(100, aim)) - 50) / 50 * 1.8;
+    return { start: { x: 0, z: 1.4 }, end: { x, z: 19.2 } };
+  }
+  function ballPosition(aim, progress) {
+    const path = ballPath(aim);
+    return { x: path.start.x + (path.end.x - path.start.x) * progress, z: path.start.z + (path.end.z - path.start.z) * progress };
+  }
+
   function createRenderer(canvas) {
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas 2D is unavailable");
@@ -39,9 +48,12 @@
       ctx.beginPath(); ctx.ellipse(p[0], p[1], Math.abs(edge[0] - p[0]), Math.max(1, Math.abs(edge[0] - p[0]) * 0.24), 0, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(21, 28, 22, .25)"; ctx.fill();
     }
-    function pinMesh(pin) {
+    function pinMesh(pin, fall) {
       const profile = [[0, 0.12], [0.07, 0.22], [0.24, 0.24], [0.42, 0.18], [0.58, 0.105], [0.72, 0.10], [0.82, 0.15], [0.93, 0.13], [1.01, 0.05], [1.02, 0]];
       shadow(pin.x, pin.z, 0.27);
+      const angle = (fall ? fall.progress : 0) * Math.PI / 2;
+      const directionX = fall ? fall.directionX : 0, directionZ = fall ? fall.directionZ : 0;
+      const transform = (x, y, z) => [pin.x + x + directionX * y * Math.sin(angle), y * Math.cos(angle), pin.z + z + directionZ * y * Math.sin(angle)];
       const segments = 12;
       for (let j = 0; j < segments; j += 1) {
         const a = Math.PI + j * Math.PI / segments, b = Math.PI + (j + 1) * Math.PI / segments;
@@ -50,13 +62,13 @@
           const [y1, r1] = profile[i], [y2, r2] = profile[i + 1];
           const red = i === 4 || i === 5;
           const color = red ? `rgb(${Math.round(light * 0.72)},${Math.round(light * 0.23)},${Math.round(light * 0.18)})` : `rgb(${light},${light},${Math.round(light * 0.92)})`;
-          polygon([[pin.x + Math.cos(a) * r1, y1, pin.z + Math.sin(a) * r1], [pin.x + Math.cos(b) * r1, y1, pin.z + Math.sin(b) * r1], [pin.x + Math.cos(b) * r2, y2, pin.z + Math.sin(b) * r2], [pin.x + Math.cos(a) * r2, y2, pin.z + Math.sin(a) * r2]], color);
+          polygon([transform(Math.cos(a) * r1, y1, Math.sin(a) * r1), transform(Math.cos(b) * r1, y1, Math.sin(b) * r1), transform(Math.cos(b) * r2, y2, Math.sin(b) * r2), transform(Math.cos(a) * r2, y2, Math.sin(a) * r2)], color);
         }
       }
     }
     function ballMesh(x, z, rotation) {
-      const radius = 0.38, centerY = radius;
-      shadow(x, z, 0.46);
+      const radius = 0.2, centerY = radius;
+      shadow(x, z, 0.3);
       // Rotating latitude and longitude bands make the ball's forward roll visible.
       const bands = 12, segments = 20;
       const point = (lat, lon) => {
@@ -102,18 +114,20 @@
       for (let z = 2; z < 17; z += 3) line([[-2.1, 0.035, z], [2.1, 0.035, z]], "rgba(90,65,41,.14)");
       line([[-2.1, 0.04, 0], [-2.1, 0.04, 21]], "#8a6e4f", 2);
       line([[2.1, 0.04, 0], [2.1, 0.04, 21]], "#8a6e4f", 2);
-      const targetX = (scene.aim - 50) / 50 * 2.25;
+      const path = ballPath(scene.aim);
       if (scene.progress === null) {
-        line([[0, 0.05, 2], [targetX, 0.05, 16]], "rgba(37,76,53,.75)", 2);
-        polygon([[targetX, 0.06, 16.3], [targetX - 0.18, 0.06, 15.6], [targetX + 0.18, 0.06, 15.6]], "#385b42");
+        line([[path.start.x, 0.05, path.start.z], [path.end.x, 0.05, path.end.z]], "rgba(37,76,53,.75)", 2);
+        polygon([[path.end.x, 0.06, path.end.z + 0.3], [path.end.x - 0.18, 0.06, path.end.z - 0.4], [path.end.x + 0.18, 0.06, path.end.z - 0.4]], "#385b42");
       }
-      pins.slice().sort((a, b) => b.z - a.z).filter(pin => scene.standingPins.includes(pin.id)).forEach(pinMesh);
+      const falling = new Map((scene.fallingPins || []).map(pin => [pin.id, pin]));
+      pins.slice().sort((a, b) => b.z - a.z).filter(pin => scene.standingPins.includes(pin.id)).forEach(pin => pinMesh(pin, falling.get(pin.id)));
       if (scene.progress === null || scene.progress < 1) {
         const t = scene.progress === null ? 0 : scene.progress;
-        ballMesh(targetX * t, 0.8 + t * 16.2, t * 16);
+        const position = ballPosition(scene.aim, t);
+        ballMesh(position.x, position.z, t * 22);
       }
     }
     return { draw };
   }
-  window.BowlingRenderer = Object.freeze({ createRenderer, pins });
+  window.BowlingRenderer = Object.freeze({ createRenderer, pins, ballPath, ballPosition });
 })();
