@@ -80,7 +80,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: var(--green); }
   .side-notes { border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
   .game-heading { min-height: 70px; }
   h1 { font-size: 50px; }
-  .lane { height: clamp(250px, 85vw, 440px); }
+  .lane { height: clamp(340px, 110vw, 500px); }
   .action-row { grid-template-columns: 1fr; }
   .scorecard { grid-template-columns: repeat(5, 1fr); }
   .frame:nth-child(5) { border-right: 0; }

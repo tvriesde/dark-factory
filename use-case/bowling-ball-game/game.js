@@ -46,7 +46,7 @@
         if (known.has(id)) continue;
         const candidate = pins[id - 1], along = candidate.z - pin.z;
         if (along <= 0.08 || along > 1.2 || Math.abs(candidate.x - pin.x) > 0.42) continue;
-        const event = { id, time: impact.time, chainDepth: impact.chainDepth + 1, source: "pin", directionX: 0, directionZ: 1 };
+        const event = { id, time: impact.time, chainDepth: impact.chainDepth + 1, source: "pin", sourceId: impact.id, directionX: 0, directionZ: 1 };
         known.add(id); events.push(event); queue.push(event);
       }
       queue.sort((a, b) => a.time - b.time || a.chainDepth - b.chainDepth);
