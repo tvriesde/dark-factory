@@ -36,4 +36,8 @@ Rationale: The brief, requirements, and design agree on the update's interaction
 None. Mouse/touch press-drag-release behavior and lane heights are settled for implementation. No visual or physics embellishments are required.
 
 ## Delivery review
-**Not applicable at scope review.** Delivery will be decided only after implementation and a passing verification report show the updated files meet BBG-029 through BBG-033 and preserve BBG-001 through BBG-028.
+**ship**
+
+Rationale: The changed implementation files (`index.html`, `styles.css`, and `game.js`) match the agreed scope: pointer drag-to-aim and release-to-throw, the exact 420px/330px/300px lane heights, and retention of existing controls and 10-pin behavior. The design is marked ready, with its interaction and responsive layouts documented; no Figma gate remains. `verification.md` reports pass with evidence for BBG-029 through BBG-033, preserved behavior, responsive dimensions, keyboard controls, reset, scoring functions, and static operation. The factory confirms that the Tester pass covers these exact implementation files.
+
+Follow-up: No blocking risk identified. The static preview emitted a non-impacting `/favicon.ico` 404, and full perfect/gutter/mixed sequences were checked through scoring functions rather than full UI runs; these do not contradict the passing evidence or agreed must-haves.
