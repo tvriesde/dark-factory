@@ -1,0 +1,2 @@
+{"agent":"business-analyst","type":"start","text":"Reviewed the issue 49 brief and existing bowling game behavior and criteria."}
+{"agent":"business-analyst","type":"handoff","to":"ux","text":"Updated requirements.md: ready for 3D local two-player bowling, preserved existing criterion IDs, superseded 2D lane dimensions, and added turn, rendering and error criteria."}
