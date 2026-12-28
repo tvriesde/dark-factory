@@ -2,3 +2,5 @@
 "}
 {"agent":"triage","type":"handoff","text":"Updated existing bowling-ball-game case. Mouse throw and taller lane requested; no open matching PR found; source issue link unavailable.
 ","to":"business-analyst"}
+{"agent":"business-analyst","type":"handoff","text":"Wrote requirements.md with mouse press-drag-release, exact taller lane heights, preserved controls and BBG-001 through BBG-028 behavior, plus criteria BBG-029 through BBG-033.
+","to":"ux"}
