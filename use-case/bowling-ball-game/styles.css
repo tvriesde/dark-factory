@@ -29,7 +29,8 @@ h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(46px, 7vw, 74px); 
 .frame-card strong { font-size: 17px; margin-top: 3px; }
 .lane-frame { border: 10px solid #4e5a4b; background: #4e5a4b; border-radius: 8px; overflow: hidden; }
 .lane-topline { height: 28px; display: flex; justify-content: space-between; align-items: center; color: #edf1d9; font-size: 9px; letter-spacing: 2px; }
-.lane { position: relative; height: 360px; overflow: hidden; background: linear-gradient(90deg, #bec29d 0, #e6e2bd 20%, #f1ecc8 50%, #e6e2bd 80%, #bec29d 100%); border-radius: 3px; }
+.lane { position: relative; height: 420px; overflow: hidden; touch-action: none; cursor: grab; background: linear-gradient(90deg, #bec29d 0, #e6e2bd 20%, #f1ecc8 50%, #e6e2bd 80%, #bec29d 100%); border-radius: 3px; }
+.lane.dragging { cursor: grabbing; }
 .lane-lines { position: absolute; inset: 0 10%; background: repeating-linear-gradient(90deg, transparent 0 35px, rgba(72,83,65,.16) 36px 37px); }
 .lane-lines::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(50,61,47,.2), transparent 12%, transparent 88%, rgba(50,61,47,.2)); }
 .target { position: absolute; z-index: 4; bottom: 74px; left: 50%; width: 3px; height: 200px; background: linear-gradient(to bottom, transparent 0 18%, rgba(46,75,56,.7) 18% 100%); transform: translateX(-50%); }
@@ -44,7 +45,7 @@ h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(46px, 7vw, 74px); 
 .ball { position: absolute; z-index: 6; bottom: 18px; left: 50%; width: 48px; height: 48px; border: 3px solid #28332a; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #eef0dd 0 7%, transparent 8%), radial-gradient(circle at 65% 55%, #687a66 0 7%, transparent 8%), #39483b; transform: translateX(-50%); box-shadow: 0 8px 8px rgba(46,75,56,.25); }
 .ball span { position: absolute; width: 7px; height: 7px; left: 11px; top: 12px; border-radius: 50%; background: #24302a; }
 .ball.rolling { animation: ball-roll .72s cubic-bezier(.3,.1,.7,.9) both; }
-@keyframes ball-roll { 0% { bottom: 18px; left: var(--start-x); transform: translateX(-50%) rotate(0deg) scale(1); } 100% { bottom: 270px; left: var(--target-x); transform: translateX(-50%) rotate(540deg) scale(.66); } }
+@keyframes ball-roll { 0% { bottom: 18px; left: var(--start-x); transform: translateX(-50%) rotate(0deg) scale(1); } 100% { bottom: calc(100% - 66px); left: var(--target-x); transform: translateX(-50%) rotate(540deg) scale(.66); } }
 .game-controls { padding: 18px 0 8px; }
 .control-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
 .control-heading label, .control-heading output { font-size: 12px; font-weight: 800; }
@@ -88,7 +89,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: var(--green); }
   .side-notes { border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
   .game-heading { min-height: 70px; }
   h1 { font-size: 50px; }
-  .lane { height: 300px; }
+  .lane { height: 330px; }
   .pins { width: 210px; top: 28px; }
   .pin { width: 32px; height: 43px; }
   .pin-row { gap: 10px; }
@@ -106,7 +107,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: var(--green); }
   .edition { letter-spacing: 1px; }
   h1 { font-size: 42px; }
   .lane-frame { border-width: 6px; }
-  .lane { height: 270px; }
+  .lane { height: 300px; }
   .pins { width: 190px; }
   .pin { width: 28px; height: 38px; }
   .frame-card { width: 80px; }

@@ -1,45 +1,43 @@
 # Bowling Ball Game Scope
 
 ## Product outcome
-Allow a one-player browser user to complete a standard 10-pin bowling game on a responsive, self-contained HTML/CSS/JavaScript page, with aim control, animated rolls, pin state, accurate frame scoring, restart, and clear final results.
+Let a one-player browser user aim and throw a bowling ball naturally with mouse or touch dragging while completing the standard 10-pin game on a taller, responsive lane. Preserve the existing range and button controls for keyboard and touch users.
 
 ## Smallest valuable scope
-Deliver a static, local game that implements one complete ten-frame game, one horizontal aim control, one roll action, visible pinfall and standing-pin state, frame-by-frame standard scoring, tenth-frame extras, a new-game reset, and responsive desktop/mobile presentation. Audio, accounts, networking, persistence, and realistic physics are excluded.
+Update the existing static bowling game to add press-drag-release lane aiming and throwing, increase the lane play area to 420px on desktop and 330px/300px on mobile, and preserve complete 10-pin bowling behavior and the existing Aim, Roll Ball, and New Game controls.
 
 ## Must-have criterion IDs
-- BBG-001 through BBG-028
+- BBG-029 through BBG-033
+- BBG-001 through BBG-028 remain in scope because existing behavior must be preserved.
 
 ## Exclusions
-- Multiplayer, accounts, leaderboards, matchmaking, persistence, backend, APIs, analytics, or network play.
-- External artwork, assets, or network dependencies.
-- Realistic lane, ball, spin, oil, weight, or professional pin physics.
-- Sound and nonessential settings or progression systems.
-- Source issue-link creation or issue maintenance.
+- Speed or force-based throwing and any drag-threshold model.
+- Realistic ball weight, spin, lane oil, or professional pin trajectories.
+- A mouse-only interaction replacement for existing controls.
+- Multiplayer, accounts, leaderboards, persistence, matchmaking, backend, APIs, analytics, network play, or external assets.
+- Audio, additional settings, visual identity changes, and source issue-link maintenance.
 
 ## Tradeoffs
-- Use a local CSS/JavaScript pinfall approximation rather than realistic physics so the game remains deterministic, static, and maintainable.
-- Use the Pocket Arcade responsive layout and wireframes as the design fallback because no Figma or maintainer visual gate was requested.
-- Adopt standard 10-pin rules; any arcade simplification or themed visual identity is intentionally deferred to a later decision.
-- The aim control affects the visible target and roll resolution; exact physical trajectories are not part of the outcome.
+- Use press-drag-release with horizontal aim only; no gesture strength or launch-force model.
+- Pointer and touch use the lane, while the existing Aim range and Roll Ball remain keyboard and touch alternatives.
+- Taller lane heights take precedence over an incremental design change; desktop lane height becomes 420px, 330px at mobile widths above 360px, and 300px at 360px and below.
+- Preserve existing Pocket Arcade layout, controls, scorecard, 780ms roll-lock behavior, and standard 10-pin rules.
+- Treat the missing source issue URL as an intake reference gap, not a blocker for implementation.
 
 ## Source issue
-Not provided. The source issue link is an intake reference gap, not a blocker to requirements or implementation.
+Not provided. The request is recorded in `.factory/2aa5c8c71880/brief.md` and `use-case/bowling-ball-game/sessions/issue-update.jsonl`.
 
 ## Scope decision
 **ready**
 
-Rationale: The brief, requirements, and design are internally aligned on the static HTML implementation, and no material maintainer decision or review gate is blocking a first complete version. The missing issue URL is recorded but does not change the scope.
+Rationale: The brief, requirements, and design agree on the update's interaction and measurable lane heights. BBG-029 through BBG-033 define the mouse/touch behavior and responsive dimensions, while BBG-001 through BBG-028 protect existing gameplay. No material maintainer choice or Figma gate remains unresolved.
 
 ## Material decision needed
-None to start implementation. A later maintainer decision could add a distinct visual identity, Figma source, audio, or a simplified bowling mode, but these are not required for the smallest valuable scope.
+None. Mouse/touch press-drag-release behavior and lane heights are settled for implementation. No visual or physics embellishments are required.
 
 ## Delivery review
 **ship**
 
-- **Current implementation:** The latest revision changes `game.js` and `styles.css` from the previously reviewed implementation; `index.html` remains unchanged. The full implementation is limited to `index.html`, `styles.css`, and `game.js`, all within the agreed static game scope and exclusions.
-- **Verification:** `use-case/bowling-ball-game/verification.md` reports **pass** for the current implementation (snapshot `3ff4500eecb5`); the factory confirms the Tester covered these exact implementation files. Browser checks retested keyboard focus during the roll lock and after resolution, repeated activation guards, scoring, tenth-frame progression, restart, responsive layout, and static local-resource loading.
-- **Must-haves and core flow:** BBG-001 through BBG-028 are met per the Tester report. Core-flow evidence includes full browser games, all tenth-frame completion paths, and restart; perfect, all-gutter, and mixed exact sequences were also checked using the production scoring functions.
-- **Design:** `design.md` remains `design: ready` with the documented wireframe fallback. No Figma or maintainer design gate was requested or waived.
-- **Remaining risks/follow-ups:** Direct `file://` launch, screen-reader announcement quality, physical touch devices, and publication were not tested. Perfect-game and all-gutter exact sequences were scoring-function checks, not deterministic full UI runs; consider deterministic UI fixtures in later test coverage. These are non-blocking given the passed verification and exercised end-to-end flows.
-- **Intake/deployment follow-up:** No source issue link was provided. The brief records that deployment PR creation previously failed with HTTP 403 due to missing permissions; a maintainer must grant PR creation access before deployment can proceed. This is a deployment prerequisite, not a reason to hold the verified implementation.
-- **Decision:** Ship this exact Tester-verified implementation. Do not expand scope to address the listed follow-ups before delivery.
+Rationale: The changed implementation files (`index.html`, `styles.css`, and `game.js`) match the agreed scope: pointer drag-to-aim and release-to-throw, the exact 420px/330px/300px lane heights, and retention of existing controls and 10-pin behavior. The design is marked ready, with its interaction and responsive layouts documented; no Figma gate remains. `verification.md` reports pass with evidence for BBG-029 through BBG-033, preserved behavior, responsive dimensions, keyboard controls, reset, scoring functions, and static operation. The factory confirms that the Tester pass covers these exact implementation files.
+
+Follow-up: No blocking risk identified. The static preview emitted a non-impacting `/favicon.ico` 404, and full perfect/gutter/mixed sequences were checked through scoring functions rather than full UI runs; these do not contradict the passing evidence or agreed must-haves.

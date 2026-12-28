@@ -91,6 +91,20 @@
 
   let state;
   let rollTimer = null;
+  const pointerDrag = {
+    active: false,
+    pointerId: null,
+    capturedAim: 50
+  };
+
+  function updateAim(value) {
+    const clamped = Math.max(0, Math.min(100, Math.round(value)));
+    state.aim = clamped;
+    pointerDrag.capturedAim = clamped;
+    aim.value = String(clamped);
+    aimValue.textContent = `Aim: ${clamped}%`;
+    target.style.left = `${clamped}%`;
+  }
 
   function makeInitialState() {
     return {
@@ -304,22 +318,60 @@
     }, 780);
   }
 
+  function clearPointerDrag() {
+    if (pointerDrag.pointerId !== null && lane.hasPointerCapture && lane.hasPointerCapture(pointerDrag.pointerId)) {
+      try { lane.releasePointerCapture(pointerDrag.pointerId); } catch (_) {}
+    }
+    pointerDrag.active = false;
+    pointerDrag.pointerId = null;
+    lane.classList.remove("dragging");
+  }
+
   function resetGame() {
     if (rollTimer !== null) window.clearTimeout(rollTimer);
     rollTimer = null;
+    clearPointerDrag();
     state = makeInitialState();
-    aim.value = "50";
-    aimValue.textContent = "Aim: 50%";
-    target.style.left = "50%";
+    pointerDrag.capturedAim = 50;
+    updateAim(50);
     ball.className = "ball";
     setStatus("Ready. Frame 1, Roll 1.");
     render();
   }
 
   aim.addEventListener("input", () => {
-    state.aim = Number(aim.value);
-    aimValue.textContent = `Aim: ${state.aim}%`;
-    target.style.left = `${state.aim}%`;
+    updateAim(Number(aim.value));
+  });
+
+  lane.addEventListener("pointerdown", (event) => {
+    if (state.isRolling || state.isComplete || pointerDrag.active) return;
+    pointerDrag.active = true;
+    pointerDrag.pointerId = event.pointerId;
+    pointerDrag.capturedAim = state.aim;
+    lane.classList.add("dragging");
+    if (lane.setPointerCapture) {
+      try { lane.setPointerCapture(event.pointerId); } catch (_) {}
+    }
+  });
+
+  window.addEventListener("pointermove", (event) => {
+    if (!pointerDrag.active || event.pointerId !== pointerDrag.pointerId) return;
+    const rect = lane.getBoundingClientRect();
+    if (event.clientX >= rect.left && event.clientX <= rect.right) {
+      updateAim(((event.clientX - rect.left) / rect.width) * 100);
+    }
+  });
+
+  window.addEventListener("pointerup", (event) => {
+    if (!pointerDrag.active || event.pointerId !== pointerDrag.pointerId) return;
+    updateAim(pointerDrag.capturedAim);
+    clearPointerDrag();
+    rollBall();
+  });
+
+  window.addEventListener("pointercancel", (event) => {
+    if (!pointerDrag.active || event.pointerId !== pointerDrag.pointerId) return;
+    clearPointerDrag();
   });
 
   rollButton.addEventListener("click", rollBall);

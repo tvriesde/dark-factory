@@ -1,0 +1,7 @@
+{"agent":"triage","type":"start","text":"Started triage for the update to the bowling ball game."}
+{"agent":"triage","type":"handoff","text":"Updated existing bowling-ball-game case. Mouse throw and taller lane requested; no open matching PR found; source issue link unavailable.","to":"business-analyst"}
+{"agent":"business-analyst","type":"handoff","text":"Wrote requirements.md with mouse press-drag-release, exact taller lane heights, preserved controls and BBG-001 through BBG-028 behavior, plus criteria BBG-029 through BBG-033.","to":"ux"}
+{"agent":"ux","type":"handoff","text":"Wrote design.md with desktop and narrow wireframes, mouse press-drag-release behavior, taller lane heights, exact controls and copy, keyboard/focus rules, states, and acceptance coverage.","to":"product-manager"}
+{"agent":"product-manager","type":"handoff","text":"Wrote update-specific scope.md: ready for implementation. Must-haves are BBG-029 through BBG-033 plus preserved BBG-001 through BBG-028; no material maintainer decision or Figma gate remains.","to":"architecture"}
+{"agent":"architecture","type":"handoff","text":"Wrote update architecture for pointer press-drag-release, 420/330/300px lane breakpoints, preserved controls and scoring, verification paths, and static-only constraints.","to":"developer"}
+{"agent":"developer","type":"handoff","text":"Updated index.html, styles.css and game.js for pointer press-drag-release, synchronized Aim, roll guards, 420/330/300px lane heights and mouse instructions.","to":"tester"}

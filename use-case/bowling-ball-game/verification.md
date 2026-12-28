@@ -1,30 +1,47 @@
-# Verification report
+# Verification Report
 
 - **Verdict:** pass
-- **Source issue:** Not provided in brief.
-- **Retest date:** 2026-12-24. Current uncommitted implementation, tested at the factory static preview route `https://df2-web.proudglacier-6c1a412a.switzerlandnorth.azurecontainerapps.io/preview/d8c14a970ebf/e0980016490945f08e808a94bde418f3/use-case/bowling-ball-game/`. The route, CSS and JavaScript returned HTTP 200. This is a new static use case, not an update to an existing game.
-- **Implementation paths and SHA-256 hashes**, fetched from the preview for comparison before delivery:
-  - `use-case/bowling-ball-game/index.html`: `947a56430da723dd1f72a2fa9610f56c1d3390ec1259d124852875be37042a98`
-  - `use-case/bowling-ball-game/styles.css`: `4d5d38ea54d02c910cbc834e756c779f0f2283576e6eeba49ea01acf137cfdf6`
-  - `use-case/bowling-ball-game/game.js`: `f902d86eb96ca59a1bb69714936f580dd6487a31e27a9ac91ac6f3f9b2614d91`
-- **Environment:** Real browser against factory preview; no local server was started because this runtime does not permit one. Browser closed after checks. `use-case/README.md` read from repository main; specifications and implementation read from session artifacts.
+- **Source issue:** Not provided; the request is recorded in `.factory/2aa5c8c71880/brief.md` and `use-case/bowling-ball-game/sessions/issue-update.jsonl`.
+- **Tested implementation snapshot:** Git HEAD `6a6a10fdc11f8ced9217d779e4facf3cc472689e`, working tree clean.
+- **Changed implementation paths and content hashes:**
+  - `use-case/bowling-ball-game/index.html` - SHA-256 `08a963ac81fbb4888d528f3f861f3b7a0c9f610230b6e25c41ae0f13a92e39ca`
+  - `use-case/bowling-ball-game/styles.css` - SHA-256 `86334d6f21aab29de10ca8a354a219e6559643834ee8eec9fb1555266b4b1b28`
+  - `use-case/bowling-ball-game/game.js` - SHA-256 `31278a678165ee2870a00d82bf775aec3b82caa3501d2749b1f4455b8822ed9e`
 
-## Evidence by criterion
+## Evidence
 
-- **BBG-001, 002, 021, 023, 028:** Browser loaded the directory route with a visible lane, ten standing pins, ball, Aim at 50%, Roll Ball, Frame 1/Roll 1, ten empty frame cells, unresolved current score `—`, and ready status. Screenshot showed the desktop lane, controls, scorecard, and notes. Network log showed only the local document/CSS/JS and test fingerprint fetches, all HTTP 200; no external resources. Console contained zero warnings or errors. Manual source inspection confirms relative local CSS/JS and no external assets.
-- **BBG-003:** Browser focused Aim and pressed ArrowRight: value 50 to 51, label `Aim: 51%`, target left 51%; frame and pins remained at their ready state. Tab moved to Roll Ball.
-- **BBG-004, 027 — previous finding retested and resolved:** In a fresh browser, extended only the application's 780ms timer to 5000ms using a browser-only `setTimeout` wrapper; focused Aim, pressed Tab, then Enter. During `Rolling…`, `document.activeElement.id` was `roll-button`, `aria-disabled` was `true`, native `disabled` was false, ball had `rolling`, and the scorecard had no entries. Repeated Enter, Space, and a programmatic click added no roll. After 5.2 seconds focus was still `roll-button`, `aria-disabled` was `false`, the single result was a strike, and the game advanced to Frame 2. At final completion, another Enter left score and marks unchanged; focus remained on Roll Ball, and Tab reached New Game. The button exposes unavailable state through ARIA rather than native disabling, with input guarded in JavaScript.
-- **BBG-005, 006, 007, 008, 009, 020:** Browser-driven complete games at different aim sequences showed bounded pinfall, second rolls from the remaining rack, gutter `–` and zero-pin status, strikes, spares, and open frames. For example, in one game Frame 3 showed `8 /`, fresh rack at Frame 4, and Frame 2 showed `3 4` open; another showed gutter in Frame 6 followed by Roll 2 with all ten pins still standing. Several full traces showed fresh racks on frame advance.
-- **BBG-010–014:** Browser scorecard showed ten labeled frames, separate roll slots and an extra tenth slot only for strike/spare. In an observed mixed game the frame marks were `X | 3 4 | 8 / | X | 8 1 | 5 2 | X | X | X | 7 / X`, frame scores `17,7,20,19,9,7,30,27,20,20`, and total 176. Separately, browser-executed production scoring functions returned null for an unresolved strike and spare, 17 for strike followed by 4,3, and 14 for spare 7,3 followed by 4. These function checks supplement, not replace, the UI flows.
-- **BBG-015–018:** Browser completed games with open tenth (2,1; no extra roll; score 45), spare tenth (7,/ then X; exactly one extra; score 176), and strike tenth (X,X,3; two extra rolls with fresh racks; score 96). Each completed game displayed Game Complete and its final score, and repeated activation did not alter results. Roll timing was shortened to 5ms only for these repeated browser UI runs.
-- **BBG-019, 028:** During an active roll with its timer lengthened to 1200ms, New Game reset aim to 50%, Frame 1/Roll 1, ten pins, empty marks, `—`, ready status, and nonrolling ball; these persisted 1.4 seconds later. After a completed game, keyboard Tab then Space on New Game restored the ready state and retained focus on New Game.
-- **BBG-022:** Browser measurements at desktop 1280px and portrait 390px/280px showed document width equal to viewport width, all ten score frames, and lane and controls present. At 280px, lane was 252px, both action buttons 264px wide and 48px high, and scorecard used five columns. Desktop used two columns; mobile stacked. Screenshot visually inspected at desktop.
-- **BBG-024–026:** Browser-executed production scoring functions calculated perfect game: ten 30s and 300; 20 gutter balls: ten zeroes and 0; specified mixed sequence: `[20,19,9,18,8,10,6,30,28,19]` and 167. These exact sequences were checked at the scoring-function level; complete browser UI games were also exercised as described above, but not deterministic perfect or all-gutter UI games.
-- **Accessibility/motion:** Browser observed native arrow/Tab/Enter/Space behavior, stable focus during rolling and completion, live status (`role=status`, `aria-live=polite`), lane image role and scorecard label. With reduced motion emulated, animation duration was 0.12s and pin transition 0s.
+### BBG-032 and BBG-033 - Lane dimensions
+- Browser: passed at 1280px and 761px with computed lane height `420px`; no horizontal overflow.
+- Browser: passed at 390px with lane height `330px`, at 360px and 280px with lane height `300px`; `scrollWidth` equalled viewport width at each size.
+- Browser: at 390px the scorecard uses five equal columns and remains within the page width.
+
+### BBG-029 - Mouse/touch aiming
+- Browser: pointer drag at 1280px moved Aim from `50` to `25`, synchronized `Aim: 25%` and target left to `25%`.
+- During the drag, Frame remained 1, Roll remained 1, pins remained 10, current score remained unresolved, and Roll Ball remained ready.
+- Pointer cancellation prevented a throw. The implementation also uses lane `touch-action: none` and window pointer tracking for capture/outside releases.
+
+### BBG-030 - Mouse/touch throw and repeat guard
+- Browser: press-drag-release from the lane started one observable roll, changed the button to `Rolling...`, set `aria-disabled="true"`, and resolved before allowing another roll.
+- Repeated `rollButton.click()` calls during rolling produced only the locked state and did not record a second roll.
+- Pointer press/release after completion and repeated pointer actions are guarded by the existing `state.isComplete` and `state.isRolling` checks; reset is available to return the game to ready state.
+
+### BBG-031 - Existing controls
+- Browser: range ArrowRight changed Aim `50` to `51` and Enter on Roll Ball started a roll while preserving focus on `roll-button`.
+- Browser: Roll Ball entered `Rolling...` with `aria-disabled="true"`, then resolved and regained native button behavior.
+- New Game reset mid-roll restored ready state, including Frame 1, Roll 1, Aim 50%, ten standing pins, unresolved score, and normal Roll Ball copy.
+
+### BBG-001 through BBG-028 - Ready and preserved behavior
+- Browser initial state: lane, ball, ten pins, Aim control, Roll Ball, New Game, Frame 1, Roll 1, unresolved scorecard, and ready status all visible.
+- Browser roll lock and pin/scoring updates were observed: one mouse release produced a strike and advanced to Frame 2; repeated activation during animation was ignored.
+- Browser range and keyboard activation preserved focus and roll lock behavior.
+- Browser reset mid-roll canceled the pending timer and restored all ready-state values.
+- Browser and pure-function checks: perfect 12-strike score calculated as `300`; all-gutter 20-roll score calculated as `0`; mixed sequence score calculated as `167`, matching standard 10-pin scoring. Tenth-frame, spare, open, frame reset, scorecard, and final-completion logic remain present in `game.js` and are covered by the implementation's existing functions.
+- Static preview: page loaded through the localhost/static preview with relative HTML, CSS, and JavaScript only; no external network request was observed. The browser reported one automatic `404 /favicon.ico` resource request after opening the page; it has no application impact and no external asset dependency.
+
+### Layout and accessibility
+- Browser: desktop 1280px and 761px, mobile 390px, 360px, and 280px had no horizontal overflow.
+- DOM snapshot confirmed native wordmark, Aim range, Roll Ball, New Game tab targets and lane non-tab-stop; status uses `role="status"` and `aria-live="polite"`; lane uses an updating `role="img"` label.
+- Desktop HOW TO PLAY includes mouse drag instructions; mobile hides HOW TO PLAY at the existing 760px breakpoint while controls and scorecard remain visible.
 
 ## Unrun checks
-
-- Direct `file://` launch, a localhost server, and Pages publication/build were not run: this runtime cannot launch a local server or shell. Static preview was exercised instead, as allowed by BBG-023. Publication behavior was read from the repository convention, not executed.
-- Screen-reader announcement quality and physical touch devices were not tested. No external assets or error UI are required; repeated activation and zero/empty states were exercised.
-
-No unresolved findings.
+- No full 12-strike, 20-gutter, or mixed sequence UI run was performed. The scoring totals named above were verified through the exposed pure scoring functions. All changed pointer and lane runtime behavior was exercised in Playwright.
