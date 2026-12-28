@@ -5,3 +5,4 @@
 {"agent":"product-manager","type":"summary","text":"Scope ready for issue 49; delivery on hold pending implementation and issue-specific passing verification. See scope.md."}
 {"agent":"product-manager","type":"reply","to":"triage","text":"Scope ready: use-case/bowling-ball-game/scope.md. Delivery hold pending implementation, current core-flow evidence and verification; architecture is next."}
 {"agent":"architecture","type":"reply","to":"triage","text":"Architecture ready: use-case/bowling-ball-game/architecture.md. Local software-projected 3D plan covers two-player state, failure handling and verification; no blocker. Browser and command checks remain for Tester."}
+{"agent":"product-manager","type":"reply","to":"triage","text":"Ship: issue 49 scope and current passing verification reviewed. See use-case/bowling-ball-game/scope.md for evidence and remaining follow-up checks."}
