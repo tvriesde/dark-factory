@@ -3,13 +3,14 @@
 ## Status
 
 - **State:** ready
-- **Source issue:** https://github.com/tvriesde/dark-factory/issues/49
-- **Unresolved blocker:** None.
-- Prior design, scope, architecture and verification describe an earlier update, not approval or verification of issue #49.
+- **Current source issue:** https://github.com/tvriesde/dark-factory/issues/51
+- **Baseline:** The existing bowling game and its issue #49 requirements are being updated; this request does not replace that workflow.
+- **Unresolved blocker:** None. Exact collision and animation implementation may be resolved by UX and architecture within the acceptance criteria below.
+- Prior design, scope, architecture and verification describe the issue #49 update, not approval or verification of issue #51.
 
 ## Outcome and actors
 
-Two players share a browser game, taking turns bowling a standard ten-pin game in a realistic-looking 3D bowling alley viewed from the bowler's position. They can see each ball roll toward the pins, follow their individual scores, and finish or restart a game.
+Two players share a browser game, taking turns bowling a standard ten-pin game in a realistic-looking 3D bowling alley viewed from the bowler's position. They can see each ball roll toward the pins, follow their individual scores, and finish or restart a game. For issue #51, the player can aim at individual pins and see only pins affected by the ball or a resulting pin collision fall in an animation; a throw is not automatically a strike.
 
 - **Players 1 and 2:** aim and throw, follow turns and scores, and restart.
 - **Game:** renders the alley and roll, resolves pinfall, enforces turns and bowling rules, and reports scores and completion.
@@ -20,12 +21,16 @@ Two players share a browser game, taking turns bowling a standard ten-pin game i
 - The static case and all required scripts and assets are available locally, without a build, backend or external network dependency. A 3D JavaScript game framework is permitted, not mandatory.
 - Both players have access to the same device and browser session.
 
-## Requested requirements
+## Inherited requirements (issue #49)
 
 - Replace the existing game view with a realistic-looking 3D bowling-alley view from the perspective of a person standing at the lane.
-- Let players throw with a mouse and see the ball rolling toward the pins (called cones in the request).
+- Let players throw with a mouse and see the ball rolling toward the pins.
 - Support two-player gameplay in the browser.
 - Preserve the existing scoring, frame progression, restart, responsive layout, and accessible input alternatives except where the new view and two-player play require an explicit change below.
+
+## Requested requirements (issue #51)
+
+- Make pinfall reflect the ball's path and contact with individual standing pins. Pins contacted (including pins subsequently knocked by pin-to-pin contact) fall; unaffected pins stay standing. Do not assign a strike or a pin count independently of the visible collision outcome.
 
 ## Safe assumptions and decisions for this update
 
@@ -35,19 +40,23 @@ Two players share a browser game, taking turns bowling a standard ten-pin game i
 - Default player labels are sufficient; names, setup and selection screens are not required. Final scores for both players and the higher score or a tie are shown.
 - Player rolls, standing pins and strike/spare bonuses never affect the other player's state. No persistence across page reload is required.
 
+- For issue #51, “cones” means the existing game's bowling pins. A visually coherent, aim-driven collision approximation is sufficient; professional-grade physical simulation is not required. Pins may fall through direct ball impact or a visible pin-to-pin chain reaction. A valid throw can leave some pins standing; a strike is recorded only when the first roll clears the full rack.
+- The existing horizontal aim remains the targeting control; no separate pin-selection UI is required. The precise collision model, force/spin simulation, and per-pin animation style are not specified. UX and architecture may choose them provided pinfall is visibly caused by contact, is not forced or random independently of contact, and meets the criteria below.
+
 ## Main flow
 
 1. Players open the static game. Player 1 sees a ready first frame, a full rack, controls and separate empty scorecards.
 2. The active player aims by dragging the lane horizontally, or with Aim; the player releases the drag or activates Roll Ball to throw.
-3. The ball visibly rolls down the 3D lane toward the rack. Input is locked until the result is resolved; standing pins and the active player's roll and score update.
+3. The ball visibly rolls down the 3D lane toward the rack along the selected path. On impact, individual pins hit by the ball or a resulting pin-to-pin collision visibly fall; pins not hit remain standing. Only that outcome updates the rack, active player's roll and score. Input is locked until the result is resolved.
 4. If the frame requires another roll, the same player continues with the correct remaining pins. Otherwise the other player starts the same-numbered frame with a fresh rack; after Player 2's frame, Player 1 starts the next frame.
 5. Each player completes the tenth frame, including any earned bonus rolls. The game displays both final totals and the result, and stops ordinary rolls.
 6. Either player may start a new game at any point, resetting both players and returning to Player 1, frame 1, roll 1.
 
 ## Alternate, empty and error flows
 
-- **No pinfall:** Record zero for the active roll and continue under ordinary frame rules.
-- **Strike, spare or tenth-frame bonus:** Resolve and display bonuses using that player's subsequent rolls only; retain or reset pins as standard rules require.
+- **No pinfall:** Record zero for the active roll and continue under ordinary frame rules; no pins fall.
+- **Partial pinfall:** Only pins hit by the ball or by a visible pin-to-pin collision fall. Other pins remain upright for the next eligible roll.
+- **Strike, spare or tenth-frame bonus:** Resolve and display bonuses using that player's subsequent rolls only; retain or reset pins as standard rules require. A strike is not awarded unless the first roll knocks down all ten pins.
 - **Roll while resolving or after completion:** Ignore it without recording an additional roll or changing player state. A completed Player 1 does not end the game before Player 2 completes frame 10.
 - **Pointer leaves lane or is cancelled:** Release outside uses the last valid lane aim and throws once; cancellation throws nothing. Reset cancels an active drag and any pending roll.
 - **Fresh/reset game:** Show both empty scorecards, no invented scores, and ten standing pins for Player 1.
@@ -61,10 +70,12 @@ Two players share a browser game, taking turns bowling a standard ten-pin game i
 4. Players alternate by complete frame, not individual roll. The active player retains their turn for all rolls of the frame, including tenth-frame bonuses; only their rolls and score change. Player 2 follows Player 1 in each frame.
 5. After both players complete the tenth frame, ordinary rolls are unavailable until New Game. Restart immediately clears both players' rolls, scores, pins, aim and pending interaction/animation state.
 6. Roll locking and pointer cancellation must never create a duplicate roll, credit the wrong player or advance a turn.
+7. For issue #51, pinfall is determined by the ball's path and visible ball-to-pin or pin-to-pin contact, not by an independently selected random pin count. Only pins affected by those contacts fall; all other standing pins remain upright.
+8. Record a strike only when all ten standing pins are knocked down on the first roll of the frame. Record partial pinfall as that roll's count and leave unaffected pins for the next eligible roll; scoring and rack resets continue to follow standard bowling rules.
 
 ## Existing behavior and criterion continuity
 
-- **BBG-001 through BBG-031** remain applicable. References to a single player, current frame or score are interpreted per active player, except completion and restart now cover both players. Individual scoring and control behavior are unchanged.
+- **BBG-001 through BBG-040 remain applicable and keep their IDs.** Their scoring, turns, controls, animation lock, restart, graphics error, responsive and static-operation behavior remain unchanged by issue #51. The new criteria below extend their pin-resolution and animation requirements; no existing criterion ID is repurposed.
 - **BBG-032 and BBG-033 are superseded for issue #49:** their exact 2D lane pixel heights constrain the replaced view and are not required for a 3D scene. Responsive visibility and no horizontal page scrolling remain covered by BBG-022. Do not reuse these IDs for new criteria.
 - The previous exclusion of multiplayer is superseded; the previous specific 2D visual layout is not a requirement for the new view.
 
@@ -110,6 +121,10 @@ Two players share a browser game, taking turns bowling a standard ten-pin game i
 38. **[BBG-038] Tenth-frame handoff and result:** Player 1 completes all earned tenth-frame bonus rolls before Player 2 starts frame 10. Only after Player 2 completes all earned rolls does the game show both final scores and identify the higher score or a tie; no further roll is accepted.
 39. **[BBG-039] Reset during play:** Restart during a drag or animated roll cancels the pending action and restores Player 1, a full rack, default aim and two empty scorecards; no delayed result changes the reset game.
 40. **[BBG-040] Graphics failure:** If required graphics initialization fails or support is unavailable, an accessible, understandable error is shown and the game records no roll or false success.
+41. **[BBG-041] Individually targetable pin:** With a full rack, the player can aim a throw so its path contacts an individual standing pin. That pin falls; only additional pins in the visible collision chain also fall. Changing aim changes the ball's path, and the game does not choose an unrelated pin count or force a strike.
+42. **[BBG-042] Individual pin fall animation:** At impact, each pin knocked down by the ball or a visible pin-to-pin collision animates from standing to fallen before the roll result is finalized. Pins outside the collision chain remain visibly upright; the animation is observable and does not change unrelated pins.
+43. **[BBG-043] Partial pinfall and strike validation:** A controlled throw that contacts fewer than all ten pins leaves the unhit pins standing and records exactly the number that fell. A strike is displayed and scored only when all ten fall on the first roll of the frame; a valid no-contact throw records zero.
+44. **[BBG-044] Rack, next roll and score agreement:** After an animated partial result, the visible standing rack, the scorecard's roll count and the game state agree. The next roll in the frame can knock down only pins still standing, with existing spare/open-frame progression and scoring unchanged.
 
 ## Out of scope
 
@@ -120,9 +135,9 @@ Two players share a browser game, taking turns bowling a standard ten-pin game i
 
 ## Material unknowns
 
-- Exact visual style, lighting, camera details, 3D technology and realism level beyond the observable baseline are unspecified. UX and architecture can resolve them within the local static constraints; no maintainer decision is required to proceed.
-- Gesture strength and detailed collision physics were not requested; the existing aim-only interaction and bounded pinfall are the safe baseline, subject to visually coherent 3D behavior.
+- No specific collision algorithm, degree of physical realism, per-pin fall style or exact trajectory is requested. UX and architecture can choose a local implementation, but it must satisfy BBG-041-044: contact-based pinfall, observable individual falls and matching rack/scoring state. This is a safe implementation choice, not a blocker requiring maintainer input.
+- Exact visual style, lighting, camera details and rendering technology beyond the existing observable baseline remain unspecified and may be resolved within the static local constraints.
 
 ## Verification handoff
 
-The business-analyst environment cannot run commands or browser checks. The verifying agent must exercise the acceptance criteria, including local/offline loading, graphics failure, desktop/mobile input, both-player turn and reset paths, tenth-frame rack/bonus cases and independent perfect, gutter and mixed scoring sequences.
+The business-analyst environment cannot run commands or browser checks. The verifying agent must exercise all existing criteria and BBG-041-044, including aiming at individual pins, partial and zero pinfall, visibly animated fallen pins, rack/score agreement, local/offline loading, graphics failure, desktop/mobile input, both-player turns and reset, tenth-frame cases, and perfect, gutter and mixed scoring sequences. Confirm that existing scoring and flow behavior still pass.

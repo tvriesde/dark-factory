@@ -20,24 +20,38 @@
   function calculateCumulativeScore(frames, rolls) {
     return frames.reduce((sum, _, i) => sum + (calculateFrame(i, frames, rolls) ?? 0), 0);
   }
-  function makePlayer(seed = 173) {
+  function makePlayer() {
     return { frames: Array.from({ length: 10 }, () => ({ rolls: [] })), rolls: [], frameIndex: 0,
-      rollInFrame: 0, standingPins: [...allPinIds], seed, complete: false };
+      rollInFrame: 0, standingPins: [...allPinIds], complete: false };
   }
   function makeGame() {
-    return { players: [makePlayer(173), makePlayer(739)], active: 0, complete: false };
+    return { players: [makePlayer(), makePlayer()], active: 0, complete: false };
   }
-  function resolveRollState(player, aim) {
-    const available = player.standingPins.length;
-    if (!available) return 0;
-    player.seed = (player.seed * 48271) % 2147483647;
-    const random = player.seed / 2147483647;
-    player.seed = (player.seed * 48271) % 2147483647;
-    const second = player.seed / 2147483647;
-    if (available === 10 && random < 0.2 + (1 - Math.abs(aim - 50) / 50) * 0.42) return 10;
-    if (second < 0.06) return 0;
-    const upper = Math.max(1, Math.min(available, 3 + Math.floor(aim / 100 * available), player.rollInFrame > 0 ? available : available - 1));
-    return Math.min(available, 1 + Math.floor(second * upper));
+  function resolvePinContacts(standingPins, aim) {
+    const { pins, ballPath, ballPosition } = window.BowlingRenderer;
+    const path = ballPath(aim), pathLength = path.end.z - path.start.z;
+    const direct = standingPins.map(id => {
+      const pin = pins[id - 1];
+      const time = Math.max(0, Math.min(1, (pin.z - path.start.z) / pathLength));
+      const ball = ballPosition(aim, time);
+      return Math.hypot(pin.x - ball.x, pin.z - ball.z) <= 0.42
+        ? { id, time, chainDepth: 0, source: "ball", directionX: 0, directionZ: 1 }
+        : null;
+    }).filter(Boolean);
+    const events = direct.slice(), known = new Set(direct.map(event => event.id));
+    const queue = direct.slice().sort((a, b) => a.time - b.time || a.chainDepth - b.chainDepth);
+    while (queue.length) {
+      const impact = queue.shift(), pin = pins[impact.id - 1];
+      for (const id of standingPins) {
+        if (known.has(id)) continue;
+        const candidate = pins[id - 1], along = candidate.z - pin.z;
+        if (along <= 0.08 || along > 1.2 || Math.abs(candidate.x - pin.x) > 0.42) continue;
+        const event = { id, time: impact.time, chainDepth: impact.chainDepth + 1, source: "pin", sourceId: impact.id, directionX: 0, directionZ: 1 };
+        known.add(id); events.push(event); queue.push(event);
+      }
+      queue.sort((a, b) => a.time - b.time || a.chainDepth - b.chainDepth);
+    }
+    return events.sort((a, b) => a.time - b.time);
   }
   function applyRoll(game, knockedIds) {
     if (game.complete) throw new Error("Game is complete");
@@ -71,7 +85,7 @@
     } else player.rollInFrame += 1;
     return result;
   }
-  window.BowlingGameLogic = Object.freeze({ calculateFrame, calculateCumulativeScore, resolveRollState, makePlayer, makeGame, applyRoll });
+  window.BowlingGameLogic = Object.freeze({ calculateFrame, calculateCumulativeScore, resolvePinContacts, makePlayer, makeGame, applyRoll });
 
   const lane = document.querySelector("#lane"), canvas = document.querySelector("#scene");
   const aim = document.querySelector("#aim"), aimValue = document.querySelector("#aim-value");
@@ -82,7 +96,7 @@
   const cards = [document.querySelector("#scorecard-1"), document.querySelector("#scorecard-2")];
   const totals = [document.querySelector("#total-1"), document.querySelector("#total-2")];
   let game = makeGame(), aimPosition = 50, phase = "ready", renderer = null, graphicsFailed = false;
-  let animation = null, generation = 0, pointerId = null, sceneProgress = null, scenePins = null;
+  let animation = null, generation = 0, pointerId = null, sceneProgress = null, scenePins = null, sceneFallingPins = [], settledPins = [];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const activePlayer = () => game.players[game.active];
   const unavailable = () => graphicsFailed || phase !== "ready" || game.complete;
@@ -97,14 +111,14 @@
   function graphicsError() {
     graphicsFailed = true; generation += 1;
     if (animation !== null) cancelAnimationFrame(animation);
-    animation = null; clearPointer(); phase = "error";
+    animation = null; clearPointer(); sceneProgress = null; scenePins = null; sceneFallingPins = []; settledPins = []; phase = "error";
     error.hidden = false;
     setStatus("The 3D game could not start. Check your browser's graphics support and reload the page.");
     renderUI();
   }
   function draw() {
     if (graphicsFailed || !renderer) return;
-    try { renderer.draw({ aim: aimPosition, progress: sceneProgress, standingPins: scenePins || activePlayer().standingPins }); }
+    try { renderer.draw({ aim: aimPosition, progress: sceneProgress, standingPins: scenePins || activePlayer().standingPins, fallingPins: [...settledPins, ...sceneFallingPins] }); }
     catch (err) { console.error("Bowling graphics failed:", err); graphicsError(); }
   }
   function setAim(value) {
@@ -170,15 +184,13 @@
   }
   function rollBall() {
     if (unavailable() || pointerId !== null) return;
-    const player = activePlayer(), playerNumber = game.active + 1, capturedAim = aimPosition;
-    const count = resolveRollState(player, capturedAim);
-    const targetX = (capturedAim - 50) / 50 * 2.25;
-    const knocked = player.standingPins.slice().sort((a, b) => {
-      const pa = window.BowlingRenderer.pins[a - 1], pb = window.BowlingRenderer.pins[b - 1];
-      return Math.abs(pa.x - targetX) - Math.abs(pb.x - targetX) || pa.z - pb.z;
-    }).slice(0, count);
+    const player = activePlayer(), playerIndex = game.active, playerNumber = playerIndex + 1, frameIndex = player.frameIndex, capturedAim = aimPosition;
+    const standingCount = player.standingPins.length;
+    const impacts = resolvePinContacts(player.standingPins, capturedAim);
+    const knocked = impacts.map(event => event.id);
     const token = generation, duration = reducedMotion.matches ? 500 : 1400, impactDuration = reducedMotion.matches ? 250 : 650;
-    phase = "rolling"; sceneProgress = 0; scenePins = [...player.standingPins];
+    const completionTime = Math.max(duration, ...impacts.map(event => event.time * duration + impactDuration * (1 + event.chainDepth * 0.55)));
+    phase = "rolling"; sceneProgress = 0; scenePins = [...player.standingPins]; sceneFallingPins = [];
     setStatus(`Player ${playerNumber} is rolling…`); renderUI(); draw();
     if (graphicsFailed) return;
     let start = null, impact = false;
@@ -188,15 +200,21 @@
       const elapsed = time - start;
       sceneProgress = Math.min(1, elapsed / duration);
       if (elapsed >= duration && !impact) {
-        impact = true; phase = "impact"; scenePins = player.standingPins.filter(id => !knocked.includes(id));
-        renderUI();
+        impact = true; phase = "impact"; renderUI();
       }
+      sceneFallingPins = impacts.map(event => ({
+        ...event,
+        progress: Math.max(0, Math.min(1, (elapsed - event.time * duration - event.chainDepth * impactDuration * 0.55) / impactDuration))
+      }));
       draw();
       if (graphicsFailed) return;
-      if (elapsed < duration + impactDuration) { animation = requestAnimationFrame(tick); return; }
+      if (elapsed < completionTime) { animation = requestAnimationFrame(tick); return; }
       animation = null;
       const result = applyRoll(game, knocked);
-      scenePins = null; sceneProgress = null; phase = "ready";
+      const sameRack = game.active === playerIndex && player.frameIndex === frameIndex &&
+        player.standingPins.length === standingCount - knocked.length;
+      settledPins = sameRack ? [...settledPins, ...sceneFallingPins] : [];
+      scenePins = null; sceneProgress = null; sceneFallingPins = []; phase = "ready";
       setStatus(game.complete ? resultMessage() : `Player ${playerNumber}: ${result} ${turnText()}.`);
       renderUI(); draw();
     }
@@ -205,7 +223,7 @@
   function resetGame() {
     generation += 1;
     if (animation !== null) cancelAnimationFrame(animation);
-    animation = null; clearPointer(); game = makeGame(); scenePins = null; sceneProgress = null;
+    animation = null; clearPointer(); game = makeGame(); scenePins = null; sceneProgress = null; sceneFallingPins = []; settledPins = [];
     phase = graphicsFailed ? "error" : "ready";
     setAim(50);
     if (!graphicsFailed) setStatus("Ready. Player 1, Frame 1, Roll 1.");

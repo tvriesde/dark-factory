@@ -1,0 +1,2 @@
+{"agent":"developer","type":"start","text":"Resumed issue 51 with restored browser to address pinfall readability at mobile and desktop sizes."}
+{"agent":"developer","type":"handoff","to":"tester","text":"Fixed complete pin meshes, rigid tipping, oblique depth sorting and close-up headroom. Browser Aim 11/50, next roll, reset and tenth-frame checks completed. Evidence and limits: .factory/9b7e8ff41a60/developer-round5.md. Maintainer owns real-phone testing; direct-file testing waived. Retest current files."}
