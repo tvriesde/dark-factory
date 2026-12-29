@@ -27,12 +27,16 @@
       if (deck) {
         const [x, y, z] = point;
         return [deck.x + deck.width / 2 + deck.scale * ((z - 18) * 0.9 - x * 0.42),
-          deck.y + deck.height * 0.65 + deck.scale * (x * 1.1 - (z - 18) * 0.3 - y * 0.9)];
+          deck.y + deck.height * 0.72 + deck.scale * (x * 1.1 - (z - 18) * 0.3 - y * 0.9)];
       }
       const dy = point[1] - 3.8, dz = point[2] + 7;
       const depth = dy * forwardY + dz * forwardZ;
       return [width / 2 + focal * point[0] / depth,
         height * 0.43 - focal * (dy * forwardZ - dz * forwardY) / depth];
+    }
+    function faceDepth(points) {
+      // The close-up's view normal is the cross product of its projection axes.
+      return points.reduce((sum, [x, y, z]) => sum + (deck ? -0.81 * x - 0.864 * y - 0.378 * z : y * forwardY + z * forwardZ), 0) / points.length;
     }
     function polygon(points, color, stroke) {
       ctx.beginPath();
@@ -58,18 +62,26 @@
       shadow(pin.x, pin.z, 0.27);
       const angle = (fall ? fall.progress : 0) * Math.PI / 2;
       const directionX = fall ? fall.directionX : 0, directionZ = fall ? fall.directionZ : 0;
-      const transform = (x, y, z) => [pin.x + x + directionX * y * Math.sin(angle), y * Math.cos(angle), pin.z + z + directionZ * y * Math.sin(angle)];
-      const segments = 12;
+      const transform = (x, y, z) => {
+        const along = x * directionX + z * directionZ;
+        const shift = along * (Math.cos(angle) - 1) + y * Math.sin(angle);
+        return [pin.x + x + directionX * shift,
+          y * Math.cos(angle) - along * Math.sin(angle) + 0.24 * Math.sin(angle),
+          pin.z + z + directionZ * shift];
+      };
+      const segments = 16, faces = [];
       for (let j = 0; j < segments; j += 1) {
-        const a = Math.PI + j * Math.PI / segments, b = Math.PI + (j + 1) * Math.PI / segments;
-        const light = Math.round(196 + 51 * Math.sin((j + 1) * Math.PI / segments));
+        const a = j * Math.PI * 2 / segments, b = (j + 1) * Math.PI * 2 / segments;
+        const light = Math.round(210 + 35 * Math.cos(a - 2));
         for (let i = 0; i < profile.length - 1; i += 1) {
           const [y1, r1] = profile[i], [y2, r2] = profile[i + 1];
           const red = i === 4 || i === 5;
           const color = red ? `rgb(${Math.round(light * 0.72)},${Math.round(light * 0.23)},${Math.round(light * 0.18)})` : `rgb(${light},${light},${Math.round(light * 0.92)})`;
-          polygon([transform(Math.cos(a) * r1, y1, Math.sin(a) * r1), transform(Math.cos(b) * r1, y1, Math.sin(b) * r1), transform(Math.cos(b) * r2, y2, Math.sin(b) * r2), transform(Math.cos(a) * r2, y2, Math.sin(a) * r2)], color);
+          const corners = [transform(Math.cos(a) * r1, y1, Math.sin(a) * r1), transform(Math.cos(b) * r1, y1, Math.sin(b) * r1), transform(Math.cos(b) * r2, y2, Math.sin(b) * r2), transform(Math.cos(a) * r2, y2, Math.sin(a) * r2)];
+          faces.push({ corners, color, depth: faceDepth(corners) });
         }
       }
+      faces.sort((a, b) => b.depth - a.depth).forEach(face => polygon(face.corners, face.color));
     }
     function ballMesh(x, z, rotation) {
       const radius = 0.2, centerY = radius;
@@ -87,7 +99,7 @@
           const a = -Math.PI / 2 + i * Math.PI / bands, b = -Math.PI / 2 + (i + 1) * Math.PI / bands;
           const c = j * Math.PI * 2 / segments, d = (j + 1) * Math.PI * 2 / segments;
           const corners = [point(a, c), point(a, d), point(b, d), point(b, c)];
-          const depth = corners.reduce((sum, p) => sum + p[2], 0) / 4;
+          const depth = faceDepth(corners);
           const shade = Math.round(48 + 28 * (1 + Math.cos(c - 2)) / 2 + 20 * (1 + Math.sin(a + rotation)) / 2);
           const marked = (i === 6 && (j === 12 || j === 14)) || (i === 8 && j === 13);
           faces.push({ corners, depth, color: marked ? "#172523" : `rgb(${Math.round(shade * 0.55)},${shade},${Math.round(shade * 0.94)})` });
@@ -98,7 +110,7 @@
     function drawPinDeck(scene, falling) {
       const panelWidth = Math.min(width - 20, 340), panelHeight = Math.min(height * 0.67, 200);
       deck = { x: (width - panelWidth) / 2, y: 10, width: panelWidth, height: panelHeight,
-        scale: Math.min((panelWidth - 28) / 5, (panelHeight - 28) / 3.6) };
+        scale: Math.min((panelWidth - 28) / 5, (panelHeight - 28) / 3.9) };
       ctx.save();
       ctx.fillStyle = "rgba(35, 49, 42, .94)";
       ctx.fillRect(deck.x, deck.y, deck.width, deck.height);
@@ -116,13 +128,18 @@
       const path = ballPath(scene.aim);
       const start = ballPosition(scene.aim, (15.5 - path.start.z) / (path.end.z - path.start.z));
       line([[start.x, 0.03, start.z], [path.end.x, 0.03, path.end.z]], "rgba(37,76,53,.8)", 2);
-      pins.slice().sort((a, b) => project([a.x, 0, a.z])[1] - project([b.x, 0, b.z])[1])
-        .filter(pin => scene.standingPins.includes(pin.id) || falling.has(pin.id))
-        .forEach(pin => pinMesh(pin, falling.get(pin.id)));
+      const objects = pins.filter(pin => scene.standingPins.includes(pin.id) || falling.has(pin.id)).map(pin => {
+        const fall = falling.get(pin.id), angle = (fall ? fall.progress : 0) * Math.PI / 2;
+        return { depth: faceDepth([[pin.x + (fall ? fall.directionX : 0) * 0.5 * Math.sin(angle),
+          0.5 * Math.cos(angle), pin.z + (fall ? fall.directionZ : 0) * 0.5 * Math.sin(angle)]]),
+          draw: () => pinMesh(pin, fall) };
+      });
       if (scene.progress !== null && scene.progress < 1) {
         const position = ballPosition(scene.aim, scene.progress);
-        if (position.z >= 15.5) ballMesh(position.x, position.z, scene.progress * 22);
+        if (position.z >= 15.5) objects.push({ depth: faceDepth([[position.x, 0.2, position.z]]),
+          draw: () => ballMesh(position.x, position.z, scene.progress * 22) });
       }
+      objects.sort((a, b) => b.depth - a.depth).forEach(object => object.draw());
       for (const fall of falling.values()) {
         if (fall.source !== "pin" || fall.progress <= 0 || fall.progress >= 1) continue;
         const source = pins[fall.sourceId - 1], target = pins[fall.id - 1];
